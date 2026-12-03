@@ -1,0 +1,190 @@
+{% style %}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+
+  /* .marquee (per-instance motion vars) */
+  .marquee-{{ section.id }} {
+    --lm-duration: {{ section.settings.speed }}s;
+    --lm-opacity: {{ section.settings.logo_opacity | divided_by: 100.0 }};
+  }
+{% endstyle %}
+
+<div class="section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class }}">
+  <div class="logo-marquee__inner 990:pl-40 flex flex-col gap-14 max-990:items-center min-[990px]:flex-row min-[990px]:items-center min-[990px]:justify-between min-[990px]:gap-40">
+    {%- if section.settings.heading != blank -%}
+      {%- assign heading_style = '' -%}
+      {%- if section.settings.heading_color != blank -%}
+        {%- assign heading_style = 'color: ' | append: section.settings.heading_color | append: ';' -%}
+      {%- endif -%}
+      <h3
+        class="logo-marquee__heading font-heading shrink-0 mb-0"
+        style="{{ heading_style }}"
+      >
+        {{ section.settings.heading }}
+      </h3>
+    {%- endif -%}
+
+    <custom-logo-marquee
+      class="marquee marquee-{{ section.id }} marquee--{{ section.settings.direction }} min-w-0"
+      data-pause-hover="{{ section.settings.pause_on_hover }}"
+    >
+      <div
+        class="marquee__track"
+        role="list"
+        aria-label="{{ section.settings.heading | default: 'Featured logos' | escape }}"
+      >
+        {%- for block in section.blocks -%}
+          {%- if block.settings.image != blank -%}
+            {%- assign logo_alt = block.settings.name | default: 'Logo' | escape -%}
+            <div class="marquee__item" role="listitem" {{ block.shopify_attributes }}>
+              {{
+                block.settings.image
+                | image_url: width: 400, format: 'png'
+                | image_tag: loading: 'lazy', class: 'marquee__img', alt: logo_alt, widths: '150,200,300,400'
+              }}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </custom-logo-marquee>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Logo marquee",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured in"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#fffcf2"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "label": "Loop speed (seconds per full loop)",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Scroll direction",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on hover",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "logo_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Logo opacity",
+      "default": 55
+    },
+    { "type": "header", "content": "Desktop Padding" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    },
+    { "type": "header", "content": "Mobile Padding" },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS Class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name (accessible label)",
+          "info": "Used as alt text and screen-reader label"
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Logo marquee" }]
+}
+{% endschema %}

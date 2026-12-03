@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "./base.css";
+@import "./components.css";
+@import "./layout.css";
+@import "./utilities.css";
+
+@theme {
+  --spacing: 1px;
+
+  /* font */
+  --font-heading: "Kalice", sans-serif;
+  --font-body: "ABC Marfa", sans-serif;
+
+  /* Color  */
+  --color-cream: #fffcf2;
+  --color-burgundy: #66283f;
+  --color-mint: #e9f8e7;
+  --color-green: #30bd91;
+  --color-forest: #147659;
+
+  /* Breakpoints */
+  --breakpoint-1920: 1921px;
+  --breakpoint-1600: 1601px;
+  --breakpoint-1512: 1513px;
+  --breakpoint-1440: 1441px;
+  --breakpoint-1366: 1367px;
+  --breakpoint-1199: 1200px;
+  --breakpoint-1024: 1025px;
+  --breakpoint-992: 993px;
+  --breakpoint-990: 991px;
+  --breakpoint-768: 769px;
+  --breakpoint-640: 641px;
+  --breakpoint-576: 577px;
+  --breakpoint-425: 426px;
+  --breakpoint-375: 376px;
+}
+
+@utility text-* {
+  font-size: calc(--value(integer) * 1px);
+}
+
+@utility rounded-* {
+  border-radius: calc(--value(integer) * 1px);
+}

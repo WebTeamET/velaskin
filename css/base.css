@@ -1,0 +1,763 @@
+@font-face {
+  font-family: "Kalice";
+  src: url("../assets/Kalice-Trial-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kalice";
+  src: url("../assets/Kalice-Trial-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC Marfa";
+  src: url("../assets/ABCMarfa-Regular-Trial.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC Marfa";
+  src: url("../assets/ABCMarfa-Semibold-Trial.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+::before,
+::after {
+  @apply box-border;
+}
+
+html,
+body {
+  @apply scroll-smooth! bg-mint!;
+}
+
+body {
+  @apply p-0 m-0 font-body text-16 leading-17 576:text-16 576:leading-19 tracking-normal antialiased;
+}
+
+a {
+  @apply transition-all duration-300 ease-in-out cursor-pointer font-body tracking-normal;
+}
+
+p {
+  @apply font-body text-16 leading-17 576:text-16 576:leading-19 font-normal antialiased;
+}
+p + p {
+  @apply mt-20;
+}
+
+h2 + p {
+  @apply mt-0;
+}
+
+h2 + p {
+  @apply mt-0;
+}
+
+h1,
+.h1 {
+  @apply font-heading text-60 leading-80 768:text-64 768:leading-72 1199:text-88 1199:leading-96 1440:text-120 1440:leading-130;
+}
+
+h2,
+.h2 {
+  @apply font-heading text-36 leading-52 1199:text-40 1199:leading-46 1440:text-48 1440:leading-69 antialiased;
+}
+
+h3,
+.h3 {
+  @apply font-heading text-20 leading-26  768:text-28 768:leading-32  1440:text-32! 1440:leading-46! antialiased;
+}
+
+h4,
+.h4 {
+  @apply font-heading text-24 leading-35;
+}
+
+h5,
+.h5 {
+  @apply text-18 leading-24 768:text-18 768:leading-24 1199:text-20 1199:leading-26 1440:text-20 1440:leading-26;
+}
+
+h6,
+.h6 {
+  @apply text-16 leading-22 768:text-16 768:leading-22 1199:text-18 1199:leading-24 1440:text-18 1440:leading-24;
+}
+
+img {
+  @apply overflow-hidden select-none;
+}
+
+.img-fluid-cover {
+  @apply w-full h-full object-cover;
+}
+
+.img-fluid-none {
+  @apply w-full h-full object-none;
+}
+
+.content-p-18 p {
+  @apply font-body text-16 leading-17 576:text-16 576:leading-19 1199:text-18 leading-22;
+}
+
+.content-p-20 p {
+  @apply font-body text-16 leading-[normal] 990:text-20;
+}
+
+.content-p-16 p {
+  @apply font-body text-16 leading-[normal];
+}
+
+.content p strong {
+  @apply font-semibold;
+}
+
+.content.content-burgundy p {
+  @apply text-burgundy;
+}
+.content.content-cream p {
+  @apply text-cream;
+}
+.content.content-forest p {
+  @apply text-forest;
+}
+
+.content a {
+  @apply underline text-forest hover:text-burgundy;
+}
+
+.spft-def a:hover {
+  @apply text-green underline!;
+}
+
+.content ol,
+.content ul {
+  @apply list-disc pl-20 space-y-10;
+}
+
+.content p {
+  @apply mb-16 last:mb-0;
+}
+
+.ctm-title {
+  @apply font-heading;
+}
+
+.title-burgundy h1,
+.title-burgundy h2,
+.title-burgundy h3,
+.title-burgundy h4,
+.title-burgundy h5,
+.title-burgundy h6 {
+  @apply text-burgundy;
+}
+.title-cream h1,
+.title-cream h2,
+.title-cream h3,
+.title-cream h4,
+.title-cream h5,
+.title-cream h6 {
+  @apply text-cream;
+}
+.title-forest h1,
+.title-forest h2,
+.title-forest h3,
+.title-forest h4,
+.title-forest h5,
+.title-forest h6 {
+  @apply text-forest;
+}
+
+span.green {
+  @apply text-green;
+}
+span.forest {
+  @apply text-forest;
+}
+
+.container-100 {
+  @apply px-20! 992:px-40! 1199:px-100! max-w-full! mx-auto;
+}
+
+.container-55 {
+  @apply px-20! 992:px-40! 1199:px-55! max-w-full! mx-auto;
+}
+
+.container-40,
+.page-width {
+  @apply px-20! 990:px-40! max-w-full!;
+}
+
+/* ──  (sections/custom-blog-hub.liquid) ── */
+/* ── Blog Hub (sections/custom-blog-hub.liquid) ── */
+.bh-overlay-b {
+  @apply absolute inset-0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.55) 32%,
+    rgba(0, 0, 0, 0) 62%
+  );
+}
+#BhSearchInput {
+  @apply bg-transparent border-0 outline-none flex-1 text-14 text-burgundy;
+}
+#BhSearchInput::placeholder {
+  @apply text-burgundy opacity-50;
+}
+.bh-hero {
+  @apply flex flex-col gap-24 py-32;
+}
+.bh-hero__copy {
+  @apply flex flex-col gap-24;
+}
+.bh-hero__media {
+  @apply overflow-hidden relative h-[280px];
+}
+.bh-grid {
+  @apply grid gap-24 pb-32;
+}
+.bh-c1__img {
+  @apply relative overflow-hidden flex flex-col justify-end p-28 h-[260px];
+}
+.bh-c3__img {
+  @apply overflow-hidden h-[220px];
+}
+.bh-c4__img,
+.bh-c5__img {
+  @apply overflow-hidden relative shrink-0 h-[220px];
+}
+.bh-c6__img {
+  @apply overflow-hidden h-[260px];
+}
+.bh-search-wrap {
+  @apply flex items-center gap-10 border-b border-burgundy pb-8 w-full;
+}
+@media screen and (min-width: 990px) {
+  .bh-hero {
+    flex-direction: row;
+    gap: 11.06%;
+    min-height: 930px;
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+  .bh-hero__copy {
+    flex: 0 0 42.58%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .bh-hero__media {
+    flex: 0 0 46.36%;
+    height: 820px;
+    align-self: flex-start;
+  }
+  .bh-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    padding-bottom: 55px;
+  }
+  .bh-card--full {
+    grid-column: 1 / -1;
+  }
+  .bh-card--0,
+  .bh-card--1 {
+    min-height: 708px;
+  }
+  .bh-card--2 {
+    min-height: 540px;
+  }
+  .bh-card--3 {
+    min-height: 616px;
+  }
+  .bh-card--6,
+  .bh-card--7 {
+    min-height: 593px;
+  }
+  .bh-card--1 {
+    @apply flex-row! items-center! gap-20!;
+  }
+  .bh-card--1 .bh-c1__img {
+    flex: 0 0 350px;
+    height: auto;
+    align-self: stretch;
+  }
+  .bh-c2__text,
+  .bh-c2__img {
+    flex: 1;
+  }
+  .bh-card--2 {
+    @apply flex-row!;
+  }
+  .bh-card--3 {
+    @apply flex-row! gap-55!;
+  }
+  .bh-card--3 .bh-c3__left {
+    flex: 1;
+  }
+  .bh-card--3 .bh-c3__right {
+    flex: 1;
+    padding-top: 72px;
+  }
+  .bh-card--3 .bh-c3__img {
+    flex: 1;
+    height: auto;
+  }
+  .bh-c4__img,
+  .bh-c5__img {
+    height: 353px;
+  }
+  .bh-card--6 {
+    @apply flex-row! items-stretch! gap-20!;
+  }
+  .bh-card--6 .bh-c6__text {
+    flex: 0 0 278px;
+    padding-top: 70px;
+  }
+  .bh-card--6 .bh-c6__img {
+    flex: 1;
+    height: 553px;
+  }
+  .bh-search-wrap {
+    width: 340px;
+  }
+}
+.bh-pagination {
+  @apply flex justify-center py-40;
+}
+.bh-pagination__nav {
+  @apply flex items-center gap-[55px];
+}
+.bh-pagination__list {
+  @apply flex items-center list-none p-0 m-0 gap-20;
+}
+.bh-pagination__num {
+  @apply text-burgundy no-underline font-body leading-none text-16;
+}
+.bh-pagination__num--current {
+  @apply font-bold;
+}
+.bh-pagination__ellipsis {
+  @apply text-burgundy leading-none font-body text-12;
+}
+.bh-pagination__arrow {
+  @apply text-burgundy flex items-center justify-center rotate-[-90deg];
+}
+.bh-pagination__arrow--next {
+  @apply rotate-90;
+}
+.bh-pagination__arrow--disabled {
+  @apply opacity-30 pointer-events-none;
+}
+.bh-pagination__arrow svg {
+  @apply w-28 h-28 block;
+}
+
+/* ── Mobile filter drawer ── */
+
+.mobile-facets__inner {
+  @apply bg-cream!;
+}
+
+.mobile-facets__header {
+  @apply border-b! border-burgundy! px-20! py-10! text-left! bg-cream!;
+}
+
+.mobile-facets__heading {
+  @apply font-body! font-semibold! text-forest! uppercase! text-16! m-0!;
+}
+
+.mobile-facets__count {
+  @apply hidden!;
+}
+
+.mobile-facets__details {
+  @apply border-b border-burgundy;
+}
+
+.mobile-facets__summary {
+  @apply p-20!;
+}
+
+.ctm-main-collection .mobile-facets__details[open] .mobile-facets__summary {
+  @apply pb-10!;
+}
+
+.mobile-facets__summary > div > span:first-child {
+  @apply text-burgundy! font-body! font-semibold! uppercase! text-14!;
+}
+
+.mobile-facets__summary .mobile-facets__arrow {
+  @apply text-burgundy!;
+}
+
+/* Figma keeps the same downward caret whether a section is open or closed (verified against the design) — Dawn's own component-facets.css sets transform:rotate(180deg) on [open] (the legacy `transform` property, not Tailwind's separate `rotate` property, so a `rotate-0` utility can't cancel it — they compose rather than override). Reset `transform` directly. */
+.mobile-facets__details[open] .icon-sort-by {
+  transform: none !important;
+}
+
+.mobile-facets__main {
+  @apply bg-cream! pt-12!;
+}
+
+.mobile-facets__submenu {
+  @apply bg-cream! pb-4! max-990:pb-0!;
+}
+
+.mobile-facets__label {
+  @apply py-8! px-20! gap-10! items-center!;
+}
+
+.mobile-facets__label > svg {
+  @apply text-burgundy! w-20! h-20! mr-0!;
+}
+
+.mobile-facets__label .icon-checkmark {
+  @apply text-burgundy! w-20! h-12! left-20! top-6! bg-transparent!;
+}
+
+.ctm-main-collection .mobile-facets__highlight {
+  @apply bg-transparent!;
+}
+
+.mobile-facets__label .facet-checkbox__text-label {
+  @apply text-burgundy! font-body! text-16! normal-case!;
+}
+
+/* Mobile filter drawer footer — Apply Filters + Clear All / Close, matching Figma. Dawn's own .mobile-facets__footer (shared class on this same element) ships position:sticky;bottom:0, built for its original fixed-height overlay drawer — this panel now flows inline with the page (see the mobile-facets inline-flow rules below), so the sticky footer would otherwise pin itself to the viewport bottom while the expanded checkbox lists scroll past it. Force it back into normal flow. */
+.mff {
+  @apply static! mt-auto! mx-20! mb-20! border-[1.5px]! border-green bg-cream flex flex-col p-0! gap-0!;
+}
+
+.mff__apply {
+  @apply w-full bg-mint text-forest font-body font-semibold uppercase text-12 tracking-normal py-6 px-16 text-center border-0 border-b-[1.5px] border-green rounded-none cursor-pointer;
+}
+
+.mff__bottom {
+  @apply flex w-full;
+}
+
+.mff__clear-wrap {
+  @apply flex-1 flex items-center justify-center border-r-[1.5px] border-green;
+}
+
+.mff__clear {
+  @apply text-forest! font-body! font-semibold! uppercase! text-12! tracking-normal! no-underline! py-6! px-16! block! text-center!;
+}
+
+.mff__close {
+  @apply flex-1 bg-cream text-forest font-body font-semibold uppercase text-12 tracking-normal py-6 px-16 text-center border-0 rounded-none cursor-pointer;
+}
+
+.mobile-facets__open {
+  @apply text-burgundy! pl-20!;
+}
+
+.mobile-facets__open-label {
+  @apply text-14! font-semibold! uppercase! ml-8! no-underline!;
+}
+
+.mobile-facets__sort {
+  @apply px-20! py-16!;
+}
+
+.mobile-facets__sort label {
+  @apply text-burgundy! font-body! font-semibold! uppercase! text-14!;
+}
+
+.mobile-facets__sort .select__select {
+  @apply text-burgundy! font-body! text-14! bg-cream!;
+}
+
+/* ── PDP Media Gallery (snippets/ctm-product-media-gallery.liquid) ── */
+.ctm-pdp-gallery {
+  @apply flex flex-col gap-10 items-stretch 990:flex-row-reverse 990:items-stretch;
+}
+
+.ctm-pdp-arrows {
+  @apply block 990:hidden!;
+}
+
+.ctm_pdp_mainproduct_slider {
+  @apply w-full aspect-square 990:grow 990:shrink-0 990:basis-0 990:min-w-0 990:self-start;
+}
+
+.main-product-info .ctm-pdp-gallery .product-media-container .media {
+  @apply pt-0;
+}
+
+.main-product-info
+  .ctm-pdp-gallery
+  .ctm_pdp_mainproduct_thumbnail_slider
+  .product-media-container
+  .media
+  img {
+  object-fit: inherit;
+}
+
+.ctm-pdp-thumbs-wrap {
+  @apply relative 990:shrink-0 h-full;
+}
+
+.ctm_pdp_mainproduct_thumbnail_slider {
+  @apply w-full h-full 1440:w-108 990:w-67 1199:w-100;
+}
+
+.ctm_pdp_mainproduct_thumbnail_slider .swiper-slide {
+  @apply 990:w-full! aspect-square;
+  box-sizing: border-box;
+}
+
+.ctm_pdp_mainproduct_thumbnail_slider
+  .swiper-slide-thumb-active
+  .product-media-container {
+  @apply border-2 border-burgundy rounded-none;
+}
+
+/* PDP image lightbox */
+.ctm-pdp-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.92);
+  align-items: center;
+  justify-content: center;
+}
+
+.ctm-pdp-lightbox.is-open {
+  display: flex;
+}
+
+.ctm-pdp-lightbox__swiper {
+  @apply w-full h-full;
+}
+
+.ctm-pdp-lightbox__slide {
+  @apply flex! items-center justify-center;
+}
+
+.ctm-pdp-lightbox__img {
+  @apply max-w-full max-h-screen object-contain;
+}
+
+.ctm-pdp-lightbox__close {
+  @apply absolute top-16 right-16 z-10 flex items-center justify-center w-40 h-40 text-white bg-transparent border-0 cursor-pointer;
+}
+
+.ctm-pdp-lightbox__close:focus-visible {
+  @apply outline-none shadow-none;
+}
+
+.ctm-pdp-lightbox__close svg {
+  @apply w-20 h-20;
+}
+
+.ctm-pdp-lightbox__close svg path {
+  @apply fill-white!;
+}
+
+.ctm-pdp-lightbox__nav {
+  @apply absolute z-10 cursor-pointer leading-none transition-opacity duration-200;
+  color: var(--color-green);
+  top: 50%;
+}
+
+.ctm-pdp-lightbox__nav svg path {
+  @apply fill-green;
+}
+
+.ctm-pdp-lightbox__nav.swiper-button-disabled {
+  @apply opacity-30 pointer-events-none;
+}
+
+.ctm-pdp-lightbox__prev {
+  @apply left-16;
+  transform: rotate(90deg) translateY(-50%);
+}
+
+.ctm-pdp-lightbox__next {
+  @apply right-16;
+  transform: rotate(-90deg) translateY(-50%);
+}
+
+/* Main slider prev/next arrows — mobile only */
+.ctm_pdp_mainproduct_slider {
+  @apply relative;
+}
+
+.ctm-pdp-main-arrow {
+  @apply absolute top-1/2 -translate-y-1/2 z-10 cursor-pointer leading-none transition-opacity duration-200 min-990:flex! hidden!;
+  color: var(--color-green);
+}
+
+.ctm-pdp-main-arrow.swiper-button-disabled {
+  @apply opacity-30 pointer-events-none;
+}
+
+.ctm-pdp-main-prev {
+  @apply left-12;
+  transform: rotate(90deg) translateY(-50%) !important;
+}
+
+.ctm-pdp-main-next {
+  @apply right-12;
+  transform: rotate(-90deg) translateY(-50%) !important;
+}
+
+@media screen and (min-width: 990px) {
+  .ctm_pdp_mainproduct_slider .swiper-slide {
+    cursor: default !important;
+  }
+}
+
+/* Thumb nav prev/next */
+.ctm-pdp-thumb-prev {
+  @apply top-1/2 left-0 -translate-y-1/2 rotate-90
+    990:top-0 990:left-1/2 990:right-auto 990:bottom-auto 990:translate-y-0 990:translate-x-1/2 990:rotate-180;
+}
+
+.ctm-pdp-thumb-next {
+  @apply top-1/2 right-0 -translate-y-1/2 -rotate-90
+    990:left-1/2 990:top-auto 990:right-auto 990:-bottom-28 990:-translate-x-1/2 990:rotate-0 990:translate-y-0;
+}
+
+.ctm-pdp-thumb-icon {
+  @apply hidden;
+}
+
+.ctm_pdp_mainproduct_thumbnail_slider .swiper-wrapper {
+  box-sizing: border-box !important;
+  @apply h-auto;
+}
+
+.ctm-single-blog__faq h2.afaq-heading {
+  @apply max-w-full! text-left! font-body! text-32! max-990:text-24! font-semibold!;
+}
+
+.template-article .article-template__content p:last-child {
+  @apply mt-0;
+}
+
+.template-article .article-template__content figure,
+.template-article .article-template__content figcaption,
+.template-article .article-template__content blockquote {
+  @apply not-italic;
+}
+
+.product-form__error-message-wrapper:not([hidden]) {
+  @apply mt-[1.5rem]!;
+}
+
+/* Complementary card: grid reorder tag→title→price (outer card__content only) */
+.ctm-product-info
+  .complementary-products__container
+  .card--horizontal
+  > .card__content
+  > .card__information {
+  @apply grid!;
+  grid-template-areas: "tag" "title" "price" "rest";
+}
+
+.ctm-product-info
+  .complementary-products__container
+  .card--horizontal
+  > .card__content
+  > .card__information::before {
+  content: var(--comp-tag, "");
+  grid-area: tag;
+  @apply font-body font-semibold uppercase text-14 max-990:text-12 text-forest mb-4 block;
+}
+
+.ctm-product-info
+  .complementary-products__container
+  .card--horizontal
+  > .card__content
+  > .card__information
+  .card__heading {
+  grid-area: title;
+}
+
+.ctm-product-info
+  .complementary-products__container
+  .card--horizontal
+  > .card__content
+  > .card__information::after {
+  content: var(--comp-price, "");
+  grid-area: price;
+  @apply font-body font-semibold text-14 max-990:text-12 text-forest block;
+}
+
+.ctm-product-info
+  .complementary-products__container
+  .card--horizontal
+  > .card__content
+  > .card__information
+  .card-information {
+  grid-area: rest;
+}
+
+.ctm-product-info
+  .complementary-products__container
+  .card--horizontal
+  > .card__content
+  > .card__information
+  .card-information
+  > p {
+  @apply hidden!;
+}
+
+.ctm-product-info
+  .complementary-products__container
+  .card-variant-picker__price-target {
+  @apply hidden!;
+}
+
+.article-placeholder-wrap {
+  @apply flex! items-center! justify-center! bg-transparent!;
+}
+
+.article-placeholder-logo {
+  @apply static! w-auto! h-auto! max-w-[60%]! max-h-[40%]! object-contain!;
+}
+
+/* Seal Subscriptions app overrides */
+.sls-more-info-container {
+  @apply hidden!;
+}
+
+.sls-option-container.sls-active {
+  @apply shadow-none!;
+}
+
+@media screen and (max-width: 749px) {
+  .ctm-main-collection .facets-vertical .facets-wrapper {
+    @apply p-0!;
+  }
+}
+
+/* FAQ accordion — grid-row animation prevents Edge ghost-text on details toggle */
+.cfaq-answer {
+  @apply grid overflow-hidden transition-[grid-template-rows] duration-300 ease-in-out;
+  grid-template-rows: 0fr;
+}
+
+details[open] > .cfaq-answer {
+  grid-template-rows: 1fr;
+}
+
+.cfaq-answer > div {
+  @apply overflow-hidden;
+}
+
+.template-blog .bh-excerpt h3 span,
+.template-blog .bh-excerpt h3 {
+  @apply font-body! font-semibold! text-burgundy! text-20! 990:text-24! leading-[1.2]! uppercase! mt-30 mb-16;
+}

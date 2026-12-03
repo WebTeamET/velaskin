@@ -1,0 +1,48 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "custom_policy_xWzFkr": {
+      "type": "custom-policy",
+      "blocks": {
+        "content_Vzfm3f": {
+          "type": "content",
+          "settings": {
+            "content": "<p>VELA is committed to ensuring that its website and all communications and services offered to the public are accessible for people with disabilities. As part of this commitment, VELA strives to provide an accessible website compatible with the Web Content Accessibility Guidelines (WCAG) version 2.2, AA, and commercial screen reading software. Features of the website are created to allow individuals with vision and other impairments to understand and use the website to the same degree as someone without disabilities. VELA performs regular inspection and maintenance of the website, including reviews and upgrades for WCAG compliance.</p><h4>DISCLAIMER</h4><p>Please be aware that our efforts to improve the accessibility and usability are ongoing. We anticipate this process could take a couple months. While we strive to make the Website as accessible as possible, our pages may not always pass online testing or validation tools. We appreciate your understanding.</p><h4>CONTACT US</h4><p>If, at any time, you have specific questions or concerns about the accessibility of any particular web page on the Website, then please contact us. If you do encounter an accessibility issue, then please be sure to specify the web page and nature of the issue, and we will make all reasonable efforts to make that page or the information contained therein accessible for you. Thanks for visiting.</p>",
+            "extra_class": ""
+          }
+        }
+      },
+      "block_order": ["content_Vzfm3f"],
+      "name": "Policy page",
+      "settings": {
+        "heading": "<h2>Accessibility</h2>",
+        "nav_menu": "page",
+        "nav_label": "Page navigation",
+        "nav_active_color": "#6b2d2d",
+        "color_scheme": "",
+        "padding_top": 55,
+        "padding_bottom": 100,
+        "padding_top_mobile": 55,
+        "padding_bottom_mobile": 55,
+        "custom_class": "ctm-policy-pages__content"
+      }
+    }
+  },
+  "order": ["main", "custom_policy_xWzFkr"]
+}

@@ -1,0 +1,547 @@
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+{{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .footer {
+    margin-top: {{ section.settings.margin_top | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .footer {
+      margin-top: {{ section.settings.margin_top }}px;
+    }
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    {% if section.settings.bg_color != blank %}
+      background-color: {{ section.settings.bg_color }};
+    {% endif %}
+  }
+
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+<footer class="ctm-footer footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  {%- liquid
+    assign has_social_icons = true
+    if settings.social_facebook_link == blank and settings.social_instagram_link == blank and settings.social_youtube_link == blank and settings.social_tiktok_link == blank and settings.social_twitter_link == blank and settings.social_pinterest_link == blank and settings.social_snapchat_link == blank and settings.social_tumblr_link == blank and settings.social_vimeo_link == blank
+      assign has_social_icons = false
+    endif
+
+    if settings.brand_image == blank and settings.brand_headline == blank and settings.brand_description == blank
+      assign brand_empty = true
+    endif
+
+    if section.blocks.size == 1 and section.blocks[0].type == 'brand_information' and brand_empty and has_social_icons == false and section.settings.newsletter_enable == false and section.settings.enable_follow_on_shop == false
+      assign only_empty_brand = true
+    endif
+  -%}
+  {%- if section.blocks.size > 0
+    or section.settings.newsletter_enable
+    or section.settings.show_social
+    and has_social_icons == true
+    or section.settings.enable_follow_on_shop
+  -%}
+    {%- unless only_empty_brand -%}
+      <div class="footer__content-top page-width">
+        {%- if section.blocks.size > 0 -%}
+          <div
+            class="footer__blocks-wrapper flex flex-col 990:flex-row 990:items-start"
+            {% if settings.animations_reveal_on_scroll %}
+              data-cascade
+            {% endif %}
+          >
+            {%- for block in section.blocks -%}
+              <div
+                class="footer-block{% if block.type == 'link_list' %} footer-block--menu{% elsif block.type == 'contact' %} footer-block--contact{% elsif block.type == 'logo_newsletter' %} footer-block--logo{% endif %}"
+                {{ block.shopify_attributes }}
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: {{ forloop.index }};"
+                {% endif %}
+              >
+                {%- if block.settings.heading != blank
+                  and block.type != 'link_list'
+                  and block.type != 'contact'
+                  and block.type != 'logo_newsletter'
+                -%}
+                  <h2 class="footer-block__heading inline-richtext">{{- block.settings.heading -}}</h2>
+                {%- endif -%}
+
+                {%- case block.type -%}
+                  {%- when '@app' -%}
+                    {% render block %}
+                  {%- when 'text' -%}
+                    <div class="footer-block__details-content rte">
+                      {{ block.settings.subtext }}
+                    </div>
+                  {%- when 'link_list' -%}
+                    {%- if block.settings.menu != blank -%}
+                      <button
+                        class="footer-accordion-toggle flex items-center justify-between gap-x-3 w-full cursor-pointer h5 uppercase"
+                        aria-expanded="false"
+                      >
+                        <span class="h5 uppercase">{{ block.settings.heading }}</span>
+                        <span class="accordion-icon">
+                          <svg
+                            width="21"
+                            height="21"
+                            viewBox="0 0 21 21"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M4 10.7452C4.22649 11.2763 4.75493 11.6578 5.18283 12.0271C5.42034 12.2378 5.6508 12.4558 5.88182 12.6737C6.23774 13.0093 6.59616 13.3412 6.95985 13.6683C7.21302 13.8976 7.46296 14.1303 7.71307 14.363C8.00961 14.6389 8.30679 14.914 8.60495 15.1881C8.78635 15.3549 8.96712 15.5223 9.14686 15.6909C9.53246 16.0516 9.92017 16.3935 10.35 16.7011C10.3846 16.6655 10.4192 16.6299 10.4548 16.5932C10.688 16.3555 10.9212 16.1228 11.175 15.9073C11.4745 15.6491 11.7494 15.3683 12.0267 15.0866C12.4252 14.6794 12.4252 14.6794 12.8472 14.2973C13.1894 14.0075 13.4968 13.6815 13.8113 13.3622C14.0311 13.1398 14.2496 12.9207 14.4883 12.7186C14.6756 12.5567 14.8543 12.3902 15.0281 12.2138C15.0749 12.1665 15.1216 12.1192 15.1698 12.0705C15.2629 11.9759 15.3558 11.8811 15.4485 11.786C15.7348 11.4942 16.0304 11.2234 16.3433 10.9605C16.2868 10.6868 16.195 10.5745 15.991 10.382C15.8192 10.2186 15.6906 10.0835 15.5585 9.88415C15.2981 9.92532 15.1812 10.0235 15 10.2121C14.9487 10.2646 14.8975 10.3172 14.8447 10.3713C14.7654 10.4543 14.7654 10.4543 14.6845 10.5389C14.3431 10.8926 14 11.2339 13.628 11.555C13.3923 11.7643 13.1742 11.9906 12.9543 12.2163C12.5465 12.632 12.5465 12.632 12.1159 13.0236C11.7473 13.3448 11.4084 13.6992 11.0635 14.0461C11.04 10.7309 11.0164 7.41568 10.9922 4C10.5448 4 10.0975 4 9.63654 4C9.613 7.3389 9.58945 10.6778 9.5652 14.1179C9.35329 13.9047 9.14138 13.6916 8.92306 13.472C8.79088 13.3552 8.65864 13.2383 8.52507 13.1231C8.28755 12.9123 8.05709 12.6943 7.82607 12.4764C7.47044 12.1411 7.11237 11.8094 6.74887 11.4827C6.53089 11.2852 6.31561 11.0848 6.10033 10.8843C5.9836 10.776 5.86682 10.6677 5.75003 10.5595C5.64861 10.4653 5.54767 10.3705 5.44676 10.2757C5.3902 10.2235 5.33363 10.1712 5.27536 10.1174C5.22661 10.0718 5.17787 10.0263 5.12764 9.97945C4.99888 9.88415 4.99888 9.88415 4.78484 9.88415C4.66471 9.99963 4.66471 9.99963 4.53957 10.1532C4.36726 10.3603 4.19395 10.558 4 10.7452Z" fill="#66283F"/>
+                          </svg>
+                        </span>
+                      </button>
+                      <ul class="footer-accordion-content list-unstyled">
+                        {%- for link in block.settings.menu.links -%}
+                          <li>
+                            <a
+                              href="{{ link.url }}"
+                              class="underline-transition link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}"
+                            >
+                              {{ link.title | escape }}
+                            </a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  {%- when 'brand_information' -%}
+                    <div class="footer-block__brand-info">
+                      {%- if settings.brand_image != blank -%}
+                        {%- assign brand_image_height = settings.brand_image_width
+                          | divided_by: settings.brand_image.aspect_ratio
+                        -%}
+                        <div
+                          class="footer-block__image-wrapper"
+                          style="max-width: min(100%, {{ settings.brand_image_width }}px);"
+                        >
+                          {{
+                            settings.brand_image
+                            | image_url: width: 1100
+                            | image_tag:
+                              loading: 'lazy',
+                              widths: '50, 100, 150, 200, 300, 400, 550, 800, 1100',
+                              height: brand_image_height,
+                              width: settings.brand_image_width
+                          }}
+                        </div>
+                      {%- endif -%}
+                      {%- if settings.brand_headline != blank -%}
+                        <h2 class="footer-block__heading rte">{{ settings.brand_headline }}</h2>
+                      {%- endif -%}
+                      {%- if settings.brand_description != blank -%}
+                        <div class="rte">{{ settings.brand_description }}</div>
+                      {%- endif -%}
+                      {%- if block.settings.show_social and has_social_icons -%}
+                        {%- render 'social-icons', class: 'footer__list-social' -%}
+                      {%- endif -%}
+                    </div>
+                  {%- when 'image' -%}
+                    <div class="footer-block__details-content footer-block-image {{ block.settings.alignment }}">
+                      {%- if block.settings.image != blank -%}
+                        {%- assign image_size_2x = block.settings.image_width | times: 2 | at_most: 5760 -%}
+                        <div
+                          class="footer-block__image-wrapper"
+                          style="max-width: min(100%, {{ block.settings.image_width }}px);"
+                        >
+                          <img
+                            srcset="{{ block.settings.image | image_url: width: block.settings.image_width }}, {{ block.settings.image | image_url: width: image_size_2x }} 2x"
+                            src="{{ block.settings.image | image_url: width: 760 }}"
+                            alt="{{ block.settings.image.alt | escape }}"
+                            loading="lazy"
+                            width="{{ block.settings.image.width }}"
+                            height="{{ block.settings.image.height }}"
+                          >
+                        </div>
+                      {%- else -%}
+                        {{ 'image' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
+                      {%- endif -%}
+                    </div>
+                  {%- when 'logo_newsletter' -%}
+                    <div class="footer-block__logo-newsletter">
+                      {%- if block.settings.logo != blank -%}
+                        <div class="footer-logo mb-32">
+                          <a href="{{ routes.root_url }}">
+                            {{-
+                              block.settings.logo
+                              | image_url: width: 300
+                              | image_tag: loading: 'lazy', class: 'footer-logo__img', alt: block.settings.logo.alt
+                              | default: shop.name
+                            -}}
+                          </a>
+                        </div>
+                      {%- endif -%}
+                      {%- if block.settings.tagline != blank -%}
+                        <p class="footer-tagline mb-24">{{ block.settings.tagline | escape }}</p>
+                      {%- endif -%}
+                      {%- if block.settings.klaviyo_html != blank -%}
+                        <div class="footer-klaviyo">{{ block.settings.klaviyo_html }}</div>
+                      {%- endif -%}
+                    </div>
+                  {%- when 'contact' -%}
+                    {%- if block.settings.heading != blank -%}
+                      {%- comment -%}
+                        Contact heading is inline_richtext — a merchant can embed a link
+                        directly in the text (see the heading field's link toolbar). An
+                        anchor tag can't legally nest inside a button element, so this
+                        toggle uses a div with role=button instead — keeps it
+                        keyboard-operable (see the matching keydown handler in
+                        assets/custom.js) while letting an embedded link inside the
+                        heading stay clickable.
+                      {%- endcomment -%}
+                      <div
+                        class="footer-accordion-toggle flex items-center justify-between gap-x-3 w-full cursor-pointer uppercase"
+                        role="button"
+                        tabindex="0"
+                        aria-expanded="false"
+                      >
+                        <span class="h5 uppercase">{{ block.settings.heading }}</span>
+                        <span class="accordion-icon">
+                          <svg
+                            width="21"
+                            height="21"
+                            viewBox="0 0 21 21"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M4 10.7452C4.22649 11.2763 4.75493 11.6578 5.18283 12.0271C5.42034 12.2378 5.6508 12.4558 5.88182 12.6737C6.23774 13.0093 6.59616 13.3412 6.95985 13.6683C7.21302 13.8976 7.46296 14.1303 7.71307 14.363C8.00961 14.6389 8.30679 14.914 8.60495 15.1881C8.78635 15.3549 8.96712 15.5223 9.14686 15.6909C9.53246 16.0516 9.92017 16.3935 10.35 16.7011C10.3846 16.6655 10.4192 16.6299 10.4548 16.5932C10.688 16.3555 10.9212 16.1228 11.175 15.9073C11.4745 15.6491 11.7494 15.3683 12.0267 15.0866C12.4252 14.6794 12.4252 14.6794 12.8472 14.2973C13.1894 14.0075 13.4968 13.6815 13.8113 13.3622C14.0311 13.1398 14.2496 12.9207 14.4883 12.7186C14.6756 12.5567 14.8543 12.3902 15.0281 12.2138C15.0749 12.1665 15.1216 12.1192 15.1698 12.0705C15.2629 11.9759 15.3558 11.8811 15.4485 11.786C15.7348 11.4942 16.0304 11.2234 16.3433 10.9605C16.2868 10.6868 16.195 10.5745 15.991 10.382C15.8192 10.2186 15.6906 10.0835 15.5585 9.88415C15.2981 9.92532 15.1812 10.0235 15 10.2121C14.9487 10.2646 14.8975 10.3172 14.8447 10.3713C14.7654 10.4543 14.7654 10.4543 14.6845 10.5389C14.3431 10.8926 14 11.2339 13.628 11.555C13.3923 11.7643 13.1742 11.9906 12.9543 12.2163C12.5465 12.632 12.5465 12.632 12.1159 13.0236C11.7473 13.3448 11.4084 13.6992 11.0635 14.0461C11.04 10.7309 11.0164 7.41568 10.9922 4C10.5448 4 10.0975 4 9.63654 4C9.613 7.3389 9.58945 10.6778 9.5652 14.1179C9.35329 13.9047 9.14138 13.6916 8.92306 13.472C8.79088 13.3552 8.65864 13.2383 8.52507 13.1231C8.28755 12.9123 8.05709 12.6943 7.82607 12.4764C7.47044 12.1411 7.11237 11.8094 6.74887 11.4827C6.53089 11.2852 6.31561 11.0848 6.10033 10.8843C5.9836 10.776 5.86682 10.6677 5.75003 10.5595C5.64861 10.4653 5.54767 10.3705 5.44676 10.2757C5.3902 10.2235 5.33363 10.1712 5.27536 10.1174C5.22661 10.0718 5.17787 10.0263 5.12764 9.97945C4.99888 9.88415 4.99888 9.88415 4.78484 9.88415C4.66471 9.99963 4.66471 9.99963 4.53957 10.1532C4.36726 10.3603 4.19395 10.558 4 10.7452Z" fill="#66283F"/>
+                          </svg>
+                        </span>
+                      </div>
+                      <div class="footer-accordion-content">
+                        {%- render 'social-icons', class: 'footer-contact-social' -%}
+                      </div>
+                    {%- else -%}
+                      {%- render 'social-icons', class: 'footer-contact-social' -%}
+                    {%- endif -%}
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.policy_menu != blank -%}
+          <div class="footer__policy-bar">
+            <ul class="footer__policy-list list-unstyled">
+              {%- for link in section.settings.policy_menu.links -%}
+                <li>
+                  <a
+                    href="{{ link.url }}"
+                    class="underline-transition link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}"
+                  >
+                    {{ link.title | escape }}
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endunless -%}
+  {%- endif -%}
+</footer>
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "link_list",
+      "name": "t:sections.footer.blocks.link_list.name",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "t:sections.footer.blocks.link_list.settings.heading.default",
+          "label": "t:sections.footer.blocks.link_list.settings.heading.label"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "default": "footer",
+          "label": "t:sections.footer.blocks.link_list.settings.menu.label"
+        }
+      ]
+    },
+    {
+      "type": "brand_information",
+      "name": "t:sections.footer.blocks.brand_information.name",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.footer.blocks.brand_information.settings.paragraph.content"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_social",
+          "default": true,
+          "label": "t:sections.footer.blocks.brand_information.settings.show_social.label",
+          "info": "t:sections.footer.blocks.brand_information.settings.show_social.info"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.footer.blocks.text.name",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "t:sections.footer.blocks.text.settings.heading.default",
+          "label": "t:sections.footer.blocks.text.settings.heading.label"
+        },
+        {
+          "type": "richtext",
+          "id": "subtext",
+          "default": "t:sections.footer.blocks.text.settings.subtext.default",
+          "label": "t:sections.footer.blocks.text.settings.subtext.label"
+        }
+      ]
+    },
+    {
+      "type": "logo_newsletter",
+      "name": "Logo & Newsletter",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "Tagline",
+          "default": "Life's too long to skip sunscreen"
+        },
+        {
+          "type": "html",
+          "id": "klaviyo_html",
+          "label": "Newsletter embed (Klaviyo HTML)"
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Contact",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Contact"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "range",
+          "id": "image_width",
+          "min": 50,
+          "max": 550,
+          "step": 5,
+          "unit": "px",
+          "label": "Width",
+          "default": 100
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header__1.content",
+      "info": "t:sections.footer.settings.header__1.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "newsletter_enable",
+      "default": true,
+      "label": "t:sections.footer.settings.newsletter_enable.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "newsletter_heading",
+      "default": "t:sections.footer.settings.newsletter_heading.default",
+      "label": "t:sections.footer.settings.newsletter_heading.label"
+    },
+    {
+      "type": "header",
+      "content": "Policy Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "policy_menu",
+      "default": "footer",
+      "label": "Policy Menu"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header__9.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_follow_on_shop",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_follow_on_shop.label",
+      "info": "t:sections.footer.settings.enable_follow_on_shop.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "default": true,
+      "label": "t:sections.footer.settings.show_social.label",
+      "info": "t:sections.footer.settings.show_social.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_country_selector.label",
+      "info": "t:sections.footer.settings.enable_country_selector.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_language_selector",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_language_selector.label",
+      "info": "t:sections.footer.settings.enable_language_selector.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "payment_enable",
+      "default": true,
+      "label": "t:sections.footer.settings.payment_enable.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policy",
+      "default": true,
+      "label": "t:sections.footer.settings.show_policy.label",
+      "info": "t:sections.footer.settings.show_policy.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.footer.settings.margin_top.label",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 55
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 55
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top (mobile)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom (mobile)",
+      "default": 20
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "link_list"
+      },
+      {
+        "type": "text"
+      }
+    ]
+  }
+}
+{% endschema %}

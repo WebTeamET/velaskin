@@ -1,0 +1,62 @@
+{% comment %}
+  Renders one slide of the product video gallery (used by main-product.liquid, 'video-gallery' block).
+  Accepts:
+  - video_media: {Object} uploaded video media (optional)
+  - video_url: {String} external https:// video URL (optional)
+  - video_thumb: {Object} fallback thumbnail image (optional)
+  - poster_id: {String} id for the poster button
+  - block_id: {String} id of the parent block (used in CSS class names)
+  - product: {Object} product (used for the iframe title)
+{% endcomment %}
+
+<div class="swiper-slide">
+  <deferred-media class="deferred-media product-video-gallery__item-{{ block_id }} pda-video-item">
+    <button
+      id="{{ poster_id }}"
+      class="deferred-media__poster product-video-gallery__poster-{{ block_id }} pda-video-poster"
+      type="button"
+      aria-label="{{ 'products.product.media.play_video' | t }}"
+    >
+      <span class="deferred-media__poster-button motion-reduce">
+        <span class="svg-wrapper">{{ 'icon-play.svg' | inline_asset_content }}</span>
+      </span>
+      {%- if video_media != blank and video_media.preview_image -%}
+        <img
+          class="w-full!"
+          src="{{ video_media.preview_image | image_url: width: 600 }}"
+          srcset="{{ video_media.preview_image | image_url: width: 300 }} 300w, {{ video_media.preview_image | image_url: width: 600 }} 600w"
+          sizes="(min-width: 990px) 20vw, 40vw"
+          alt=""
+          loading="lazy"
+          width="600"
+          height="{{ 600 | divided_by: video_media.preview_image.aspect_ratio | ceil }}"
+        >
+      {%- elsif video_thumb != blank -%}
+        <img
+          src="{{ video_thumb | image_url: width: 600 }}"
+          srcset="{{ video_thumb | image_url: width: 300 }} 300w, {{ video_thumb | image_url: width: 600 }} 600w"
+          sizes="(min-width: 990px) 20vw, 40vw"
+          alt=""
+          loading="lazy"
+          width="600"
+          height="{{ 600 | divided_by: video_thumb.aspect_ratio | ceil }}"
+        >
+      {%- endif -%}
+    </button>
+    <template>
+      {%- if video_media != blank and video_media.media_type == 'video' -%}
+        {{ video_media | media_tag: image_size: '1200x', autoplay: true, loop: false, controls: true, preload: 'none' }}
+      {%- else -%}
+        <iframe
+          src="{{ video_url | escape }}"
+          title="{{ product.title | escape }}"
+          referrerpolicy="strict-origin-when-cross-origin"
+          class="js-external-video"
+          allow="autoplay; fullscreen"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      {%- endif -%}
+    </template>
+  </deferred-media>
+</div>

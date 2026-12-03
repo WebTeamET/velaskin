@@ -1,0 +1,736 @@
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-search.css' | asset_url | stylesheet_tag }}
+
+{%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+  {{ 'component-facets.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% if section.settings.image_shape == 'blob' %}
+  {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+{%- unless section.settings.quick_add == 'none' -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+{%- endunless -%}
+
+{%- if section.settings.quick_add == 'standard' -%}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if section.settings.quick_add == 'bulk' -%}
+  <script src="{{ 'quick-add-bulk.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quick-order-list.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+<script src="{{ 'main-search.js' | asset_url }}" defer="defer"></script>
+
+<style>
+  .template-search__header {
+    margin-bottom: 3rem;
+  }
+
+  .template-search__search {
+    margin: 0 auto 3.5rem;
+    max-width: 74.1rem;
+  }
+
+  .template-search__search .search {
+    margin-top: 3rem;
+  }
+
+  .template-search--empty {
+    padding-bottom: 18rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .template-search__header {
+      margin-bottom: 5rem;
+    }
+  }
+
+  .search__button .icon {
+    height: 1.8rem;
+  }
+</style>
+
+{%- liquid
+  assign sort_by = search.sort_by | default: search.default_sort_by
+  assign terms = search.terms | url_encode
+  assign search_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* .ctm-search-pagination */
+  .ctm-search-pagination-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .ctm-search-pagination-{{ section.id }} .ctm-search-pagination__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: var(--color-burgundy);
+    flex-shrink: 0;
+  }
+
+  .ctm-search-pagination-{{ section.id }} .ctm-search-pagination__arrow svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ctm-search-pagination-{{ section.id }} .ctm-search-pagination__arrow--disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .ctm-search-pagination-{{ section.id }} .ctm-search-pagination__numbers {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .ctm-search-pagination-{{ section.id }} .ctm-search-pagination__item {
+    color: var(--color-burgundy);
+    font-size: 16px;
+    text-decoration: none;
+  }
+
+  .ctm-search-pagination-{{ section.id }} .ctm-search-pagination__item--ellipsis {
+    font-size: 12px;
+  }
+
+  .ctm-search-pagination-{{ section.id }} .ctm-search-pagination__item--current {
+    color: var(--color-forest);
+    text-decoration: none;
+  }
+
+  @media screen and (min-width: 990px) {
+    .ctm-search-pagination-{{ section.id }} {
+      gap: 55px;
+      margin-top: 55px;
+    }
+  }
+{%- endstyle -%}
+
+{% paginate search.results by 8 %}
+  <div class="template-search ctm-template-main-search {% unless search.performed and search.results_count > 0 %} template-search--empty{% endunless %} section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient">
+    <div class="template-search__header page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+      <h1 class="h2 font-body! font-semibold!">
+        {%- if search.performed -%}
+          {{- 'templates.search.title' | t -}}
+        {%- else -%}
+          {{- 'general.search.search' | t -}}
+        {%- endif -%}
+      </h1>
+      <div class="template-search__search">
+        {%- if settings.predictive_search_enabled -%}
+          <predictive-search data-loading-text="{{ 'accessibility.loading' | t }}">
+        {%- endif -%}
+        <main-search>
+          <form action="{{ routes.search_url }}" method="get" role="search" class="search">
+            <div class="field">
+              <input
+                class="search__input field__input"
+                id="Search-In-Template"
+                type="search"
+                name="q"
+                value="{{ search.terms | escape }}"
+                placeholder="{{ 'general.search.search' | t }}"
+                {%- if settings.predictive_search_enabled -%}
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-owns="predictive-search-results"
+                  aria-controls="predictive-search-results"
+                  aria-haspopup="listbox"
+                  aria-autocomplete="list"
+                  autocorrect="off"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                {%- endif -%}
+              >
+              <label class="field__label" for="Search-In-Template">{{ 'general.search.search' | t }}</label>
+              <input name="options[prefix]" type="hidden" value="last">
+
+              {%- if settings.predictive_search_enabled -%}
+                <div class="predictive-search predictive-search--search-template" tabindex="-1" data-predictive-search>
+                  {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+                </div>
+
+                <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+              {%- endif -%}
+
+              <button
+                type="reset"
+                class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
+                aria-label="{{ 'general.search.reset' | t }}"
+              >
+                <span class="svg-wrapper">
+                  {{- 'icon-reset.svg' | inline_asset_content -}}
+                </span>
+              </button>
+              <button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+                <span class="svg-wrapper">
+                  {{- 'icon-search.svg' | inline_asset_content -}}
+                </span>
+              </button>
+            </div>
+          </form>
+        </main-search>
+        {%- if settings.predictive_search_enabled -%}
+          </predictive-search>
+        {%- endif -%}
+      </div>
+      {%- if search.performed -%}
+        {%- unless section.settings.enable_filtering or section.settings.enable_sorting -%}
+          {%- if search.results_count > 0 -%}
+            <p role="status">
+              {{ 'templates.search.results_with_count_and_term' | t: terms: search.terms, count: search.results_count }}
+            </p>
+          {%- endif -%}
+        {%- endunless -%}
+        {%- if search.results_count == 0 and search.filters == empty -%}
+          <p role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+    {%- if search.performed -%}
+      {%- if section.settings.enable_sorting
+        and section.settings.filter_type == 'vertical'
+        and search.filters != empty
+      -%}
+        {%- if search.filters != empty -%}
+          {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+            <aside
+              aria-labelledby="verticalTitle"
+              class="facets-wrapper facets-vertical-search-left {% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+              id="main-search-filters"
+              data-id="{{ section.id }}"
+            >
+              {% render 'facets',
+                results: search,
+                enable_filtering: section.settings.enable_filtering,
+                enable_sorting: section.settings.enable_sorting,
+                filter_type: section.settings.filter_type,
+                paginate: paginate
+              %}
+            </aside>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+      <div
+        {% if section.settings.filter_type == 'vertical' %}
+          class="facets-vertical container-100"
+        {% endif %}
+      >
+        {%- if search.filters != empty -%}
+          {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+            <aside
+              aria-labelledby="verticalTitle"
+              class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+              id="main-search-filters"
+              data-id="{{ section.id }}"
+            >
+              {% render 'facets',
+                results: search,
+                enable_filtering: section.settings.enable_filtering,
+                enable_sorting: section.settings.enable_sorting,
+                filter_type: section.settings.filter_type,
+                paginate: paginate
+              %}
+            </aside>
+          {%- endif -%}
+        {%- endif -%}
+        <div class="product-grid-container" id="ProductGridContainer">
+          {%- if search.results.size == 0 and search.filters != empty -%}
+            <div
+              class="template-search__results collection collection--empty{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+              id="product-grid"
+              data-id="{{ section.id }}"
+            >
+              <div class="loading-overlay gradient"></div>
+              <div class="title-wrapper center">
+                <h2 class="title title--primary">
+                  {{ 'sections.collection_template.empty' | t -}}
+                  <br>
+                  {{
+                    'sections.collection_template.use_fewer_filters_html'
+                    | t: link: search_url, class: 'underlined-link link'
+                  }}
+                </h2>
+              </div>
+            </div>
+          {%- else -%}
+            <div
+              class="template-search__results collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+              id="product-grid"
+              data-id="{{ section.id }}"
+            >
+              <div class="loading-overlay gradient"></div>
+              <ul
+                class="grid ctm-main-search-grid product-grid  grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop"
+                role="list"
+              >
+                {%- assign skip_card_product_styles = false -%}
+                {%- for item in search.results -%}
+                  {% assign lazy_load = false %}
+                  {%- if forloop.index > 2 -%}
+                    {%- assign lazy_load = true -%}
+                  {%- endif -%}
+
+                  <li
+                    class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                    {% if settings.animations_reveal_on_scroll %}
+                      data-cascade
+                    {% endif %}
+                  >
+                    {%- case item.object_type -%}
+                      {%- when 'product' -%}
+                        {% render 'card-product',
+                          card_product: item,
+                          media_aspect_ratio: section.settings.image_ratio,
+                          image_shape: section.settings.image_shape,
+                          show_secondary_image: section.settings.show_secondary_image,
+                          show_vendor: section.settings.show_vendor,
+                          show_rating: section.settings.show_rating,
+                          lazy_load: lazy_load,
+                          skip_styles: skip_card_product_styles,
+                          product_view_context: 'search'
+                        %}
+                        {%- assign skip_card_product_styles = true -%}
+                      {%- when 'article' -%}
+                        {% render 'article-card',
+                          article: item,
+                          show_image: true,
+                          show_placeholder: true,
+                          show_date: section.settings.article_show_date,
+                          show_author: section.settings.article_show_author,
+                          show_badge: true,
+                          media_aspect_ratio: 1,
+                          lazy_load: lazy_load
+                        %}
+                      {%- when 'page' -%}
+                        <div class="article-card-wrapper card-wrapper underline-links-hover">
+                          <div
+                            class="card card--card card--text ratio color-{{ settings.blog_card_color_scheme }}"
+                            style="--ratio-percent: 100%;"
+                          >
+                            <div class="card__content">
+                              <div class="card__information">
+                                <h3 class="card__heading">
+                                  <a href="{{ item.url }}" class="full-unstyled-link">
+                                    {{ item.title | truncate: 50 | escape }}
+                                  </a>
+                                </h3>
+                              </div>
+                              <div class="card__badge {{ settings.badge_position }}">
+                                <span class="badge color-{{ settings.color_schemes | first }}">
+                                  {{- 'templates.search.page' | t -}}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    {%- endcase -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+              {%- if paginate.pages > 1 -%}
+                <nav
+                  class="ctm-search-pagination ctm-search-pagination-{{ section.id }}"
+                  role="navigation"
+                  aria-label="{{ 'general.pagination.label' | t }}"
+                >
+                  {%- liquid
+                    assign csp_prev_class = 'ctm-search-pagination__arrow ctm-search-pagination__arrow--prev'
+                    unless paginate.previous
+                      assign csp_prev_class = csp_prev_class | append: ' ctm-search-pagination__arrow--disabled'
+                    endunless
+                  -%}
+                  {%- if paginate.previous -%}
+                    <a
+                      href="{{ paginate.previous.url }}"
+                      class="{{ csp_prev_class }}"
+                      aria-label="{{ 'general.pagination.previous' | t }}"
+                    >
+                      <svg
+                        width="29"
+                        height="29"
+                        viewBox="0 0 28.3433 28.8171"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path transform="rotate(-90 14.17165 14.40855)" d="M22.3433 13.886C22.0434 13.1828 21.3437 12.6777 20.7772 12.1888C20.4627 11.9097 20.1576 11.621 19.8517 11.3325C19.3804 10.8883 18.9058 10.4487 18.4243 10.0157C18.0891 9.71211 17.7581 9.40392 17.427 9.09584C17.0343 8.73059 16.6409 8.36629 16.2461 8.00339C16.0059 7.78253 15.7665 7.56085 15.5286 7.33759C15.018 6.86002 14.5046 6.4073 13.9355 6C13.8897 6.04715 13.8439 6.09431 13.7967 6.14289C13.4879 6.45763 13.1793 6.7658 12.8432 7.05107C12.4467 7.39299 12.0827 7.76481 11.7154 8.13777C11.1878 8.67696 11.1878 8.67696 10.629 9.1829C10.176 9.56656 9.76893 9.99822 9.35258 10.421C9.06158 10.7154 8.77221 11.0055 8.45622 11.2732C8.20821 11.4875 7.9715 11.7079 7.74142 11.9416C7.6795 12.0042 7.61757 12.0668 7.55377 12.1312C7.4305 12.2565 7.30748 12.3821 7.18475 12.5079C6.8057 12.8944 6.4143 13.2529 6 13.601C6.07483 13.9634 6.19642 14.1121 6.46645 14.367C6.69393 14.5833 6.86425 14.7622 7.03917 15.0261C7.38393 14.9716 7.53868 14.8416 7.77869 14.5919C7.84652 14.5223 7.91435 14.4528 7.98424 14.3811C8.08927 14.2712 8.08927 14.2712 8.19643 14.1591C8.64843 13.6908 9.10274 13.2389 9.5953 12.8138C9.90729 12.5367 10.196 12.237 10.4873 11.9382C11.0273 11.3877 11.0273 11.3877 11.5973 10.8694C12.0854 10.444 12.5341 9.97473 12.9908 9.51544C13.022 13.905 13.0531 18.2945 13.0853 22.8171C13.6776 22.8171 14.2699 22.8171 14.8802 22.8171C14.9114 18.3962 14.9425 13.9753 14.9747 9.42043C15.2552 9.70261 15.5358 9.9848 15.8249 10.2755C15.9999 10.4303 16.175 10.585 16.3518 10.7376C16.6663 11.0166 16.9715 11.3053 17.2774 11.5938C17.7482 12.0377 18.2223 12.477 18.7036 12.9095C18.9923 13.1711 19.2773 13.4364 19.5624 13.7019C19.7169 13.8453 19.8715 13.9886 20.0262 14.1319C20.1605 14.2567 20.2941 14.3821 20.4277 14.5076C20.5026 14.5768 20.5775 14.646 20.6547 14.7173C20.7192 14.7776 20.7837 14.8379 20.8502 14.8999C21.0207 15.0261 21.0207 15.0261 21.3041 15.0261C21.4632 14.8732 21.4632 14.8732 21.6289 14.6698C21.857 14.3956 22.0865 14.1339 22.3433 13.886Z" fill="currentColor"/>
+                      </svg>
+                    </a>
+                  {%- else -%}
+                    <span
+                      class="{{ csp_prev_class }}"
+                      aria-disabled="true"
+                      aria-label="{{ 'general.pagination.previous' | t }}"
+                    >
+                      <svg
+                        width="29"
+                        height="29"
+                        viewBox="0 0 28.3433 28.8171"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path transform="rotate(-90 14.17165 14.40855)" d="M22.3433 13.886C22.0434 13.1828 21.3437 12.6777 20.7772 12.1888C20.4627 11.9097 20.1576 11.621 19.8517 11.3325C19.3804 10.8883 18.9058 10.4487 18.4243 10.0157C18.0891 9.71211 17.7581 9.40392 17.427 9.09584C17.0343 8.73059 16.6409 8.36629 16.2461 8.00339C16.0059 7.78253 15.7665 7.56085 15.5286 7.33759C15.018 6.86002 14.5046 6.4073 13.9355 6C13.8897 6.04715 13.8439 6.09431 13.7967 6.14289C13.4879 6.45763 13.1793 6.7658 12.8432 7.05107C12.4467 7.39299 12.0827 7.76481 11.7154 8.13777C11.1878 8.67696 11.1878 8.67696 10.629 9.1829C10.176 9.56656 9.76893 9.99822 9.35258 10.421C9.06158 10.7154 8.77221 11.0055 8.45622 11.2732C8.20821 11.4875 7.9715 11.7079 7.74142 11.9416C7.6795 12.0042 7.61757 12.0668 7.55377 12.1312C7.4305 12.2565 7.30748 12.3821 7.18475 12.5079C6.8057 12.8944 6.4143 13.2529 6 13.601C6.07483 13.9634 6.19642 14.1121 6.46645 14.367C6.69393 14.5833 6.86425 14.7622 7.03917 15.0261C7.38393 14.9716 7.53868 14.8416 7.77869 14.5919C7.84652 14.5223 7.91435 14.4528 7.98424 14.3811C8.08927 14.2712 8.08927 14.2712 8.19643 14.1591C8.64843 13.6908 9.10274 13.2389 9.5953 12.8138C9.90729 12.5367 10.196 12.237 10.4873 11.9382C11.0273 11.3877 11.0273 11.3877 11.5973 10.8694C12.0854 10.444 12.5341 9.97473 12.9908 9.51544C13.022 13.905 13.0531 18.2945 13.0853 22.8171C13.6776 22.8171 14.2699 22.8171 14.8802 22.8171C14.9114 18.3962 14.9425 13.9753 14.9747 9.42043C15.2552 9.70261 15.5358 9.9848 15.8249 10.2755C15.9999 10.4303 16.175 10.585 16.3518 10.7376C16.6663 11.0166 16.9715 11.3053 17.2774 11.5938C17.7482 12.0377 18.2223 12.477 18.7036 12.9095C18.9923 13.1711 19.2773 13.4364 19.5624 13.7019C19.7169 13.8453 19.8715 13.9886 20.0262 14.1319C20.1605 14.2567 20.2941 14.3821 20.4277 14.5076C20.5026 14.5768 20.5775 14.646 20.6547 14.7173C20.7192 14.7776 20.7837 14.8379 20.8502 14.8999C21.0207 15.0261 21.0207 15.0261 21.3041 15.0261C21.4632 14.8732 21.4632 14.8732 21.6289 14.6698C21.857 14.3956 22.0865 14.1339 22.3433 13.886Z" fill="currentColor"/>
+                      </svg>
+                    </span>
+                  {%- endif -%}
+                  <ul class="ctm-search-pagination__numbers list-unstyled" role="list">
+                    {%- for part in paginate.parts -%}
+                      <li>
+                        {%- if part.is_link -%}
+                          <a
+                            href="{{ part.url }}"
+                            class="ctm-search-pagination__item"
+                            aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+                          >
+                            {{- part.title -}}
+                          </a>
+                        {%- else -%}
+                          {%- if part.title == paginate.current_page -%}
+                            <span
+                              class="ctm-search-pagination__item ctm-search-pagination__item--current"
+                              aria-current="page"
+                              aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+                            >
+                              {{- part.title -}}
+                            </span>
+                          {%- else -%}
+                            <span class="ctm-search-pagination__item ctm-search-pagination__item--ellipsis">
+                              {{- part.title -}}
+                            </span>
+                          {%- endif -%}
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                  {%- liquid
+                    assign csp_next_class = 'ctm-search-pagination__arrow ctm-search-pagination__arrow--next'
+                    unless paginate.next
+                      assign csp_next_class = csp_next_class | append: ' ctm-search-pagination__arrow--disabled'
+                    endunless
+                  -%}
+                  {%- if paginate.next -%}
+                    <a
+                      href="{{ paginate.next.url }}"
+                      class="{{ csp_next_class }}"
+                      aria-label="{{ 'general.pagination.next' | t }}"
+                    >
+                      <svg
+                        width="29"
+                        height="29"
+                        viewBox="0 0 28.3433 28.8171"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path transform="rotate(90 14.17165 14.40855)" d="M22.3433 13.886C22.0434 13.1828 21.3437 12.6777 20.7772 12.1888C20.4627 11.9097 20.1576 11.621 19.8517 11.3325C19.3804 10.8883 18.9058 10.4487 18.4243 10.0157C18.0891 9.71211 17.7581 9.40392 17.427 9.09584C17.0343 8.73059 16.6409 8.36629 16.2461 8.00339C16.0059 7.78253 15.7665 7.56085 15.5286 7.33759C15.018 6.86002 14.5046 6.4073 13.9355 6C13.8897 6.04715 13.8439 6.09431 13.7967 6.14289C13.4879 6.45763 13.1793 6.7658 12.8432 7.05107C12.4467 7.39299 12.0827 7.76481 11.7154 8.13777C11.1878 8.67696 11.1878 8.67696 10.629 9.1829C10.176 9.56656 9.76893 9.99822 9.35258 10.421C9.06158 10.7154 8.77221 11.0055 8.45622 11.2732C8.20821 11.4875 7.9715 11.7079 7.74142 11.9416C7.6795 12.0042 7.61757 12.0668 7.55377 12.1312C7.4305 12.2565 7.30748 12.3821 7.18475 12.5079C6.8057 12.8944 6.4143 13.2529 6 13.601C6.07483 13.9634 6.19642 14.1121 6.46645 14.367C6.69393 14.5833 6.86425 14.7622 7.03917 15.0261C7.38393 14.9716 7.53868 14.8416 7.77869 14.5919C7.84652 14.5223 7.91435 14.4528 7.98424 14.3811C8.08927 14.2712 8.08927 14.2712 8.19643 14.1591C8.64843 13.6908 9.10274 13.2389 9.5953 12.8138C9.90729 12.5367 10.196 12.237 10.4873 11.9382C11.0273 11.3877 11.0273 11.3877 11.5973 10.8694C12.0854 10.444 12.5341 9.97473 12.9908 9.51544C13.022 13.905 13.0531 18.2945 13.0853 22.8171C13.6776 22.8171 14.2699 22.8171 14.8802 22.8171C14.9114 18.3962 14.9425 13.9753 14.9747 9.42043C15.2552 9.70261 15.5358 9.9848 15.8249 10.2755C15.9999 10.4303 16.175 10.585 16.3518 10.7376C16.6663 11.0166 16.9715 11.3053 17.2774 11.5938C17.7482 12.0377 18.2223 12.477 18.7036 12.9095C18.9923 13.1711 19.2773 13.4364 19.5624 13.7019C19.7169 13.8453 19.8715 13.9886 20.0262 14.1319C20.1605 14.2567 20.2941 14.3821 20.4277 14.5076C20.5026 14.5768 20.5775 14.646 20.6547 14.7173C20.7192 14.7776 20.7837 14.8379 20.8502 14.8999C21.0207 15.0261 21.0207 15.0261 21.3041 15.0261C21.4632 14.8732 21.4632 14.8732 21.6289 14.6698C21.857 14.3956 22.0865 14.1339 22.3433 13.886Z" fill="currentColor"/>
+                      </svg>
+                    </a>
+                  {%- else -%}
+                    <span
+                      class="{{ csp_next_class }}"
+                      aria-disabled="true"
+                      aria-label="{{ 'general.pagination.next' | t }}"
+                    >
+                      <svg
+                        width="29"
+                        height="29"
+                        viewBox="0 0 28.3433 28.8171"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path transform="rotate(90 14.17165 14.40855)" d="M22.3433 13.886C22.0434 13.1828 21.3437 12.6777 20.7772 12.1888C20.4627 11.9097 20.1576 11.621 19.8517 11.3325C19.3804 10.8883 18.9058 10.4487 18.4243 10.0157C18.0891 9.71211 17.7581 9.40392 17.427 9.09584C17.0343 8.73059 16.6409 8.36629 16.2461 8.00339C16.0059 7.78253 15.7665 7.56085 15.5286 7.33759C15.018 6.86002 14.5046 6.4073 13.9355 6C13.8897 6.04715 13.8439 6.09431 13.7967 6.14289C13.4879 6.45763 13.1793 6.7658 12.8432 7.05107C12.4467 7.39299 12.0827 7.76481 11.7154 8.13777C11.1878 8.67696 11.1878 8.67696 10.629 9.1829C10.176 9.56656 9.76893 9.99822 9.35258 10.421C9.06158 10.7154 8.77221 11.0055 8.45622 11.2732C8.20821 11.4875 7.9715 11.7079 7.74142 11.9416C7.6795 12.0042 7.61757 12.0668 7.55377 12.1312C7.4305 12.2565 7.30748 12.3821 7.18475 12.5079C6.8057 12.8944 6.4143 13.2529 6 13.601C6.07483 13.9634 6.19642 14.1121 6.46645 14.367C6.69393 14.5833 6.86425 14.7622 7.03917 15.0261C7.38393 14.9716 7.53868 14.8416 7.77869 14.5919C7.84652 14.5223 7.91435 14.4528 7.98424 14.3811C8.08927 14.2712 8.08927 14.2712 8.19643 14.1591C8.64843 13.6908 9.10274 13.2389 9.5953 12.8138C9.90729 12.5367 10.196 12.237 10.4873 11.9382C11.0273 11.3877 11.0273 11.3877 11.5973 10.8694C12.0854 10.444 12.5341 9.97473 12.9908 9.51544C13.022 13.905 13.0531 18.2945 13.0853 22.8171C13.6776 22.8171 14.2699 22.8171 14.8802 22.8171C14.9114 18.3962 14.9425 13.9753 14.9747 9.42043C15.2552 9.70261 15.5358 9.9848 15.8249 10.2755C15.9999 10.4303 16.175 10.585 16.3518 10.7376C16.6663 11.0166 16.9715 11.3053 17.2774 11.5938C17.7482 12.0377 18.2223 12.477 18.7036 12.9095C18.9923 13.1711 19.2773 13.4364 19.5624 13.7019C19.7169 13.8453 19.8715 13.9886 20.0262 14.1319C20.1605 14.2567 20.2941 14.3821 20.4277 14.5076C20.5026 14.5768 20.5775 14.646 20.6547 14.7173C20.7192 14.7776 20.7837 14.8379 20.8502 14.8999C21.0207 15.0261 21.0207 15.0261 21.3041 15.0261C21.4632 14.8732 21.4632 14.8732 21.6289 14.6698C21.857 14.3956 22.0865 14.1339 22.3433 13.886Z" fill="currentColor"/>
+                      </svg>
+                    </span>
+                  {%- endif -%}
+                </nav>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+{% endpaginate %}
+{% if section.settings.image_shape == 'arch' %}
+  {{ 'mask-arch.svg' | inline_asset_content }}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-search.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.main-search.settings.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "2",
+      "label": "t:sections.main-search.settings.columns_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.main-search.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.main-search.settings.columns_mobile.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-search.settings.header__1.content"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.main-search.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.main-search.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.main-search.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "adapt",
+      "label": "t:sections.main-search.settings.image_ratio.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.all.image_shape.options__1.label"
+        },
+        {
+          "value": "arch",
+          "label": "t:sections.all.image_shape.options__2.label"
+        },
+        {
+          "value": "blob",
+          "label": "t:sections.all.image_shape.options__3.label"
+        },
+        {
+          "value": "chevronleft",
+          "label": "t:sections.all.image_shape.options__4.label"
+        },
+        {
+          "value": "chevronright",
+          "label": "t:sections.all.image_shape.options__5.label"
+        },
+        {
+          "value": "diamond",
+          "label": "t:sections.all.image_shape.options__6.label"
+        },
+        {
+          "value": "parallelogram",
+          "label": "t:sections.all.image_shape.options__7.label"
+        },
+        {
+          "value": "round",
+          "label": "t:sections.all.image_shape.options__8.label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.all.image_shape.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.main-search.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "t:sections.main-search.settings.show_vendor.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": false,
+      "label": "t:sections.main-search.settings.show_rating.label",
+      "info": "t:sections.main-search.settings.show_rating.info"
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "default": "none",
+      "label": "t:sections.main-collection-product-grid.settings.quick_add.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_1"
+        },
+        {
+          "value": "standard",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_2"
+        },
+        {
+          "value": "bulk",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_3"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection-product-grid.settings.header__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_filtering.label",
+      "info": "t:sections.main-collection-product-grid.settings.enable_filtering.info"
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__1.label"
+        },
+        {
+          "value": "vertical",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__3.label"
+        }
+      ],
+      "default": "horizontal",
+      "label": "t:sections.main-collection-product-grid.settings.filter_type.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-search.settings.header__2.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "article_show_date",
+      "default": true,
+      "label": "t:sections.main-search.settings.article_show_date.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "article_show_author",
+      "default": false,
+      "label": "t:sections.main-search.settings.article_show_author.label"
+    },
+    {
+      "type": "header",
+      "content": "Desktop spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Mobile spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

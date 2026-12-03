@@ -1,0 +1,144 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "custom_logo_marquee_nTYpkW": {
+      "type": "custom-logo-marquee",
+      "blocks": {
+        "logo_9R4zjW": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/elle.png",
+            "name": "elle"
+          }
+        },
+        "logo_LN6CQi": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/wwd.png",
+            "name": ""
+          }
+        },
+        "logo_pNDRCz": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/vogue.png",
+            "name": ""
+          }
+        },
+        "logo_HJPUtf": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/forbes.png",
+            "name": ""
+          }
+        },
+        "logo_PyBiNz": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/www.png",
+            "name": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_9R4zjW",
+        "logo_LN6CQi",
+        "logo_pNDRCz",
+        "logo_HJPUtf",
+        "logo_PyBiNz"
+      ],
+      "disabled": true,
+      "name": "Logo marquee",
+      "settings": {
+        "heading": "Featured in",
+        "heading_color": "#fffcf2",
+        "color_scheme": "",
+        "speed": 30,
+        "direction": "left",
+        "pause_on_hover": true,
+        "logo_opacity": 55,
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "padding_top_mobile": 14,
+        "padding_bottom_mobile": 14,
+        "custom_class": ""
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "logo_newsletter_wb7hhT": {
+          "type": "logo_newsletter",
+          "settings": {
+            "logo": "shopify://shop_images/footer-logo.png",
+            "tagline": "Life's too long to skip sunscreen",
+            "klaviyo_html": "<div class=\"klaviyo-form-TsKJhc\"></div>"
+          }
+        },
+        "link_list_UfWGVt": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer"
+          }
+        },
+        "link_list_yXhVVb": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Learn",
+            "menu": "footer-menu-learn"
+          }
+        },
+        "link_list_6H3gUN": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer-help"
+          }
+        },
+        "contact_eji4Ka": {
+          "type": "contact",
+          "settings": {
+            "heading": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_newsletter_wb7hhT",
+        "link_list_UfWGVt",
+        "link_list_yXhVVb",
+        "link_list_6H3gUN",
+        "contact_eji4Ka"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "newsletter_enable": false,
+        "newsletter_heading": "Subscribe to our emails",
+        "policy_menu": "footer-menu-policies",
+        "enable_follow_on_shop": false,
+        "show_social": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "payment_enable": false,
+        "show_policy": false,
+        "margin_top": 0,
+        "bg_color": "",
+        "padding_top": 55,
+        "padding_bottom": 55,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28
+      }
+    }
+  },
+  "order": ["custom_logo_marquee_nTYpkW", "footer"]
+}

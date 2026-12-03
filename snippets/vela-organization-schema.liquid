@@ -1,0 +1,26 @@
+{%- comment -%} Organization structured data. Edited Nov 2026 for search and AI visibility. {%- endcomment -%}
+{%- capture vela_same_as -%}
+  {%- assign vela_socials = settings.social_twitter_link | append: '|' | append: settings.social_facebook_link | append: '|' | append: settings.social_pinterest_link | append: '|' | append: settings.social_instagram_link | append: '|' | append: settings.social_tiktok_link | append: '|' | append: settings.social_tumblr_link | append: '|' | append: settings.social_snapchat_link | append: '|' | append: settings.social_youtube_link | append: '|' | append: settings.social_vimeo_link | split: '|' -%}
+  {%- assign vela_first = true -%}
+  {%- for s in vela_socials -%}
+    {%- if s != blank -%}{%- unless vela_first -%},{%- endunless -%}{{ s | json }}{%- assign vela_first = false -%}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    "alternateName": "VELA",
+    "url": {{ request.origin | json }},
+    {% if settings.logo %}
+      "logo": {{ settings.logo | image_url: width: 500 | json }},
+    {% endif %}
+    "description": "Dermatologist-founded daily sunscreen brand. Makers of Cloudwear Daily SPF 30 PA+++.",
+    "founder": [
+      { "@type": "Person", "name": "Ju Rhyu" },
+      { "@type": "Person", "name": "Aimee Paik", "honorificPrefix": "Dr.", "jobTitle": "Board-certified dermatologist" }
+    ],
+    "sameAs": [{{ vela_same_as }}]
+  }
+</script>

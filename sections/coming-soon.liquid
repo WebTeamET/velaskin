@@ -1,0 +1,107 @@
+{{ 'section-coming-soon.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #ComingSoon-{{ section.id }} {
+    --coming-soon-background: {{ section.settings.background_color }};
+    --coming-soon-border: {{ section.settings.border_color }};
+    --coming-soon-heading: {{ section.settings.heading_color }};
+    --coming-soon-text: {{ section.settings.text_color }};
+    --coming-soon-accent: {{ section.settings.accent_color }};
+  }
+{%- endstyle -%}
+
+<div id="ComingSoon-{{ section.id }}" class="coming-soon">
+  <div class="coming-soon__intro">
+    <div class="coming-soon__title">
+      <p class="coming-soon__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h1 class="coming-soon__heading">{{ section.settings.heading | newline_to_br }}</h1>
+    </div>
+
+    <div class="coming-soon__email">
+      {{ section.settings.klaviyo_embed }}
+    </div>
+  </div>
+
+  <div class="coming-soon__brand">
+    {%- if section.settings.logo != blank -%}
+      {{
+        section.settings.logo
+        | image_url: width: 550
+        | image_tag: widths: '275, 550', width: 275, height: 100, class: 'coming-soon__logo', alt: shop.name
+      }}
+    {%- endif -%}
+    <p class="coming-soon__tagline">{{ section.settings.tagline | newline_to_br }}</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Coming soon",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Coming soon"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Life’s too long\nto skip sunscreen."
+    },
+    {
+      "type": "liquid",
+      "id": "klaviyo_embed",
+      "label": "Klaviyo embed code",
+      "info": "Paste the embedded signup form code from Klaviyo."
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "There’s a method\nto our protection"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#66283F"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border",
+      "default": "#30BD91"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent (eyebrow, subscribe)",
+      "default": "#30BD91"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#FFFCF2"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body text",
+      "default": "#FFFFFF"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coming soon"
+    }
+  ]
+}
+{% endschema %}

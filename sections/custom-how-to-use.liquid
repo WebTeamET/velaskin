@@ -1,0 +1,183 @@
+{%- liquid
+  assign htu_entry = product.metafields.custom.how_to_use.value
+  assign htu_video = htu_entry.video.value
+-%}
+
+{%- if htu_entry != blank -%}
+  {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+
+  {% style %}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }};
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+    @media screen and (min-width: 990px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+
+    /* Force GPU compositing so the browser renders the video at the
+       display's native pixel density rather than downsampling in software. */
+    .htu-media-{{ section.id }} video,
+    .htu-media-{{ section.id }} iframe {
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+  {% endstyle %}
+
+  <section class="htu-section htu-section-{{ section.id }} {{ section.settings.custom_class }}">
+    <div
+      class="htu-wrap htu-wrap-{{ section.id }} section-{{ section.id }}-padding flex flex-col 990:flex-row items-stretch gap-20 990:gap-60 1440:gap-100 container-100 w-full"
+    >
+      <div
+        class="htu-media htu-media-{{ section.id }} w-full h-380 990:h-auto 990:flex-1 990:min-w-0 990:aspect-[9/12.1] 1600:w-1/2 1600:flex-[unset] relative overflow-hidden"
+      >
+        {%- if htu_video != blank -%}
+          <deferred-media class="deferred-media htu-media__deferred absolute inset-0 block">
+            <button
+              id="Deferred-Poster-{{ section.id }}"
+              class="deferred-media__poster htu-media__poster w-full h-full block"
+              type="button"
+              aria-label="{{ 'products.product.media.play_video' | t }}"
+            >
+              <span
+                class="deferred-media__poster-button motion-reduce w-60! h-60! 1199:w-100! 1199:h-100! bg-transparent! border-0! shadow-none!"
+              >
+                <span class="svg-wrapper w-full! h-full!">
+                  {{- 'icon-how-to-use-play.svg' | inline_asset_content -}}
+                </span>
+              </span>
+              {%- if htu_video.preview_image != blank -%}
+                {%- liquid
+                  assign htu_alt = htu_entry.title.value | default: product.title | escape
+                -%}
+                {{-
+                  htu_video.preview_image
+                  | image_url: width: 2400
+                  | image_tag:
+                    alt: htu_alt,
+                    loading: 'lazy',
+                    widths: '600,800,1000,1200,1600,2000,2400',
+                    sizes: '(min-width: 1600px) 50vw, (min-width: 990px) 55vw, 100vw',
+                    class: 'htu-media__img w-full! h-full object-cover block'
+                -}}
+              {%- endif -%}
+            </button>
+            <template class="w-full h-full">
+              {{
+                htu_video
+                | media_tag:
+                  image_size: '2400x',
+                  autoplay: true,
+                  loop: false,
+                  controls: true,
+                  preload: 'metadata',
+                  playsinline: true,
+                  class: 'w-full h-full object-cover'
+              }}
+            </template>
+          </deferred-media>
+        {%- endif -%}
+      </div>
+
+      <div
+        class="htu-box htu-box-{{ section.id }} flex flex-col justify-center w-full p-20 990:py-20 990:px-55 990:basis-380 1199:basis-616 990:w-616 990:grow-0 990:shrink-0 1600:w-1/2 1600:flex-[unset] border-solid border-green border-4! 990:border-[6px]!"
+      >
+        <div class="htu-copy htu-copy-{{ section.id }} flex flex-col w-full gap-20 990:gap-28">
+          {%- if htu_entry.caption.value != blank or htu_entry.title.value != blank -%}
+            <div class="htu-title-wrap flex flex-col w-full">
+              {%- if htu_entry.caption.value != blank -%}
+                <p class="htu-eyebrow text-forest font-body font-semibold! text-16 uppercase mb-0">
+                  {{- htu_entry.caption.value | escape -}}
+                </p>
+              {%- endif -%}
+              {%- if htu_entry.title.value != blank -%}
+                <h2 class="htu-title text-burgundy mb-0 antialiased">{{ htu_entry.title.value | escape }}</h2>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- if htu_entry.descriptions.value != blank -%}
+            <div class="htu-body content content-burgundy content-p-20 w-full [&_p]:antialiased!">
+              {{ htu_entry.descriptions | metafield_tag }}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "How to Use",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#E9F8E7"
+    },
+    { "type": "header", "content": "Desktop Padding" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    },
+    { "type": "header", "content": "Mobile Padding" },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 55
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 55
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS Class"
+    }
+  ],
+  "presets": [
+    {
+      "name": "How to Use"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,331 @@
+@font-face {
+  font-family: "Kalice-Trial";
+  src:
+    url("Kalice-Trial-Regular.woff2") format("woff2"),
+    url("Kalice-Trial-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC Marfa Trial";
+  src: url("ABCMarfa-Regular-Trial.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC Marfa Trial";
+  src: url("ABCMarfa-Semibold-Trial.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+.coming-soon {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 4rem;
+  min-height: 100vh;
+  padding: 30px;
+  border: 10px solid var(--coming-soon-border);
+  background-color: var(--coming-soon-background);
+  box-sizing: border-box;
+}
+
+.coming-soon__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 110px;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.coming-soon__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.coming-soon__eyebrow {
+  margin: 0;
+  font-family: "ABC Marfa Trial", var(--font-body-family);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: normal;
+  text-transform: uppercase;
+  color: var(--coming-soon-accent);
+}
+
+.coming-soon__heading {
+  margin: 0;
+  font-family: "Kalice-Trial", var(--font-heading-family);
+  font-weight: 400;
+  font-size: 120px;
+  line-height: 1.185;
+  color: var(--coming-soon-heading);
+  word-break: break-word;
+}
+
+.coming-soon__email {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  max-width: 556px;
+}
+
+/* Klaviyo embedded form overrides — Klaviyo renders real DOM (not an iframe) with
+   stable classes (klaviyo-form, klaviyo-form-richtext, klaviyo-emailinput,
+   klaviyo-form-button) but auto-generated hash classes for layout wrappers, so
+   the row container is targeted by its inline flex-direction style instead. */
+.coming-soon__email .klaviyo-form-Wb9ab8,
+.coming-soon__email .klaviyo-form {
+  width: 100% !important;
+}
+
+.coming-soon__email form.klaviyo-form {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding-bottom: 10px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-sizing: border-box !important;
+  letter-spacing: normal !important;
+}
+
+.coming-soon__email .klaviyo-form-richtext,
+.coming-soon__email input[type="email"],
+.coming-soon__email .klaviyo-form-button {
+  letter-spacing: normal !important;
+}
+
+.coming-soon__email .klaviyo-form-richtext {
+  font-family: "ABC Marfa Trial", var(--font-body-family) !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  color: var(--coming-soon-text) !important;
+}
+
+.coming-soon__email [style*="flex-direction: row"] {
+  width: 100% !important;
+}
+
+.coming-soon__email [style*="flex-direction: row"] > div:first-child {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+.coming-soon__email [style*="flex-direction: row"] > div:last-child {
+  flex: 0 0 auto !important;
+  width: auto !important;
+}
+
+.coming-soon__email .klaviyo-emailinput,
+.coming-soon__email .klaviyo-emailinput > div {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.coming-soon__email input[type="email"] {
+  width: 100% !important;
+  font-family: "ABC Marfa Trial", var(--font-body-family) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  text-transform: uppercase !important;
+  padding-left: 0 !important;
+}
+
+.coming-soon__email .klaviyo-form-button,
+.coming-soon__email .klaviyo-form-button button {
+  font-family: "ABC Marfa Trial", var(--font-body-family) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  padding: 0 !important;
+}
+
+.coming-soon__email input,
+.coming-soon__email button,
+.coming-soon__email input:focus,
+.coming-soon__email input:focus-visible,
+.coming-soon__email button:focus,
+.coming-soon__email button:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.coming-soon__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 230px;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.coming-soon__logo {
+  width: 275px;
+  height: 100px;
+  object-fit: contain;
+  display: block;
+}
+
+.coming-soon__tagline {
+  margin: 0;
+  font-family: "ABC Marfa Trial", var(--font-body-family);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: normal;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--coming-soon-text);
+}
+
+.needsclick.kl-private-reset-css-Xuajs1
+  .go2296027010[data-testid="form-component"],
+.needsclick.kl-private-reset-css-Xuajs1
+  .go310894487[data-testid="form-component"] {
+  max-width: 100% !important;
+}
+
+.needsclick.kl-private-reset-css-Xuajs1
+  .go2296027010[data-testid="form-component"]
+  h1
+  span,
+.needsclick.kl-private-reset-css-Xuajs1
+  .go310894487[data-testid="form-component"]
+  p
+  span,
+.needsclick.kl-private-reset-css-Xuajs1
+  .go2268292371[data-testid="form-component"]
+  p {
+  font-family: "ABC Marfa Trial", var(--font-body-family) !important;
+}
+
+.needsclick.kl-private-reset-css-Xuajs1
+  .go2296027010[data-testid="form-component"]
+  h1,
+.needsclick.kl-private-reset-css-Xuajs1
+  .go310894487[data-testid="form-component"]
+  p {
+  text-align: start !important;
+}
+
+@media screen and (min-width: 2000px) {
+  .coming-soon__brand {
+    padding-bottom: 350px;
+  }
+  .coming-soon__intro {
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 1360px) {
+  .coming-soon__heading {
+    font-size: clamp(48px, 9vw, 100px);
+    line-height: 1.15;
+  }
+}
+@media screen and (max-width: 1200px) {
+  .coming-soon__heading {
+    font-size: clamp(48px, 9vw, 75px);
+    line-height: 1.15;
+  }
+}
+@media screen and (max-width: 1024px) {
+  .coming-soon__logo {
+    width: 185px;
+    height: 80px;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .coming-soon__heading {
+    font-size: 64px;
+    line-height: 68px;
+  }
+  .coming-soon__intro {
+    gap: 60px;
+  }
+
+  .coming-soon__brand {
+    gap: 40px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .needsclick.kl-private-reset-css-Xuajs1
+    .go2268292371[data-testid="form-component"]
+    p
+    span {
+    font-size: 16px !important;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .coming-soon {
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 10px;
+  }
+
+  .coming-soon__intro {
+    gap: 110px;
+    align-self: stretch;
+  }
+
+  .coming-soon__eyebrow {
+    font-size: 16px;
+  }
+
+  .coming-soon__brand {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    gap: 20px;
+  }
+
+  .coming-soon__logo {
+    width: 165px;
+    height: 60px;
+  }
+
+  .coming-soon__tagline {
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .needsclick.kl-private-reset-css-Xuajs1
+    .go2296027010[data-testid="form-component"]
+    h1
+    span {
+    font-size: 20px !important;
+  }
+
+  .needsclick.kl-private-reset-css-Xuajs1
+    .go310894487[data-testid="form-component"]
+    p {
+    font-size: 16px !important;
+    text-align: start !important;
+  }
+
+  .needsclick.kl-private-reset-css-Xuajs1
+    .go2296027010[data-testid="form-component"],
+  .needsclick.kl-private-reset-css-Xuajs1
+    .go310894487[data-testid="form-component"] {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}

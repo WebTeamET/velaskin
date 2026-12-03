@@ -1,0 +1,56 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "custom_policy_pqWfVr": {
+      "type": "custom-policy",
+      "blocks": {
+        "content_yJBMzp": {
+          "type": "content",
+          "settings": {
+            "content": "<h3>RETURNS & REFUNDS POLICY</h3><p>Our team at VELA put a lot of time into our formulas but we understand if you may not be satisfied. If you have any issues with your order, please contact us at <a href=\"mailto:support@velaskin.com\">support@velaskin.com</a>. We’ll do our best to accommodate any reasonable request. </p><p>Refunds or exchanges are provided at VELA’s sole discretion.</p><p>Please note that for health and safety reasons, we’re unable to accept returns. If your payment has already been processed for an order that we are unable to fulfill, we will issue a refund.</p><p>All prices are listed in U.S. dollars unless otherwise noted and may change at any time. We may require additional information to verify and complete an order.<br/><br/>Unfortunately, we cannot accept returns on final sale, sale items or gift cards.</p><h4>Damages and issues<strong><br/></strong></h4><p>Please inspect your order upon reception and contact us immediately if the item is defective or damaged, so that we can evaluate the issue and make it right.</p>",
+            "extra_class": ""
+          }
+        },
+        "content_8iQ7XC": {
+          "type": "content",
+          "disabled": true,
+          "settings": {
+            "content": "<h3>Headline Goes Here</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna <br/><br/>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolor</p><h4>category goes here</h4><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna </p><h4>category goes here</h4><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna </p>",
+            "extra_class": ""
+          }
+        }
+      },
+      "block_order": ["content_yJBMzp", "content_8iQ7XC"],
+      "name": "Policy page",
+      "settings": {
+        "heading": "<h2>Return Policy</h2>",
+        "nav_menu": "page",
+        "nav_label": "Page navigation",
+        "nav_active_color": "#6b2d2d",
+        "color_scheme": "",
+        "padding_top": 55,
+        "padding_bottom": 100,
+        "padding_top_mobile": 55,
+        "padding_bottom_mobile": 55,
+        "custom_class": "ctm-policy-pages__content"
+      }
+    }
+  },
+  "order": ["main", "custom_policy_pqWfVr"]
+}

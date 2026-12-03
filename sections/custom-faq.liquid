@@ -1,0 +1,333 @@
+{%- assign faq_nav = linklists[section.settings.nav_menu] -%}
+
+{% style %}
+  .section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+  @media screen and (min-width: 990px) {
+    .section-{{ section.id }} .cfaq-layout { flex-direction: row; align-items: flex-start; }
+    .section-{{ section.id }} .cfaq-sidebar { display: block; width: 220px; flex-shrink: 0; position: sticky; top: 80px; }
+    .section-{{ section.id }} .cfaq-content { flex: 1; min-width: 0; }
+  }
+  .section-{{ section.id }} .cfaq-nav-active { color: {{ section.settings.nav_active_color }}; }
+  .section-{{ section.id }} .cfaq-divider { border-bottom-color: {{ section.settings.divider_color }}; }
+{% endstyle %}
+
+<section class="section-{{ section.id }} color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class | escape }}">
+  <div class="container-100">
+    <div class="flex flex-col gap-55 max-576:gap-40">
+      {%- if section.settings.heading != blank -%}
+        <div class="mb-0 h2!">{{- section.settings.heading -}}</div>
+      {%- endif -%}
+
+      <div class="cfaq-layout flex flex-col gap-40 min-1600:gap-100">
+        {%- comment -%} ── LEFT SIDEBAR ── {%- endcomment -%}
+        <aside class="cfaq-sidebar">
+          <nav aria-label="{{ section.settings.nav_label | escape }}">
+            {%- if faq_nav != blank and faq_nav.links.size > 0 -%}
+              <ul class="list-none m-0 p-0 flex flex-col gap-20">
+                {%- for link in faq_nav.links -%}
+                  <li>
+                    <a
+                      href="{{ link.url }}"
+                      class="flex items-center gap-17 max-576:gap-12 no-underline uppercase font-semibold! text-16 leading-none{% if link.current %} cfaq-nav-active{% else %} opacity-50 text-burgundy{% endif %}"
+                      {% if link.current %}
+                        aria-current="page"
+                      {% endif %}
+                    >
+                      {%- if link.current -%}
+                        <span class="flex-none shrink-0 w-56 h-23 max-576:w-52 max-576:h-19" aria-hidden="true">
+                          {{- 'icon-nav-indicator.svg' | inline_asset_content -}}
+                        </span>
+                      {%- endif -%}
+                      {{- link.title | escape -}}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              <p class="opacity-50 mb-0">{{ 'sections.custom_faq.nav_empty' | t }}</p>
+            {%- endif -%}
+          </nav>
+        </aside>
+
+        {%- comment -%} ── RIGHT CONTENT ── {%- endcomment -%}
+        <div class="cfaq-content flex flex-col gap-55 max-576:gap-40">
+          {%- if section.blocks.size > 0 -%}
+            {%- comment -%}
+              Two-pass group render: collect tab block index positions first, then
+              outer-loop over each tab group — every HTML open/close tag lives inside
+              the same loop iteration (Theme Check safe).
+            {%- endcomment -%}
+            {%- assign cfaq_tab_pos = '' -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'tab' -%}
+                {%- assign cfaq_tab_pos = cfaq_tab_pos | append: forloop.index0 | append: ',' -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- assign cfaq_tab_arr = cfaq_tab_pos | split: ',' -%}
+            {%- assign cfaq_first_opened = false -%}
+
+            {%- if cfaq_tab_arr.size >= 1 -%}
+              {%- for tab_str in cfaq_tab_arr -%}
+                {%- if tab_str == blank -%}{%- continue -%}{%- endif -%}
+                {%- assign t_pos = tab_str | plus: 0 -%}
+                {%- assign t_block = section.blocks[t_pos] -%}
+                {%- assign n_str = cfaq_tab_arr[forloop.index] -%}
+                {%- if n_str != blank -%}
+                  {%- assign n_pos = n_str | plus: 0 -%}
+                {%- else -%}
+                  {%- assign n_pos = 999 -%}
+                {%- endif -%}
+
+                <div class="flex flex-col max-w-868 min-1600:max-w-full ml-auto min-1600:ml-0 w-full">
+                  <hr class="border-0 border-t border-solid border-burgundy/50 m-0!">
+                  <div class="flex gap-80 items-start max-990:flex-col max-990:gap-20 w-full max-w-868 min-1600:max-w-full ml-auto min-1600:ml-0">
+                    <p
+                      class="shrink-0 whitespace-nowrap uppercase mb-0 font-body font-semibold! text-20! max-990:text-16! leading-none text-burgundy pt-20"
+                      {{ t_block.shopify_attributes }}
+                    >
+                      {{- t_block.settings.tab_name | default: 'General' | escape -}}
+                    </p>
+                    <div class="flex-1 min-w-0 flex flex-col max-990:w-full">
+                      {%- for fb in section.blocks -%}
+                        {%- if fb.type == 'faq_item' and forloop.index0 > t_pos and forloop.index0 < n_pos -%}
+                          <details
+                            class="cfaq-divider group"
+                            {{ fb.shopify_attributes -}}
+                            {% unless cfaq_first_opened %}
+                              open
+                            {% endunless %}
+                          >
+                            {%- assign cfaq_first_opened = true -%}
+                            <summary class="list-none flex justify-between items-center gap-24 py-20 cursor-pointer">
+                              <p class="mb-0 uppercase font-body font-semibold! text-20! max-990:text-16! leading-none text-burgundy group-open:text-forest!">
+                                {%- if fb.settings.question != blank -%}
+                                  {{- fb.settings.question | escape -}}
+                                {%- else -%}
+                                  <span class="opacity-40">{{ 'sections.custom_faq.placeholder_question' | t }}</span>
+                                {%- endif -%}
+                              </p>
+                              <span
+                                class="flex-none shrink-0 size-14 min-[990px]:size-16 transition-transform group-open:-rotate-180 text-burgundy group-open:text-forest!"
+                                aria-hidden="true"
+                              >
+                                {{- 'faq-icon-arrow.svg' | inline_asset_content -}}
+                              </span>
+                            </summary>
+                            <div class="cfaq-answer">
+                              {%- if fb.settings.answer != blank -%}
+                                <div class="pb-24 pr-40 text-burgundy [&_p]:antialiased!">{{ fb.settings.answer }}</div>
+                              {%- endif -%}
+                            </div>
+                          </details>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </div>
+              {%- endfor -%}
+
+            {%- else -%}
+              {%- comment -%} No tabs — flat list {%- endcomment -%}
+              <div class="flex flex-col">
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'faq_item' -%}
+                    <details
+                      class="cfaq-divider group"
+                      {{ block.shopify_attributes -}}
+                      {% unless cfaq_first_opened %}
+                        open
+                      {% endunless %}
+                    >
+                      {%- assign cfaq_first_opened = true -%}
+                      <summary class="list-none flex justify-between items-center gap-24 py-20 cursor-pointer">
+                        <p class="mb-0 uppercase font-body font-semibold! text-20 leading-none text-burgundy group-open:text-forest!">
+                          {{- block.settings.question | default: '' | escape -}}
+                        </p>
+                        <span
+                          class="flex-none shrink-0 size-14 min-[990px]:size-16 transition-transform group-open:-rotate-90 text-burgundy group-open:text-forest!"
+                          aria-hidden="true"
+                        >
+                          {{- 'icon-arrow.svg' | inline_asset_content -}}
+                        </span>
+                      </summary>
+                      <div class="cfaq-answer">
+                        {%- if block.settings.answer != blank -%}
+                          <div class="pb-24 pr-40 text-burgundy [&_p]:antialiased!">{{ block.settings.answer }}</div>
+                        {%- endif -%}
+                      </div>
+                    </details>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+          {%- else -%}
+            {%- comment -%} Editor placeholder {%- endcomment -%}
+            <div class="flex flex-col">
+              {%- for i in (1..3) -%}
+                <details class="cfaq-divider group">
+                  <summary class="list-none flex justify-between items-center gap-24 py-20 cursor-pointer">
+                    <p class="mb-0 uppercase font-body font-semibold! text-20 leading-none opacity-30">
+                      {{ 'sections.custom_faq.placeholder_question' | t }}
+                    </p>
+                    <span
+                      class="flex-none shrink-0 size-14 min-[990px]:size-16 opacity-30 transition-transform group-open:-rotate-90"
+                      aria-hidden="true"
+                    >
+                      {{- 'icon-arrow.svg' | inline_asset_content -}}
+                    </span>
+                  </summary>
+                  <div class="cfaq-answer"></div>
+                </details>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "link_list",
+      "id": "nav_menu",
+      "label": "Sidebar navigation menu",
+      "info": "Links appear in the left sidebar. The current page is highlighted automatically."
+    },
+    {
+      "type": "text",
+      "id": "nav_label",
+      "label": "Nav aria-label",
+      "default": "Page navigation"
+    },
+    {
+      "type": "color",
+      "id": "nav_active_color",
+      "label": "Active link color",
+      "default": "#6B2D2D"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider color",
+      "default": "#c8a8a8"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 55
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS Class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab / category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_name",
+          "label": "Tab name",
+          "default": "Products"
+        }
+      ]
+    },
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Question goes here"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Answer goes here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ"
+    }
+  ]
+}
+{% endschema %}

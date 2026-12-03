@@ -1,0 +1,336 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ctm_hero_banner_jcCD8a": {
+      "type": "ctm-hero-banner",
+      "blocks": {
+        "slide_McYBRW": {
+          "type": "slide",
+          "settings": {
+            "feature_image": "shopify://shop_images/VIZE_CLOUDWEAR_BRIA_EDITORIAL_0028_copy.png",
+            "product_image": "shopify://shop_images/hero-banner-small.png",
+            "product_image_height": 420,
+            "product_image_height_laptop": 300,
+            "heading": "The Sunscreen Built <br>to Be Your Moisturizer",
+            "heading_size": 68,
+            "heading_size_laptop": 52,
+            "heading_size_tablet": 60,
+            "heading_size_mobile": 40,
+            "subheading": "Protection that feels like care.",
+            "button_label": "SHOP CLOUDWEAR",
+            "button_style": "btn-cream",
+            "link": "shopify://products/cloudwear-daily-spf-30-pa",
+            "bg_color": "#66283f",
+            "text_color": "#fffcf2",
+            "mobile_bg_behind_title": false,
+            "panel_min_height_mobile": 50
+          }
+        },
+        "slide_awqjrV": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "feature_image": "shopify://shop_images/HOMEPAGEHERO.jpg",
+            "product_image": "shopify://shop_images/hero-banner-small.png",
+            "product_image_height": 420,
+            "product_image_height_laptop": 300,
+            "heading": "Daily Sunscreen<br> for the Skincare Obsessed",
+            "heading_size": 68,
+            "heading_size_laptop": 52,
+            "heading_size_tablet": 60,
+            "heading_size_mobile": 40,
+            "subheading": "The last step of your morning. Or the only one.",
+            "button_label": "SHOP CLOUDWEAR",
+            "button_style": "btn-cream",
+            "link": "shopify://products/cloudwear-daily-spf-30-pa",
+            "bg_color": "#66283f",
+            "text_color": "#fffcf2",
+            "mobile_bg_behind_title": false,
+            "panel_min_height_mobile": 50
+          }
+        },
+        "slide_UckBLd": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "feature_image": "shopify://shop_images/HOMEPAGEHERO.jpg",
+            "product_image": "shopify://shop_images/hero-banner-small.png",
+            "product_image_height": 420,
+            "product_image_height_laptop": 300,
+            "heading": "Daily Sunscreen<br> for the Skincare Obsessed",
+            "heading_size": 68,
+            "heading_size_laptop": 52,
+            "heading_size_tablet": 60,
+            "heading_size_mobile": 40,
+            "subheading": "The last step of your morning. Or the only one.",
+            "button_label": "SHOP CLOUDWEAR",
+            "button_style": "btn-cream",
+            "link": "shopify://products/cloudwear-daily-spf-30-pa",
+            "bg_color": "#66283f",
+            "text_color": "#fffcf2",
+            "mobile_bg_behind_title": false,
+            "panel_min_height_mobile": 50
+          }
+        }
+      },
+      "block_order": ["slide_McYBRW", "slide_awqjrV", "slide_UckBLd"],
+      "name": "Hero Banner Slider",
+      "settings": {
+        "auto_rotate": true,
+        "change_slides_speed": 5,
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "custom_class": ""
+      }
+    },
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Browse our latest products",
+            "heading_size": "h0"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Shop all",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": ["heading", "button"],
+      "disabled": true,
+      "settings": {
+        "image_overlay_opacity": 40,
+        "image_height": "large",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "for_all_days_V4TQnb": {
+      "type": "for-all-days",
+      "name": "For All Days",
+      "settings": {
+        "color_scheme": "",
+        "icon": "shopify://shop_images/for-all-days.svg",
+        "heading": "For All Days",
+        "body": "<p>Sunscreen isn't a summer ritual. It's for the drive to work, the dog walk, the meal outside. None of it registers as time in the sun, and that's exactly why it adds up. In every season, it's the single most important step for your skin. Life's too long to skip sunscreen.</p>",
+        "button_label": "",
+        "button_link": "shopify://pages/clinical-studies",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_top_mobile": 55,
+        "padding_bottom_mobile": 55
+      }
+    },
+    "custom_product_spotlight_KnwxxV": {
+      "type": "custom-product-spotlight",
+      "name": "Product Spotlight",
+      "settings": {
+        "product": "cloudwear-daily-spf-30-pa",
+        "product_image": "shopify://shop_images/AboutUs_2.png",
+        "eyebrow_text": "HYDRATING SUNSCREEN",
+        "button_label": "ADD TO BAG",
+        "custom_description": "<p>A cushion-soft lotion that leaves a subtle glow, with broad-spectrum protection that helps defend against UV-induced uneven tone and premature aging in one simple daily step.</p>",
+        "heading": "",
+        "bg_image": "shopify://shop_images/Katy_2944x3158_0db691be-2629-4a96-a741-f6f13b3b9a22.png",
+        "left_bg_color": "#1a1a1a",
+        "overlay_opacity": 0,
+        "right_bg_color": "#e9f8e7",
+        "badge_image": "shopify://shop_images/Ellipse_1.png",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "custom_class": ""
+      }
+    },
+    "method_protection_cmarfR": {
+      "type": "method-protection",
+      "blocks": {
+        "item_zTa36P": {
+          "type": "item",
+          "settings": {
+            "label": "Custom Formula",
+            "body": "<p>Formulated by an expert chemist around our proprietary zinc oxide. Most mineral sunscreens start with zinc as a powder which has to be thickened into a cream, or a thick paste that feels heavy. Our zinc oxide arrives in a fluid dispersion, so it stays light on skin. Vitamin E adds antioxidant defense against skin-aging free radicals, and our HydraSync Complex delivers all day hydration. </p>",
+            "link_label": "",
+            "link_url": ""
+          }
+        },
+        "item_9UE9Fy": {
+          "type": "item",
+          "settings": {
+            "label": "A DERMATOLOGIST'S STANDARD",
+            "body": "<p>Made for sensitive and acne-prone skin, and formulated fragrance-free by our board-certified dermatologist co-founder. Independently tested on an acne-prone panel and confirmed non-comedogenic, non-acnegenic, with patch testing performed on multiple skin types and found to be hypoallergenic, with an irritation index of 0.00.</p>",
+            "link_label": "READ THE STUDIES",
+            "link_url": "shopify://pages/clinical-studies"
+          }
+        },
+        "item_64rmNK": {
+          "type": "item",
+          "settings": {
+            "label": "DUAL LAB TESTED & UVA GRADED",
+            "body": "<p>Cloudwear's SPF value is verified by two independent labs, and when the numbers disagree we use the lower one. Broad-spectrum in the US is a pass or a fail, so we ran an additional test to measure how much UVA protection is actually there. That's what earns the PA+++ grade against the rays behind premature aging and uneven tone, and photostability testing confirms it holds 98% of that defense at two hours.<br/></p>",
+            "link_label": "READ THE REPORTS",
+            "link_url": "shopify://pages/clinical-studies"
+          }
+        },
+        "item_7xktVD": {
+          "type": "item",
+          "settings": {
+            "label": "CLINICAL HYDRATION",
+            "body": "<p>Cloudwear can replace your moisturizer, and two clinical studies measured exactly how much it hydrates. A single application raised skin hydration 54.7% at fifteen minutes, still 25.7% above baseline eight hours later. Over 28 days of daily use, skin measured 17.0% more hydrated than at the start. Every single participant improved in both.</p>",
+            "link_label": "READ THE STUDIES",
+            "link_url": "shopify://pages/clinical-studies"
+          }
+        }
+      },
+      "block_order": [
+        "item_zTa36P",
+        "item_9UE9Fy",
+        "item_64rmNK",
+        "item_7xktVD"
+      ],
+      "name": "Method & Protection",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "image_color_scheme": "scheme-5",
+        "heading": "There's a Method to Our Protection",
+        "body": "<p>If we had to sum up how we formulate a sunscreen in one word, it would be meticulous. We test more than we have to because something you commit to wearing every single day should have the data to back it up.</p>",
+        "default_image": "shopify://shop_images/500_x_988px_HOMEPAGE_METHOD_NEW.png",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "custom_blog_grid_kzcEcn": {
+      "type": "custom-blog-grid",
+      "name": "adVELA Blog",
+      "settings": {
+        "featured_articles": [
+          "advize/sunscreen-isnt-seasonal",
+          "advize/is-your-spf-quitting-on-you",
+          "advize/layer-smart-glow-longer",
+          "advize/skin-confidence-starts-within",
+          "advize/the-hydration-study-in-plain-english-hydration-perception",
+          "advize/why-daily-spf-beats-a-beach-day-spf",
+          "advize/why-are-derms-obsessed-with-uva",
+          "advize/the-hydration-study-in-plain-english-hydration-perception-1",
+          "advize/what-is-bemotrizinol-the-new-us-sunscreen-filter",
+          "advize/what-does-reef-safe-sunscreen-mean",
+          "advize/are-chemical-sunscreen-filters-safe"
+        ],
+        "heading": "adVELA",
+        "heading_color": "#66283f",
+        "cta_label": "VIEW BLOG",
+        "cta_url": "shopify://blogs/advize",
+        "image_height": 400,
+        "image_height_mobile": 400,
+        "color_scheme": "",
+        "padding_top": 55,
+        "padding_bottom": 55,
+        "padding_top_mobile": 55,
+        "padding_bottom_mobile": 55,
+        "custom_class": ""
+      }
+    },
+    "custom_logo_marquee_7Gm4DF": {
+      "type": "custom-logo-marquee",
+      "blocks": {
+        "logo_YgFRfE": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/elle.png",
+            "name": "elle"
+          }
+        },
+        "logo_Vw8N9C": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/wwd.png",
+            "name": ""
+          }
+        },
+        "logo_jRBHaN": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/vogue.png",
+            "name": ""
+          }
+        },
+        "logo_TeWmU7": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/forbes.png",
+            "name": ""
+          }
+        },
+        "logo_iAhaWP": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/www.png",
+            "name": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_YgFRfE",
+        "logo_Vw8N9C",
+        "logo_jRBHaN",
+        "logo_TeWmU7",
+        "logo_iAhaWP"
+      ],
+      "disabled": true,
+      "name": "Press Banner",
+      "settings": {
+        "heading": "Featured in",
+        "heading_color": "#fffcf2",
+        "color_scheme": "",
+        "speed": 30,
+        "direction": "left",
+        "pause_on_hover": true,
+        "logo_opacity": 55,
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "padding_top_mobile": 14,
+        "padding_bottom_mobile": 14,
+        "custom_class": ""
+      }
+    }
+  },
+  "order": [
+    "ctm_hero_banner_jcCD8a",
+    "image_banner",
+    "for_all_days_V4TQnb",
+    "custom_product_spotlight_KnwxxV",
+    "method_protection_cmarfR",
+    "custom_blog_grid_kzcEcn",
+    "custom_logo_marquee_7Gm4DF"
+  ]
+}

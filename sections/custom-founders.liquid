@@ -1,0 +1,270 @@
+{% style %}
+  /* .founders-section */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+  /* .founders-body */
+  .section-{{ section.id }} .founders-body p {
+    color: {{ section.settings.body_text_color }};
+  }
+  /* .founders-signature */
+  .founders-signature-{{ section.id }} {
+    width: {{ section.settings.signature_width_mobile }}px;
+  }
+  .founders-signature-{{ section.id }} img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  @media screen and (min-width: 990px) {
+    .founders-signature-{{ section.id }} {
+      width: {{ section.settings.signature_width }}px;
+    }
+  }
+{% endstyle %}
+
+<section class="founders-section section-{{ section.id }} section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class }}">
+  <div class="container-100 flex flex-col gap-48">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="mb-0 uppercase font-semibold tracking-widest" style="color: {{ section.settings.heading_color }};">
+        {{- section.settings.eyebrow | escape -}}
+      </p>
+    {%- endif -%}
+
+    <div class="founders-row flex flex-col gap-32 990:flex-row 990:items-start 990:gap-100 max-w-1090 mx-auto">
+      <div class="founders-heading-col 990:w-310  990:shrink-0 flex 990:justify-end">
+        {%- if section.settings.heading != blank -%}
+          <h1 class="mb-0 h2" style="color: {{ section.settings.heading_color }};">
+            {{- section.settings.heading -}}
+          </h1>
+        {%- endif -%}
+      </div>
+
+      <div class="founders-body-col flex flex-col gap-24 990:flex-1 990:min-w-0">
+        <div class="founders-body">
+          {%- if section.settings.body_text != blank -%}
+            {{ section.settings.body_text }}
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.signature_image != blank or section.settings.signature_image_2 != blank -%}
+          <div class="founders-signatures flex flex-row items-end gap-24">
+            {%- if section.settings.signature_image != blank -%}
+              {%- liquid
+                if section.settings.signature_image.alt != blank
+                  assign signature_alt = section.settings.signature_image.alt
+                else
+                  assign signature_alt = 'sections.custom_founders.signature_alt' | t
+                endif
+              -%}
+              <div class="founders-signature founders-signature-{{ section.id }}">
+                {{-
+                  section.settings.signature_image
+                  | image_url: width: 600
+                  | image_tag: loading: 'lazy', widths: '150,300,450,600', alt: signature_alt
+                -}}
+              </div>
+            {%- endif -%}
+            {%- if section.settings.signature_image_2 != blank -%}
+              {%- liquid
+                if section.settings.signature_image_2.alt != blank
+                  assign signature_alt_2 = section.settings.signature_image_2.alt
+                else
+                  assign signature_alt_2 = 'sections.custom_founders.signature_alt' | t
+                endif
+              -%}
+              <div class="founders-signature founders-signature-{{ section.id }}">
+                {{-
+                  section.settings.signature_image_2
+                  | image_url: width: 600
+                  | image_tag: loading: 'lazy', widths: '150,300,450,600', alt: signature_alt_2
+                -}}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.cta_label != blank -%}
+          <div class="btn-custom">
+            <a
+              href="{{ section.settings.cta_url | default: '#' }}"
+              class="button btn-cream"
+            >
+              {{- section.settings.cta_label | escape -}}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Founders",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "header",
+      "content": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "info": "Small uppercase label above heading (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Founders"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#fffcf2"
+    },
+    {
+      "type": "header",
+      "content": "Body"
+    },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body text"
+    },
+    {
+      "type": "color",
+      "id": "body_text_color",
+      "label": "Body text color",
+      "default": "#fffcf2"
+    },
+    {
+      "type": "header",
+      "content": "Signature (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "signature_image",
+      "label": "Signature image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "signature_image_2",
+      "label": "Signature image 2"
+    },
+    {
+      "type": "range",
+      "id": "signature_width",
+      "label": "Signature width",
+      "min": 80,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "signature_width_mobile",
+      "label": "Signature width (mobile)",
+      "min": 60,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "header",
+      "content": "Button (optional)"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Desktop padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Mobile padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS class"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Founders"
+    }
+  ]
+}
+{% endschema %}

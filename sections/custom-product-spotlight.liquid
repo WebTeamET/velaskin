@@ -1,0 +1,367 @@
+{% style %}
+  /* .psp-section */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media screen and (max-width: 989px) {
+    /* .psp-section */
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+
+  /* .psp-photo */
+  .psp-photo-{{ section.id }} {
+    background-color: {{ section.settings.left_bg_color }};
+  }
+
+  /* .psp-photo__overlay */
+  .psp-photo__overlay-{{ section.id }} {
+    background-color: rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }});
+  }
+
+  /* .psp-product */
+  .psp-product-{{ section.id }} {
+    background-color: {{ section.settings.right_bg_color }};
+  }
+
+  .psp-product-{{ section.id }} .psp-prod-img { height: 210px; }
+  @media screen and (min-width: 990px) {
+    .psp-product-{{ section.id }} .psp-prod-img { height: 320px; }
+  }
+{% endstyle %}
+
+{%- liquid
+  assign featured_product = section.settings.product
+  if section.settings.product_image != blank
+    assign prod_img = section.settings.product_image
+  elsif featured_product != blank
+    assign prod_img = featured_product.featured_image
+  endif
+  assign eyebrow = section.settings.eyebrow_text
+  if eyebrow == blank and featured_product != blank
+    assign eyebrow = featured_product.type
+  endif
+  assign btn_label = section.settings.button_label | default: 'Add to Bag'
+-%}
+
+<section class="psp-section section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class }}">
+  <div class="flex flex-col 990:flex-row 990:min-h-[800px]">
+    {%- comment -%} ── Left: Photo Panel ── {%- endcomment -%}
+    <div class="psp-photo-{{ section.id }} relative overflow-hidden flex flex-none flex-col p-20 min-h-[440px] 990:grow-0 990:shrink-0 990:basis-1/2 990:p-40 990:min-h-0">
+      {%- if section.settings.bg_image != blank -%}
+        {%- assign bg_alt = section.settings.bg_image.alt | default: '' | escape -%}
+        {{-
+          section.settings.bg_image
+          | image_url: width: 4096
+          | image_tag:
+            class: 'psp-photo__bg absolute inset-0 w-full h-full object-cover',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: bg_alt,
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            widths: '600,800,1000,1200,1400,1600,1800,2000,4096'
+        -}}
+      {%- endif -%}
+      <div class="psp-photo__overlay psp-photo__overlay-{{ section.id }} absolute inset-0 pointer-events-none z-1">
+        &#8203;
+      </div>
+      {%- if section.settings.heading != blank -%}
+        <div class="psp-photo__copy relative z-3 max-w-[369px] max-1199:max-w-[338px]">
+          <h2 class="psp-photo__heading h2 text-white leading-none">
+            {{- section.settings.heading -}}
+          </h2>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} ── Right: Product Panel ── {%- endcomment -%}
+    <div class="psp-product-{{ section.id }} relative overflow-hidden flex flex-1 flex-col items-center justify-end gap-28 p-40 990:grow-0 990:shrink-0 990:basis-1/2 990:justify-center 990:gap-40">
+      {%- if section.settings.texture_image != blank -%}
+        {{-
+          section.settings.texture_image
+          | image_url: width: 800
+          | image_tag:
+            class: 'absolute pointer-events-none object-contain opacity-50 990:opacity-80 z-1 top-[5.66%] left-[18.39%] w-[63.22%] h-[26.3%] 990:top-[11.32%] 990:left-[28.7%] 990:w-[45.71%] 990:h-[24.11%]',
+            loading: 'lazy',
+            alt: ''
+        -}}
+      {%- endif -%}
+
+      {%- if prod_img != blank -%}
+        {%- assign prod_img_alt_base = featured_product.title | default: '' -%}
+        {%- assign prod_img_alt = prod_img.alt | default: prod_img_alt_base | strip_html | escape -%}
+        <a href="{{ featured_product.url }}" class="relative z-2 shrink-0 block">
+          {{-
+            prod_img
+            | image_url: width: 800
+            | image_tag:
+              class: 'psp-prod-img relative object-contain w-auto',
+              loading: 'lazy',
+              alt: prod_img_alt,
+              sizes: '(min-width: 990px) 320px, 210px',
+              widths: '210,320,420,640,800'
+          -}}
+        </a>
+      {%- endif -%}
+
+      {%- if featured_product != blank -%}
+        <a
+          href="{{ featured_product.url }}"
+          class="psp-product__copy relative z-2 flex flex-col items-center gap-10 990:gap-20 w-full text-center 990:max-w-570 min-1600:max-w-800 no-underline"
+        >
+          <div class="flex flex-col items-center w-full">
+            {%- if eyebrow != blank -%}
+              <p class="psp-product__eyebrow uppercase font-semibold! text-burgundy text-center w-full mb-0 tracking-[1.6px]">
+                {{- eyebrow | upcase -}}
+              </p>
+            {%- endif -%}
+            <h4 class="text-burgundy text-center w-full mb-0 antialiased">{{- featured_product.title -}}</h4>
+          </div>
+          {%- if section.settings.custom_description != blank -%}
+            <div class="content content-burgundy text-center">{{ section.settings.custom_description }}</div>
+          {%- elsif featured_product.description != blank -%}
+            <div class="content content-burgundy text-center">
+              <p>{{- featured_product.description | strip_html | truncatewords: 30 -}}</p>
+            </div>
+          {%- endif -%}
+        </a>
+        {%- liquid
+          assign btn_price = featured_product.price | money
+          assign btn_full = btn_price | append: ' | ' | append: btn_label
+          assign psp_form_id = 'psp-form-' | append: section.id
+          assign psp_variant = featured_product.selected_or_first_available_variant
+        -%}
+        <product-form class="product-form" data-hide-errors="false" data-section-id="{{ section.id }}">
+          <div class="product-form__error-message-wrapper" role="alert" hidden>
+            <span class="svg-wrapper">{{- 'icon-error.svg' | inline_asset_content -}}</span>
+            <span class="product-form__error-message"></span>
+          </div>
+          {%- form 'product',
+            featured_product,
+            id: psp_form_id,
+            class: 'form',
+            novalidate: 'novalidate',
+            data-type: 'add-to-cart-form'
+          -%}
+            <input
+              type="hidden"
+              name="id"
+              value="{{ psp_variant.id }}"
+              {% unless psp_variant.available %}
+                disabled
+              {% endunless %}
+              class="product-variant-id"
+            >
+            <div class="product-form__buttons">
+              <button
+                id="ProductSubmitButton-{{ section.id }}"
+                type="submit"
+                name="add"
+                class="ctm-button btn-cream"
+                {% unless psp_variant.available %}
+                  disabled
+                {% endunless %}
+              >
+                <span>
+                  {%- if psp_variant == null -%}
+                    {{ 'products.product.unavailable' | t }}
+                  {%- elsif psp_variant.available == false -%}
+                    {{ 'products.product.sold_out' | t }}
+                  {%- else -%}
+                    {{- btn_full -}}
+                  {%- endif -%}
+                </span>
+                {%- render 'loading-spinner' -%}
+              </button>
+            </div>
+          {%- endform -%}
+        </product-form>
+      {%- elsif request.design_mode -%}
+        <p class="text-burgundy text-center">Select a product in the theme editor.</p>
+      {%- endif -%}
+
+      {%- if section.settings.badge_image != blank -%}
+        {%- assign badge_alt = section.settings.badge_image.alt | default: '' | escape -%}
+        {{-
+          section.settings.badge_image
+          | image_url: width: 800, format: 'png'
+          | image_tag:
+            class: 'psp-product__badge absolute object-contain top-20 right-20 z-3 w-60 h-60 990:top-35 990:right-35 990:w-80 990:h-80 1199:top-55 1199:right-55 1199:w-100 1199:h-100',
+            loading: 'lazy',
+            alt: badge_alt
+        -}}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Product Spotlight",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product image override",
+      "info": "Overrides the product featured image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_text",
+      "label": "Eyebrow label",
+      "info": "Defaults to product type when blank"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Add to Bag"
+    },
+    {
+      "type": "richtext",
+      "id": "custom_description",
+      "label": "Custom description",
+      "info": "Overrides product description when set"
+    },
+    {
+      "type": "header",
+      "content": "Left panel"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Daily sunscreen for the skincare obsessed"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image"
+    },
+    {
+      "type": "color",
+      "id": "left_bg_color",
+      "label": "Background color",
+      "default": "#1a1a1a",
+      "info": "Shown when no image is set"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay darkness",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Right panel"
+    },
+    {
+      "type": "color",
+      "id": "right_bg_color",
+      "label": "Background color",
+      "default": "#e9f8e7"
+    },
+    {
+      "type": "image_picker",
+      "id": "texture_image",
+      "label": "Background texture",
+      "info": "Decorative watermark behind product (PNG recommended)"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image",
+      "label": "Badge image",
+      "info": "Circular badge displayed top-right corner"
+    },
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Desktop padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS class"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Spotlight"
+    }
+  ]
+}
+{% endschema %}

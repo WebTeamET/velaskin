@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85.3333 85.3334" fill="none" class="htu-play-icon-svg">
+  <mask id="htuPlayMask" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="86" height="86">
+    <path d="M42.6667 84.3333C65.6792 84.3333 84.3333 65.6792 84.3333 42.6667C84.3333 19.6542 65.6792 1 42.6667 1C19.6542 1 1 19.6542 1 42.6667C1 65.6792 19.6542 84.3333 42.6667 84.3333Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M34.3333 42.6667V28.2333L46.8333 35.45L59.3333 42.6667L46.8333 49.8833L34.3333 57.1V42.6667Z" fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+  </mask>
+  <g mask="url(#htuPlayMask)">
+    <path d="M0 0H85.3333V85.3334H0V0Z" fill="#fff"/>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+/* Buttons — Figma: square corners, 2px green border, uppercase Semibold 16px (Header hero + adVELA CTA) */
+.button,
+.ctm-button {
+  @apply inline-flex items-center justify-center cursor-pointer transition-all duration-300 ease-in-out font-body font-semibold text-16 leading-19 max-768:text-14 max-768:leading-17 max-768:px-16 max-768:pt-5  max-768:pb-3 normal-case tracking-normal border-2 border-green px-40 py-14 990:whitespace-nowrap h-47 max-768:h-30! max-768:tracking-[0.8px];
+}
+
+.btn-cream {
+  @apply bg-cream text-forest hover:bg-green hover:text-cream hover:border-green;
+}
+
+.btn-mint {
+  @apply bg-mint text-forest hover:bg-burgundy hover:text-cream hover:border-burgundy;
+}
+
+.btn-burgundy {
+  @apply bg-burgundy text-cream border-burgundy hover:bg-transparent hover:text-burgundy;
+}
+
+/* Logo marquee — infinite scrolling logo strip (Figma: Footer > cred bar) */
+.marquee {
+  @apply relative overflow-hidden w-full;
+}
+
+.marquee__track {
+  @apply flex items-center whitespace-nowrap will-change-transform gap-40 min-[990px]:gap-91;
+}
+
+.marquee__track.is-animating {
+  animation: marquee-scroll var(--lm-duration, 30s) linear infinite;
+}
+
+.marquee__track.is-animating.is-paused {
+  animation-play-state: paused;
+}
+
+.marquee--right .marquee__track.is-animating {
+  animation-direction: reverse;
+}
+
+.marquee__item {
+  @apply shrink-0 flex items-center;
+}
+
+.marquee__img {
+  @apply block h-23 min-768:h-30 min-[990px]:h-40 w-auto;
+  opacity: var(--lm-opacity, 1);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.sits-section .button::before,
+.sits-section .button::after {
+  @apply hidden;
+}
+.chb-title-overlay-text br {
+  @apply max-576:hidden;
+}
+
+/* Card variant picker — Figma: Single/Duo pill toggle on collection product card */
+.card-variant-picker {
+  @apply block mb-8;
+}
+
+.card-variant-picker__pills {
+  @apply flex items-center -space-x-px;
+}
+
+.card-variant-picker__pill {
+  @apply inline-flex items-center justify-center border border-burgundy bg-cream text-burgundy text-12 font-body px-16 py-7 cursor-pointer whitespace-nowrap transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy;
+}
+
+.card-variant-picker__pill--active {
+  @apply bg-burgundy text-cream;
+}

@@ -1,0 +1,4 @@
+{% if card_product != blank %}
+  {% capture product_data_attribute %}data-oke-reviews-product-id="shopify-{{ card_product.id }}"{% endcapture %}
+{% endif %}
+<div data-oke-star-rating {{ product_data_attribute }}>{{ card_product.metafields.okendo.StarRatingSnippet }}</div>

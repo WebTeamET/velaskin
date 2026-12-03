@@ -1,0 +1,151 @@
+<div class="for-all-days color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="container-40 flex flex-col items-center text-center gap-28 mx-auto">
+    <div class="for-all-days__copy flex flex-col items-center gap-12 min-990:gap-20 w-full">
+      {%- if section.settings.icon != blank -%}
+        <div class="for-all-days__icon w-41 h-40 min-990:w-57 min-990:h-55 shrink-0">
+          {{-
+            section.settings.icon
+            | image_url: width: 114
+            | image_tag: loading: 'lazy', widths: '41, 57, 114', class: 'w-full h-full object-contain'
+          -}}
+        </div>
+      {%- endif -%}
+
+      <div class="for-all-days__title flex flex-col items-center gap-28 w-full">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="for-all-days__heading text-burgundy h2 w-full">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.body != blank -%}
+          <div class="for-all-days__body content content-burgundy max-w-716 w-full text-center">
+            {{ section.settings.body }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.settings.button_label != blank -%}
+      <a
+        href="{{ section.settings.button_link | default: '#' }}"
+        class="for-all-days__cta ctm-button btn-mint"
+      >
+        {{ section.settings.button_label }}
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+  @media screen and (min-width: 990px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "For All Days",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "Icon"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "For All Days"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>UV rays don't take days off, neither should you. For All Days is our way of saying sunscreen isn't a vacation product or a summer ritual. It's the most impactful choice you can make in every season, whether your morning routine has <strong>zero steps or seven</strong>. Life's too long to skip sunscreen.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Desktop spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Mobile spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "For All Days"
+    }
+  ]
+}
+{% endschema %}

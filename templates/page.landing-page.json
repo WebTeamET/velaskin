@@ -1,0 +1,361 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "custom_hero_banner_nirzwE": {
+      "type": "custom-hero-banner",
+      "disabled": true,
+      "name": "Hero Banner",
+      "settings": {
+        "bg_image": "shopify://shop_images/2000X397__0001_SHOT_10_VIZE_PRODUCT_TEXTURE_DISPENSING_INTO_0573_Texture_Options_1.jpg",
+        "color_scheme": "scheme-1",
+        "overlay_opacity": 0,
+        "height": 300,
+        "height_mobile": 180,
+        "heading": "",
+        "heading_color": "#fffcf2",
+        "subheading": "",
+        "subheading_color": "#fffcf2",
+        "text_align": "center",
+        "text_valign": "center",
+        "hide_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "custom_class": ""
+      }
+    },
+    "for_all_days": {
+      "type": "custom-split-image-text",
+      "settings": {
+        "image_position": "right",
+        "color_scheme": "scheme-3",
+        "image": "shopify://shop_images/BLOG_1UPDATE_-_1000_x_1333_px.png",
+        "image_fallback_color": "#e5e5e5",
+        "heading": "<h3>Headline</h3>",
+        "tagline": "TAGLINE (optional)",
+        "heading_color": "#fffcf2",
+        "body_text": "<p>lorem ipsum dolor sit amet consectetur adipiscing elit consequat incididunt aliquip maxime optio cupiditate laborum nostrud dolor officia quidem nulla tempor nam omnis fugiat quos eos culpa velit exercitation fuga exercitation vero cupiditate vel fugiat aute consequat nulla et in quas excepturi dolore deleniti aut voluptas est nostrud id quas</p>",
+        "text_color": "#fffcf2",
+        "cta_label": "SHOP CLOUDWEAR",
+        "cta_url": "",
+        "button_style": "cream",
+        "padding_top": 55,
+        "padding_bottom": 55,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "custom_class": ""
+      }
+    },
+    "method": {
+      "type": "custom-split-image-text",
+      "settings": {
+        "image_position": "left",
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/updated-image.png",
+        "image_fallback_color": "#e5e5e5",
+        "heading": "<h2>1. first value prop</h2>",
+        "tagline": "",
+        "heading_color": "#66283f",
+        "body_text": "<p>lorem ipsum dolor sit amet consectetur adipiscing elit consequat incididunt aliquip maxime optio cupiditate laborum nostrud dolor officia quidem nulla tempor nam omnis fugiat quos eos culpa velit exercitation fuga exercitation vero cupiditate vel fugiat aute consequat nulla et in quas excepturi dolore deleniti aut voluptas est nostrud id quas</p>",
+        "text_color": "#66283f",
+        "cta_label": "SHOP CLOUDWEAR",
+        "cta_url": "shopify://products/cloudwear-daily-spf-30-pa",
+        "button_style": "cream",
+        "padding_top": 55,
+        "padding_bottom": 55,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "custom_class": "image-left-content"
+      }
+    },
+    "custom_split_image_text_D6GR97": {
+      "type": "custom-split-image-text",
+      "settings": {
+        "image_position": "right",
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/updated-image.png",
+        "image_fallback_color": "#e5e5e5",
+        "heading": "<h2>2. Second value prop</h2>",
+        "tagline": "",
+        "heading_color": "#66283f",
+        "body_text": "<p>lorem ipsum dolor sit amet consectetur adipiscing elit consequat incididunt aliquip maxime optio cupiditate laborum nostrud dolor officia quidem nulla tempor nam omnis fugiat quos eos culpa velit exercitation fuga exercitation vero cupiditate vel fugiat aute consequat nulla et in quas excepturi dolore deleniti aut voluptas est nostrud id quas</p>",
+        "text_color": "#66283f",
+        "cta_label": "SHOP CLOUDWEAR",
+        "cta_url": "shopify://products/cloudwear-daily-spf-30-pa",
+        "button_style": "cream",
+        "padding_top": 55,
+        "padding_bottom": 55,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 40,
+        "custom_class": "image-left-content"
+      }
+    },
+    "custom_split_image_text_bzYzAc": {
+      "type": "custom-split-image-text",
+      "settings": {
+        "image_position": "left",
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/updated-image.png",
+        "image_fallback_color": "#e5e5e5",
+        "heading": "<h2>3. Third value prop</h2>",
+        "tagline": "",
+        "heading_color": "#66283f",
+        "body_text": "<p>lorem ipsum dolor sit amet consectetur adipiscing elit consequat incididunt aliquip maxime optio cupiditate laborum nostrud dolor officia quidem nulla tempor nam omnis fugiat quos eos culpa velit exercitation fuga exercitation vero cupiditate vel fugiat aute consequat nulla et in quas excepturi dolore deleniti aut voluptas est nostrud id quas</p>",
+        "text_color": "#66283f",
+        "cta_label": "SHOP CLOUDWEAR",
+        "cta_url": "shopify://products/cloudwear-daily-spf-30-pa",
+        "button_style": "cream",
+        "padding_top": 55,
+        "padding_bottom": 55,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "custom_class": "image-left-content"
+      }
+    },
+    "custom_split_image_text_kFM8tY": {
+      "type": "custom-split-image-text",
+      "settings": {
+        "image_position": "right",
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/updated-image.png",
+        "image_fallback_color": "#e5e5e5",
+        "heading": "<h2>4. Fourth value prop</h2>",
+        "tagline": "",
+        "heading_color": "#66283f",
+        "body_text": "<p>lorem ipsum dolor sit amet consectetur adipiscing elit consequat incididunt aliquip maxime optio cupiditate laborum nostrud dolor officia quidem nulla tempor nam omnis fugiat quos eos culpa velit exercitation fuga exercitation vero cupiditate vel fugiat aute consequat nulla et in quas excepturi dolore deleniti aut voluptas est nostrud id quas</p>",
+        "text_color": "#66283f",
+        "cta_label": "SHOP CLOUDWEAR",
+        "cta_url": "shopify://products/cloudwear-daily-spf-30-pa",
+        "button_style": "cream",
+        "padding_top": 55,
+        "padding_bottom": 55,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "custom_class": "image-left-content"
+      }
+    },
+    "custom_product_spotlight_BHcbng": {
+      "type": "custom-product-spotlight",
+      "name": "Product Spotlight",
+      "settings": {
+        "product": "cloudwear-daily-spf-30-pa",
+        "eyebrow_text": "",
+        "button_label": "Add to Bag",
+        "custom_description": "",
+        "heading": "Headline",
+        "bg_image": "shopify://shop_images/BLOG_7_CHEMICAL_-_1000_x_1333_px.png",
+        "left_bg_color": "#1a1a1a",
+        "overlay_opacity": 20,
+        "right_bg_color": "#e9f8e7",
+        "color_scheme": "scheme-2",
+        "padding_top": 0,
+        "padding_bottom": 55,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 40,
+        "custom_class": ""
+      }
+    },
+    "17950263313b30812a": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_carousel_itbR9e": {
+          "type": "shopify://apps/okendo/blocks/reviews-carousel/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "show_heading": false,
+            "heading": "Reviews",
+            "badge_link": "",
+            "product": "cloudwear-daily-spf-30-pa"
+          }
+        }
+      },
+      "block_order": ["okendo_reviews_carousel_itbR9e"],
+      "settings": {
+        "heading": "",
+        "include_margins": true,
+        "extra_class": ""
+      }
+    },
+    "method_protection_pfa8fH": {
+      "type": "method-protection",
+      "blocks": {
+        "item_kRAz3G": {
+          "type": "item",
+          "settings": {
+            "label": "Custom Formula",
+            "body": "",
+            "link_label": "",
+            "link_url": ""
+          }
+        },
+        "item_LR9QXE": {
+          "type": "item",
+          "settings": {
+            "label": "A Dermatologist Standard",
+            "body": "",
+            "link_label": "",
+            "link_url": ""
+          }
+        },
+        "item_hMi6GF": {
+          "type": "item",
+          "settings": {
+            "label": "Dual Lab Tested",
+            "body": "",
+            "link_label": "",
+            "link_url": ""
+          }
+        },
+        "item_DDbPJj": {
+          "type": "item",
+          "settings": {
+            "label": "Clinical Hydration",
+            "body": "",
+            "link_label": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_kRAz3G",
+        "item_LR9QXE",
+        "item_hMi6GF",
+        "item_DDbPJj"
+      ],
+      "disabled": true,
+      "name": "Method & Protection",
+      "settings": {
+        "color_scheme": "",
+        "image_color_scheme": "",
+        "heading": "There's a Method to Our Protection",
+        "body": "<p>Formulated by a renowned chemist who engineered a cushion-soft texture you rarely feel in US sunscreens, balancing our proprietary zinc oxide, suspended in its own dispersion for a lighter feel, with antioxidants and hydrators.</p>",
+        "default_image": "shopify://shop_images/676x800_VIZE_CLOUDWEAR_GRACE_EDITORIAL_0213.jpg",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "founders": {
+      "type": "custom-founders",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-3",
+        "eyebrow": "",
+        "heading": "A Note From Our Founders",
+        "heading_color": "#fffcf2",
+        "body_text": "<p>Every day, UV rays age skin in ways you can’t see, until you can. In Korea, sunscreen is a daily skincare essential. Why not here?&nbsp;</p><p>Co-founder Ju Rhyu, of Hero Cosmetics and The Mighty Patch, thought it came down to texture and affordability. Most US sunscreens don’t feel good to wear, and the ones that do are priced like luxuries, so people apply less than they need.</p><p>Co-founder Dr. Aimee Paik, a second-generation dermatologist, saw one more barrier: awareness. Most visible signs of aging come from the sun, yet few people know it. Daily sunscreen does more for youthful skin than any serum or cream.</p><p>So we created VELA. Inspired by K-beauty’s innovative textures and formulated to the highest dermatologic standards, our sunscreens are made to fit into your every day.</p><p>Healthy, youthful skin isn't for the few. It’s for you. We're glad you're here, and we hope VELA becomes the easiest part of your morning.<br/><br/>Ju and Dr. Aimee</p>",
+        "body_text_color": "#fffcf2",
+        "signature_image": "shopify://shop_images/combine-signature.png",
+        "signature_width": 300,
+        "signature_width_mobile": 150,
+        "cta_label": "",
+        "cta_url": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "custom_class": ""
+      }
+    },
+    "quote_cta": {
+      "type": "custom-quote-cta",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "",
+        "eyebrow_color": "#66283f",
+        "quote": "<h3>Life's too long to skip sunscreen.</h3>",
+        "quote_color": "#66283f",
+        "cta_label": "SHOP CLOUDWEAR",
+        "cta_url": "shopify://products/cloudwear-daily-spf-30-pa",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "custom_class": ""
+      }
+    },
+    "custom_product_faq_xNqLAG": {
+      "type": "custom-product-faq",
+      "blocks": {
+        "faq_item_nfWPLR": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Question goes here",
+            "answer": "<p>Answer goes here.</p>"
+          }
+        },
+        "faq_item_MD7zta": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Question goes here",
+            "answer": "<p>Answer goes here.</p>"
+          }
+        },
+        "faq_item_UVgfLT": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Question goes here",
+            "answer": "<p>Answer goes here.</p>"
+          }
+        },
+        "faq_item_6ew6wf": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Question goes here",
+            "answer": "<p>Answer goes here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_nfWPLR",
+        "faq_item_MD7zta",
+        "faq_item_UVgfLT",
+        "faq_item_6ew6wf"
+      ],
+      "name": "Product FAQ",
+      "settings": {
+        "heading": "FAQs",
+        "faq_source": "blocks",
+        "bg_color": "#FFFCF2",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "custom_class": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_hero_banner_nirzwE",
+    "for_all_days",
+    "method",
+    "custom_split_image_text_D6GR97",
+    "custom_split_image_text_bzYzAc",
+    "custom_split_image_text_kFM8tY",
+    "custom_product_spotlight_BHcbng",
+    "17950263313b30812a",
+    "method_protection_pfa8fH",
+    "founders",
+    "quote_cta",
+    "custom_product_faq_xNqLAG"
+  ]
+}

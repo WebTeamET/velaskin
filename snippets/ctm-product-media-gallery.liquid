@@ -1,0 +1,532 @@
+{%- liquid
+  assign media_count = product.media.size
+  if section.settings.hide_variants and media_count > 1 and variant_images.size > 0
+    assign media_count = media_count | minus: variant_images.size | plus: 1
+  endif
+
+  if section.settings.media_size == 'large'
+    assign media_width = 0.65
+  elsif section.settings.media_size == 'medium'
+    assign media_width = 0.55
+  elsif section.settings.media_size == 'small'
+    assign media_width = 0.45
+  endif
+-%}
+
+<div
+  {% if section.settings.enable_sticky_info %}
+    class="product__column-sticky"
+  {% endif %}
+>
+  <div class="ctm-pdp-gallery">
+    <div
+      class="ctm_pdp_mainproduct_slider swiper !w-full"
+      id="MainProductGallery-{{ section.id }}"
+      data-section-id="{{ section.id }}"
+      data-product-id="{{ product.id }}"
+    >
+      <div class="swiper-wrapper items-center">
+        {%- for media in product.media -%}
+          {%- unless media.media_type == 'video' or media.media_type == 'external_video' -%}
+            {%- liquid
+              if forloop.index > 1
+                assign is_lazy_load = true
+              else
+                assign is_lazy_load = false
+              endif
+            -%}
+            <div
+              class="swiper-slide {{ media.alt | escape }}"
+              data-media-id="{{ media.id }}"
+              thumbnail-color="{{ media.alt | escape }}"
+            >
+              {% render 'product-thumbnail',
+                media: media,
+                media_count: media_count,
+                position: forloop.index,
+                desktop_layout: section.settings.gallery_layout,
+                mobile_layout: section.settings.mobile_thumbnails,
+                loop: section.settings.enable_video_looping,
+                modal_id: section.id,
+                xr_button: true,
+                media_width: media_width,
+                media_fit: section.settings.media_fit,
+                constrain_to_viewport: section.settings.constrain_to_viewport,
+                lazy_load: is_lazy_load,
+                product_main: true
+              %}
+            </div>
+          {%- endunless -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if section.settings.show_mobile_arrows != false -%}
+        <div class="ctm-pdp-main-prev ctm-pdp-main-arrow">
+          <svg width="22" height="22" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-3.90391e-07 8.93112C0.299882 9.63433 0.99957 10.1394 1.56614 10.6283C1.88061 10.9074 2.18576 11.1961 2.49165 11.4846C2.96291 11.9288 3.43748 12.3684 3.91903 12.8014C4.25424 13.105 4.58518 13.4132 4.91634 13.7213C5.30897 14.0865 5.70245 14.4508 6.09724 14.8137C6.33743 15.0346 6.57677 15.2562 6.81476 15.4795C7.32532 15.9571 7.83867 16.4098 8.40783 16.8171C8.45362 16.7699 8.49941 16.7228 8.54659 16.6742C8.85537 16.3595 9.16405 16.0513 9.50014 15.766C9.89664 15.4241 10.2606 15.0523 10.6279 14.6793C11.1555 14.1401 11.1555 14.1401 11.7143 13.6342C12.1673 13.2505 12.5744 12.8189 12.9907 12.3961C13.2817 12.1017 13.5711 11.8116 13.8871 11.5439C14.1351 11.3296 14.3718 11.1092 14.6019 10.8755C14.6638 10.8129 14.7257 10.7503 14.7895 10.6859C14.9128 10.5606 15.0358 10.435 15.1586 10.3092C15.5376 9.92273 15.929 9.56419 16.3433 9.21615C16.2685 8.85375 16.1469 8.70499 15.8769 8.45012C15.6494 8.23379 15.4791 8.05487 15.3041 7.79097C14.9594 7.84549 14.8046 7.9755 14.5646 8.22521C14.4968 8.29477 14.429 8.36434 14.3591 8.43602C14.254 8.54588 14.254 8.54588 14.1469 8.65796C13.6949 9.12628 13.2406 9.57817 12.748 10.0033C12.436 10.2804 12.1473 10.5801 11.856 10.8789C11.3161 11.4294 11.3161 11.4294 10.746 11.9477C10.2579 12.3731 9.80921 12.8424 9.35253 13.3017C9.32136 8.91211 9.29018 4.52257 9.25806 4.00054e-07C8.66574 3.74459e-07 8.07341 3.48863e-07 7.46313 3.22492e-07C7.43196 4.4209 7.40078 8.84181 7.36866 13.3967C7.08809 13.1145 6.80751 12.8323 6.51843 12.5416C6.34343 12.3868 6.16833 12.2321 5.99147 12.0795C5.67699 11.8005 5.37184 11.5118 5.06596 11.2233C4.59507 10.7794 4.12097 10.3401 3.63968 9.90759C3.35105 9.64602 3.06602 9.3807 2.78096 9.1152C2.62641 8.97181 2.47179 8.82848 2.31714 8.68519C2.18287 8.56041 2.04921 8.43496 1.9156 8.30946C1.84071 8.24026 1.76581 8.17106 1.68865 8.09976C1.62411 8.0395 1.55957 7.97925 1.49307 7.91716C1.32258 7.79097 1.32258 7.79097 1.03917 7.79097C0.880121 7.94388 0.880121 7.94388 0.714429 8.14727C0.486271 8.42146 0.256806 8.68317 -3.90391e-07 8.93112Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="ctm-pdp-main-next ctm-pdp-main-arrow">
+          <svg width="22" height="22" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-3.90391e-07 8.93112C0.299882 9.63433 0.99957 10.1394 1.56614 10.6283C1.88061 10.9074 2.18576 11.1961 2.49165 11.4846C2.96291 11.9288 3.43748 12.3684 3.91903 12.8014C4.25424 13.105 4.58518 13.4132 4.91634 13.7213C5.30897 14.0865 5.70245 14.4508 6.09724 14.8137C6.33743 15.0346 6.57677 15.2562 6.81476 15.4795C7.32532 15.9571 7.83867 16.4098 8.40783 16.8171C8.45362 16.7699 8.49941 16.7228 8.54659 16.6742C8.85537 16.3595 9.16405 16.0513 9.50014 15.766C9.89664 15.4241 10.2606 15.0523 10.6279 14.6793C11.1555 14.1401 11.1555 14.1401 11.7143 13.6342C12.1673 13.2505 12.5744 12.8189 12.9907 12.3961C13.2817 12.1017 13.5711 11.8116 13.8871 11.5439C14.1351 11.3296 14.3718 11.1092 14.6019 10.8755C14.6638 10.8129 14.7257 10.7503 14.7895 10.6859C14.9128 10.5606 15.0358 10.435 15.1586 10.3092C15.5376 9.92273 15.929 9.56419 16.3433 9.21615C16.2685 8.85375 16.1469 8.70499 15.8769 8.45012C15.6494 8.23379 15.4791 8.05487 15.3041 7.79097C14.9594 7.84549 14.8046 7.9755 14.5646 8.22521C14.4968 8.29477 14.429 8.36434 14.3591 8.43602C14.254 8.54588 14.254 8.54588 14.1469 8.65796C13.6949 9.12628 13.2406 9.57817 12.748 10.0033C12.436 10.2804 12.1473 10.5801 11.856 10.8789C11.3161 11.4294 11.3161 11.4294 10.746 11.9477C10.2579 12.3731 9.80921 12.8424 9.35253 13.3017C9.32136 8.91211 9.29018 4.52257 9.25806 4.00054e-07C8.66574 3.74459e-07 8.07341 3.48863e-07 7.46313 3.22492e-07C7.43196 4.4209 7.40078 8.84181 7.36866 13.3967C7.08809 13.1145 6.80751 12.8323 6.51843 12.5416C6.34343 12.3868 6.16833 12.2321 5.99147 12.0795C5.67699 11.8005 5.37184 11.5118 5.06596 11.2233C4.59507 10.7794 4.12097 10.3401 3.63968 9.90759C3.35105 9.64602 3.06602 9.3807 2.78096 9.1152C2.62641 8.97181 2.47179 8.82848 2.31714 8.68519C2.18287 8.56041 2.04921 8.43496 1.9156 8.30946C1.84071 8.24026 1.76581 8.17106 1.68865 8.09976C1.62411 8.0395 1.55957 7.97925 1.49307 7.91716C1.32258 7.79097 1.32258 7.79097 1.03917 7.79097C0.880121 7.94388 0.880121 7.94388 0.714429 8.14727C0.486271 8.42146 0.256806 8.68317 -3.90391e-07 8.93112Z" fill="currentColor"/>
+          </svg>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if enable_lightbox -%}
+      <div class="ctm-pdp-lightbox" id="CtmLightbox-{{ section.id }}">
+        &#8203;
+        <button class="ctm-pdp-lightbox__close" type="button" aria-label="{{ 'accessibility.close' | t }}">
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </button>
+        <div class="swiper ctm-pdp-lightbox__swiper">
+          <div class="swiper-wrapper">
+            {%- for media in product.media -%}
+              {%- unless media.media_type == 'video' or media.media_type == 'external_video' -%}
+                {%- assign lb_alt = media.alt | default: product.title | escape -%}
+                <div class="swiper-slide ctm-pdp-lightbox__slide">
+                  <div class="swiper-zoom-container">
+                    {{
+                      media.preview_image
+                      | image_url: width: 2000
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '800,1200,1600,2000',
+                        sizes: '100vw',
+                        alt: lb_alt,
+                        class: 'ctm-pdp-lightbox__img'
+                    }}
+                  </div>
+                </div>
+              {%- endunless -%}
+            {%- endfor -%}
+          </div>
+        </div>
+        <div class="ctm-pdp-lightbox__prev ctm-pdp-lightbox__nav">
+          <svg width="22" height="22" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-3.90391e-07 8.93112C0.299882 9.63433 0.99957 10.1394 1.56614 10.6283C1.88061 10.9074 2.18576 11.1961 2.49165 11.4846C2.96291 11.9288 3.43748 12.3684 3.91903 12.8014C4.25424 13.105 4.58518 13.4132 4.91634 13.7213C5.30897 14.0865 5.70245 14.4508 6.09724 14.8137C6.33743 15.0346 6.57677 15.2562 6.81476 15.4795C7.32532 15.9571 7.83867 16.4098 8.40783 16.8171C8.45362 16.7699 8.49941 16.7228 8.54659 16.6742C8.85537 16.3595 9.16405 16.0513 9.50014 15.766C9.89664 15.4241 10.2606 15.0523 10.6279 14.6793C11.1555 14.1401 11.1555 14.1401 11.7143 13.6342C12.1673 13.2505 12.5744 12.8189 12.9907 12.3961C13.2817 12.1017 13.5711 11.8116 13.8871 11.5439C14.1351 11.3296 14.3718 11.1092 14.6019 10.8755C14.6638 10.8129 14.7257 10.7503 14.7895 10.6859C14.9128 10.5606 15.0358 10.435 15.1586 10.3092C15.5376 9.92273 15.929 9.56419 16.3433 9.21615C16.2685 8.85375 16.1469 8.70499 15.8769 8.45012C15.6494 8.23379 15.4791 8.05487 15.3041 7.79097C14.9594 7.84549 14.8046 7.9755 14.5646 8.22521C14.4968 8.29477 14.429 8.36434 14.3591 8.43602C14.254 8.54588 14.254 8.54588 14.1469 8.65796C13.6949 9.12628 13.2406 9.57817 12.748 10.0033C12.436 10.2804 12.1473 10.5801 11.856 10.8789C11.3161 11.4294 11.3161 11.4294 10.746 11.9477C10.2579 12.3731 9.80921 12.8424 9.35253 13.3017C9.32136 8.91211 9.29018 4.52257 9.25806 4.00054e-07C8.66574 3.74459e-07 8.07341 3.48863e-07 7.46313 3.22492e-07C7.43196 4.4209 7.40078 8.84181 7.36866 13.3967C7.08809 13.1145 6.80751 12.8323 6.51843 12.5416C6.34343 12.3868 6.16833 12.2321 5.99147 12.0795C5.67699 11.8005 5.37184 11.5118 5.06596 11.2233C4.59507 10.7794 4.12097 10.3401 3.63968 9.90759C3.35105 9.64602 3.06602 9.3807 2.78096 9.1152C2.62641 8.97181 2.47179 8.82848 2.31714 8.68519C2.18287 8.56041 2.04921 8.43496 1.9156 8.30946C1.84071 8.24026 1.76581 8.17106 1.68865 8.09976C1.62411 8.0395 1.55957 7.97925 1.49307 7.91716C1.32258 7.79097 1.32258 7.79097 1.03917 7.79097C0.880121 7.94388 0.880121 7.94388 0.714429 8.14727C0.486271 8.42146 0.256806 8.68317 -3.90391e-07 8.93112Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="ctm-pdp-lightbox__next ctm-pdp-lightbox__nav">
+          <svg width="22" height="22" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-3.90391e-07 8.93112C0.299882 9.63433 0.99957 10.1394 1.56614 10.6283C1.88061 10.9074 2.18576 11.1961 2.49165 11.4846C2.96291 11.9288 3.43748 12.3684 3.91903 12.8014C4.25424 13.105 4.58518 13.4132 4.91634 13.7213C5.30897 14.0865 5.70245 14.4508 6.09724 14.8137C6.33743 15.0346 6.57677 15.2562 6.81476 15.4795C7.32532 15.9571 7.83867 16.4098 8.40783 16.8171C8.45362 16.7699 8.49941 16.7228 8.54659 16.6742C8.85537 16.3595 9.16405 16.0513 9.50014 15.766C9.89664 15.4241 10.2606 15.0523 10.6279 14.6793C11.1555 14.1401 11.1555 14.1401 11.7143 13.6342C12.1673 13.2505 12.5744 12.8189 12.9907 12.3961C13.2817 12.1017 13.5711 11.8116 13.8871 11.5439C14.1351 11.3296 14.3718 11.1092 14.6019 10.8755C14.6638 10.8129 14.7257 10.7503 14.7895 10.6859C14.9128 10.5606 15.0358 10.435 15.1586 10.3092C15.5376 9.92273 15.929 9.56419 16.3433 9.21615C16.2685 8.85375 16.1469 8.70499 15.8769 8.45012C15.6494 8.23379 15.4791 8.05487 15.3041 7.79097C14.9594 7.84549 14.8046 7.9755 14.5646 8.22521C14.4968 8.29477 14.429 8.36434 14.3591 8.43602C14.254 8.54588 14.254 8.54588 14.1469 8.65796C13.6949 9.12628 13.2406 9.57817 12.748 10.0033C12.436 10.2804 12.1473 10.5801 11.856 10.8789C11.3161 11.4294 11.3161 11.4294 10.746 11.9477C10.2579 12.3731 9.80921 12.8424 9.35253 13.3017C9.32136 8.91211 9.29018 4.52257 9.25806 4.00054e-07C8.66574 3.74459e-07 8.07341 3.48863e-07 7.46313 3.22492e-07C7.43196 4.4209 7.40078 8.84181 7.36866 13.3967C7.08809 13.1145 6.80751 12.8323 6.51843 12.5416C6.34343 12.3868 6.16833 12.2321 5.99147 12.0795C5.67699 11.8005 5.37184 11.5118 5.06596 11.2233C4.59507 10.7794 4.12097 10.3401 3.63968 9.90759C3.35105 9.64602 3.06602 9.3807 2.78096 9.1152C2.62641 8.97181 2.47179 8.82848 2.31714 8.68519C2.18287 8.56041 2.04921 8.43496 1.9156 8.30946C1.84071 8.24026 1.76581 8.17106 1.68865 8.09976C1.62411 8.0395 1.55957 7.97925 1.49307 7.91716C1.32258 7.79097 1.32258 7.79097 1.03917 7.79097C0.880121 7.94388 0.880121 7.94388 0.714429 8.14727C0.486271 8.42146 0.256806 8.68317 -3.90391e-07 8.93112Z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {% comment %}
+      <div class="ctm-product-arrows ctm-pdp-arrows">
+        <div class="arrow-btn swiper-button-next -right-[22px]">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="38"
+            height="31"
+            viewBox="0 0 38 31"
+            fill="none"
+            class="!w-[16px] !h-[16px]"
+          >
+            <path d="M27.1712 18.2456L20.0306 25.3147L19.3131 26.0251L20.0304 26.7357L22.0236 28.7104L22.7271 29.4074L23.4309 28.7107L35.7035 16.5611L36.4209 15.8509L35.704 15.1403L23.4321 2.97405L22.7288 2.2768L22.0248 2.97332L20.0303 4.94648L19.3125 5.65662L20.0296 6.36752L27.177 13.4535L2 13.4535L1 13.4535L1 14.4535L1 17.2456L1 18.2456L2 18.2456L27.1712 18.2456Z" fill="#F8F6F0" stroke="#FFF4E9" stroke-width="2"></path>
+          </svg>
+        </div>
+        <div class="arrow-btn swiper-button-prev -left-[22px]">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="38"
+            height="31"
+            viewBox="0 0 38 31"
+            fill="none"
+            class="!w-[16px] !h-[16px]"
+          >
+            <path d="M10.8288 12.7544L17.9694 5.68533L18.6869 4.97493L17.9696 4.26427L15.9764 2.2896L15.2729 1.5926L14.5691 2.28934L2.29647 14.4389L1.57912 15.1491L2.29596 15.8597L14.5679 28.0259L15.2712 28.7232L15.9752 28.0267L17.9697 26.0535L18.6875 25.3434L17.9704 24.6325L10.823 17.5465H36H37V16.5465V13.7544V12.7544H36H10.8288Z" fill="#F8F6F0" stroke="#FFF4E9" stroke-width="2"></path>
+          </svg>
+        </div>
+      </div>
+    {% endcomment %}
+
+    <div class="ctm-pdp-thumbs-wrap">
+      <div class="ctm-pdp-thumb-prev w-max absolute z-2 cursor-pointer">
+        <svg
+          class="ctm-pdp-thumb-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="35"
+          height="35"
+          viewBox="0 0 35 35"
+          fill="none"
+        >
+          <rect width="35" height="35" rx="17.5" fill="#0E6237"/>
+          <path d="M16.8068 21.4676L10.7872 15.0179C10.4041 14.6076 10.4041 13.9424 10.7872 13.5323C11.17 13.1222 11.7908 13.1222 12.1735 13.5323L17.5 19.2394L22.8262 13.5325C23.2092 13.1224 23.8299 13.1224 24.2127 13.5325C24.5956 13.9426 24.5956 14.6078 24.2127 15.0181L18.193 21.4678C18.0015 21.6729 17.7508 21.7753 17.5 21.7753C17.2491 21.7753 16.9982 21.6727 16.8068 21.4676Z" fill="white"/>
+        </svg>
+      </div>
+      <div class="swiper ctm_pdp_mainproduct_thumbnail_slider">
+        <div thumbsSlider="" class="swiper-wrapper">
+          {%- for media in product.media -%}
+            {%- unless media.media_type == 'video' or media.media_type == 'external_video' -%}
+              {%- liquid
+                if forloop.index > 1
+                  assign is_lazy_load = true
+                else
+                  assign is_lazy_load = false
+                endif
+              -%}
+              <div
+                class="swiper-slide rounded-sm aspect-square cursor-pointer {{ media.alt | escape }}"
+                data-media-id="{{ media.id }}"
+                thumbnail-color="{{ media.alt | escape }}"
+              >
+                {% render 'product-thumbnail',
+                  media: media,
+                  media_count: media_count,
+                  position: forloop.index,
+                  desktop_layout: section.settings.gallery_layout,
+                  mobile_layout: section.settings.mobile_thumbnails,
+                  loop: section.settings.enable_video_looping,
+                  modal_id: section.id,
+                  xr_button: true,
+                  media_width: media_width,
+                  media_fit: section.settings.media_fit,
+                  constrain_to_viewport: section.settings.constrain_to_viewport,
+                  lazy_load: is_lazy_load,
+                  product_main: true
+                %}
+              </div>
+            {%- endunless -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="ctm-pdp-thumb-next w-max absolute z-2 cursor-pointer">
+        <svg
+          class="ctm-pdp-thumb-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="35"
+          height="35"
+          viewBox="0 0 35 35"
+          fill="none"
+        >
+          <rect width="35" height="35" rx="17.5" fill="#0E6237"/>
+          <path d="M16.8068 21.4676L10.7872 15.0179C10.4041 14.6076 10.4041 13.9424 10.7872 13.5323C11.17 13.1222 11.7908 13.1222 12.1735 13.5323L17.5 19.2394L22.8262 13.5325C23.2092 13.1224 23.8299 13.1224 24.2127 13.5325C24.5956 13.9426 24.5956 14.6078 24.2127 15.0181L18.193 21.4678C18.0015 21.6729 17.7508 21.7753 17.5 21.7753C17.2491 21.7753 16.9982 21.6727 16.8068 21.4676Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Liquid-built variant→media map. Built server-side so it's always correct regardless
+     of what the JS variant:change event carries (featured_media can be null on re-selections). */
+  const ctmVariantMediaMap = {};
+  {%- for variant in product.variants -%}
+    {%- assign v_media_id = variant.featured_media.id | default: variant.featured_image.id -%}
+    {%- if v_media_id != blank -%}
+  ctmVariantMediaMap['{{ variant.id }}'] = {{ v_media_id }};
+    {%- endif -%}
+  {%- endfor -%}
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const sectionId = '{{ section.id }}';
+    const sectionEl = document.querySelector(`#MainProductGallery-${sectionId}`);
+    if (!sectionEl) return;
+
+    const galleryWrap = sectionEl.parentElement;
+    const thumbsContainer = galleryWrap.querySelector('.ctm_pdp_mainproduct_thumbnail_slider');
+    const nextButton = galleryWrap.querySelector('.ctm-pdp-thumb-next');
+    const prevButton = galleryWrap.querySelector('.ctm-pdp-thumb-prev');
+
+    if (!thumbsContainer || !nextButton || !prevButton) return;
+
+    const swiper2 = new Swiper(thumbsContainer, {
+      direction: 'horizontal',
+      loop: false,
+      spaceBetween: 39,
+      slidesPerView: 3,
+      freeMode: true,
+      watchSlidesProgress: true,
+      a11y: { enabled: true },
+      navigation: {
+        nextEl: nextButton,
+        prevEl: prevButton,
+      },
+      breakpoints: {
+        0: {
+          direction: 'horizontal',
+          spaceBetween: 8,
+          slidesPerView: 5,
+        },
+        768: {
+          direction: 'horizontal',
+          spaceBetween: 8,
+          slidesPerView: 5,
+        },
+        990: {
+          direction: 'vertical',
+          spaceBetween: 10,
+          slidesPerView: 'auto',
+        },
+      },
+      on: {
+        init: function () {
+          toggleArrows(this);
+        },
+        slideChange: function () {
+          toggleArrows(this);
+        },
+        resize: function () {
+          toggleArrows(this);
+        },
+      },
+    });
+
+    function toggleArrows(swiperInstance) {
+      const { isBeginning, isEnd, slides } = swiperInstance;
+
+      if (slides.length <= swiperInstance.params.slidesPerView) {
+        nextButton.style.display = 'none';
+        prevButton.style.display = 'none';
+        return;
+      }
+
+      if (isEnd) {
+        nextButton.style.opacity = '0';
+        nextButton.style.pointerEvents = 'none';
+      } else {
+        nextButton.style.opacity = '1';
+        nextButton.style.pointerEvents = 'auto';
+      }
+
+      if (isBeginning) {
+        prevButton.style.opacity = '0';
+        prevButton.style.pointerEvents = 'none';
+      } else {
+        prevButton.style.opacity = '1';
+        prevButton.style.pointerEvents = 'auto';
+      }
+
+      nextButton.style.transition = prevButton.style.transition = 'opacity 0.3s ease-in-out';
+    }
+
+    const mainPrevBtn = galleryWrap.querySelector('.ctm-pdp-main-prev');
+    const mainNextBtn = galleryWrap.querySelector('.ctm-pdp-main-next');
+
+    const swiper = new Swiper(sectionEl, {
+      slidesPerView: 1,
+      grabCursor: true,
+      loop: false,
+      a11y: { enabled: true },
+      pagination: {
+        el: galleryWrap.querySelector('.swiper-pagination'),
+        clickable: true,
+      },
+      navigation: {
+        prevEl: mainPrevBtn,
+        nextEl: mainNextBtn,
+      },
+      thumbs: { swiper: swiper2 },
+    });
+
+    /* ---------- Lightbox ---------- */
+    const lightboxEl = document.getElementById(`CtmLightbox-${sectionId}`);
+    if (lightboxEl) {
+      const lightboxSwiperEl = lightboxEl.querySelector('.ctm-pdp-lightbox__swiper');
+      const lightboxCloseBtn = lightboxEl.querySelector('.ctm-pdp-lightbox__close');
+      const lightboxPrev = lightboxEl.querySelector('.ctm-pdp-lightbox__prev');
+      const lightboxNext = lightboxEl.querySelector('.ctm-pdp-lightbox__next');
+      let lightboxSwiper = null;
+
+      function openLightbox(index) {
+        document.body.appendChild(lightboxEl);
+        lightboxEl.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        if (!lightboxSwiper) {
+          lightboxSwiper = new window.Swiper(lightboxSwiperEl, {
+            slidesPerView: 1,
+            loop: false,
+            initialSlide: index,
+            zoom: { maxRatio: 3, minRatio: 1 },
+            keyboard: { enabled: true },
+            a11y: { enabled: true, prevSlideMessage: 'Previous image', nextSlideMessage: 'Next image' },
+            navigation: { prevEl: lightboxPrev, nextEl: lightboxNext },
+          });
+        } else {
+          lightboxSwiper.zoom.out();
+          lightboxSwiper.slideTo(index, 0);
+        }
+        lightboxCloseBtn.focus();
+      }
+
+      function closeLightbox() {
+        lightboxEl.classList.remove('is-open');
+        if (lightboxSwiper) lightboxSwiper.zoom.out();
+        document.body.style.overflow = '';
+      }
+
+      swiper.on('click', (swiperInstance) => {
+        if (window.innerWidth < 990) openLightbox(swiperInstance.realIndex);
+      });
+      lightboxCloseBtn.addEventListener('click', closeLightbox);
+      lightboxEl.addEventListener('click', (e) => {
+        if (e.target === lightboxEl) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightboxEl.classList.contains('is-open')) closeLightbox();
+      });
+    }
+
+    /* ---------- Thumbs column height synced to main slide (min-990 only) ---------- */
+    /* Main slide is a square driven by its own width (aspect-square + self-start, see */
+    /* ctm_pdp_mainproduct_slider CSS). Thumbs column height just mirrors that so the */
+    /* vertical thumb swiper has a scrollable bound; each thumb slide stays its own */
+    /* width-driven square (aspect-square) regardless of this height. */
+
+    const thumbsWrap = galleryWrap.querySelector('.ctm-pdp-thumbs-wrap');
+
+    function syncThumbHeight() {
+      if (!thumbsWrap) return;
+
+      if (window.innerWidth < 990) {
+        thumbsWrap.style.height = '';
+        return;
+      }
+
+      const mainHeight = sectionEl.getBoundingClientRect().height;
+      if (mainHeight > 0) {
+        thumbsWrap.style.height = `${mainHeight}px`;
+      }
+
+      if (swiper2 && typeof swiper2.update === 'function') swiper2.update();
+    }
+
+    if (thumbsWrap) {
+      const thumbHeightObserver = new ResizeObserver(syncThumbHeight);
+      thumbHeightObserver.observe(sectionEl);
+      window.addEventListener('resize', syncThumbHeight);
+      syncThumbHeight();
+    }
+
+    /* ---------- Variant-image sync ---------- */
+
+    /* Returns direct-child slides of .swiper-wrapper — authoritative DOM order. */
+    function getMainSlides() {
+      const wrapper = sectionEl.querySelector('.swiper-wrapper');
+      if (!wrapper) return [];
+      return Array.from(wrapper.children).filter((el) => el.classList.contains('swiper-slide'));
+    }
+
+    /* Slide to the gallery position for a given Shopify media ID. */
+    function goToMediaId(mediaId, speed) {
+      if (!mediaId) return;
+      const target = Number(mediaId);
+      const slides = getMainSlides();
+      const idx = slides.findIndex((el) => Number(el.dataset.mediaId) === target);
+      if (idx >= 0) {
+        const transitionSpeed = typeof speed === 'number' ? speed : 300;
+        if (swiper.activeIndex !== idx) {
+          swiper.slideTo(idx, transitionSpeed);
+        }
+        if (swiper2 && typeof swiper2.slideTo === 'function' && swiper2.activeIndex !== idx) {
+          swiper2.slideTo(idx, transitionSpeed);
+        }
+      }
+    }
+
+    /* Get media ID for a variant — server map first (always correct), event data as fallback. */
+    function mediaIdForVariant(variantId, variantObj) {
+      const fromMap = ctmVariantMediaMap[String(variantId)];
+      if (fromMap) return fromMap;
+      const fallback = variantObj?.featured_media?.id ?? variantObj?.featured_image?.id ?? null;
+      return fallback;
+    }
+
+    let currentSyncedVariantId = null;
+    function goToVariantId(variantId, variantObj, speed) {
+      if (!variantId) return;
+      const strVariantId = String(variantId);
+      currentSyncedVariantId = strVariantId;
+      const mediaId = mediaIdForVariant(strVariantId, variantObj);
+      if (mediaId) {
+        goToMediaId(mediaId, speed);
+      }
+    }
+
+    /* ---------- Event listeners for Variant Sync ---------- */
+
+    // 1. Immediate listener on user interaction (radio buttons, select dropdowns)
+    // Reads data-product-url on the selected option directly (never reads stale window.location)
+    document.addEventListener('change', function (e) {
+      // If Dawn's master variant hidden input changed:
+      if (e.target && e.target.name === 'id' && e.target.value) {
+        goToVariantId(e.target.value, null);
+        return;
+      }
+
+      // If user interacted with option input in variant-selects:
+      const variantSelects = e.target.closest('variant-selects');
+      if (!variantSelects) return;
+
+      let productUrl = null;
+      if (e.target.tagName === 'SELECT') {
+        const selectedOpt = e.target.selectedOptions ? e.target.selectedOptions[0] : null;
+        productUrl = selectedOpt?.dataset?.productUrl || e.target.dataset?.productUrl;
+      } else if (e.target.dataset?.productUrl) {
+        productUrl = e.target.dataset.productUrl;
+      } else {
+        const parentWithUrl = e.target.closest('[data-product-url]');
+        productUrl = parentWithUrl?.dataset?.productUrl;
+      }
+
+      if (productUrl) {
+        const match = productUrl.match(/[?&]variant=(\d+)/);
+        if (match && match[1]) {
+          goToVariantId(match[1], null);
+          return;
+        }
+      }
+
+      // Fallback if data-selected-variant script is inside variant-selects
+      const script = variantSelects.querySelector('script[type="application/json"][data-selected-variant]');
+      if (script) {
+        try {
+          const parsed = JSON.parse(script.textContent);
+          if (parsed?.id) goToVariantId(parsed.id, parsed);
+        } catch (err) {}
+      }
+    });
+
+    // 2. Dawn PubSub listener (PUB_SUB_EVENTS.variantChange)
+    function initPubSubListener() {
+      const pubsubSubscribe = window.subscribe || (typeof subscribe === 'function' ? subscribe : null);
+      const pubsubEvents = window.PUB_SUB_EVENTS || (typeof PUB_SUB_EVENTS !== 'undefined' ? PUB_SUB_EVENTS : null);
+      const variantChangeEvent = pubsubEvents?.variantChange || 'variant-change';
+
+      if (typeof pubsubSubscribe === 'function') {
+        pubsubSubscribe(variantChangeEvent, function (event) {
+          const eventSectionId = event?.data?.sectionId;
+          if (eventSectionId && eventSectionId !== sectionId) return;
+          const variant = event?.data?.variant;
+          if (variant && variant.id) {
+            goToVariantId(variant.id, variant);
+          }
+        });
+      }
+    }
+    initPubSubListener();
+
+    // 3. Custom / theme-level variant:change event
+    document.addEventListener('variant:change', function (e) {
+      const variant = e?.detail?.variant;
+      if (variant && variant.id) {
+        goToVariantId(variant.id, variant);
+      }
+    });
+
+    // 4. Initial state on page load
+    (function () {
+      const urlId = new URLSearchParams(window.location.search).get('variant');
+      const initialId = urlId || '{{ product.selected_or_first_available_variant.id }}';
+      if (initialId) {
+        goToVariantId(initialId, null, 0);
+      }
+    })();
+  });
+</script>

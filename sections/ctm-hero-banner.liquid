@@ -1,0 +1,724 @@
+{% style %}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+
+  /*
+    The two rules below style Swiper's own JS-injected bullet <span> elements
+    (".swiper-pagination-bullet"/"-active") — they don't exist in this file's
+    markup, so no Tailwind class can ever be attached to them. This is a hard
+    technical constraint (not a style choice) and must stay real CSS.
+  */
+  .chb-pagination .swiper-pagination-bullet {
+    width: 24px;
+    height: 24px;
+    margin: 0 !important;
+    border-radius: 0;
+    opacity: 1;
+    background-color: #fffcf2;
+    -webkit-mask: url('{{ "icon-hero-pagination.svg" | asset_url }}') no-repeat center / contain;
+    mask: url('{{ "icon-hero-pagination.svg" | asset_url }}') no-repeat center / contain;
+  }
+  .chb-pagination .swiper-pagination-bullet-active {
+    -webkit-mask-image: url('{{ "icon-hero-pagination-active.svg" | asset_url }}');
+    mask-image: url('{{ "icon-hero-pagination-active.svg" | asset_url }}');
+  }
+  @media screen and (max-width: 989px) {
+    .chb-pagination .swiper-pagination-bullet {
+      width: 18px;
+      height: 18px;
+      background-color: var(--chb-bullet-color, #fff);
+    }
+  }
+  .chb-slide-inner {
+    position: relative;
+  }
+  .chb-panel {
+    pointer-events: none;
+  }
+{% endstyle %}
+
+{%- liquid
+  assign autoplay_delay = section.settings.change_slides_speed | times: 1000
+  assign has_multiple_slides = false
+  if section.blocks.size > 1
+    assign has_multiple_slides = true
+  endif
+-%}
+
+<div class="chb section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class }}">
+  <custom-swiper-slider class="chb-slider block">
+    <div class="swiper chb-swiper">
+      <script type="application/json" data-swiper-config>
+        {
+          "loop": {{ has_multiple_slides }},
+          "speed": 600,
+          "slidesPerView": 1,
+          "grabCursor": true,
+          "watchOverflow": true,
+          "autoHeight": true
+          {%- if has_multiple_slides -%}
+            , "pagination": { "type": "bullets", "clickable": true }
+          {%- endif -%}
+          {%- if section.settings.auto_rotate and has_multiple_slides -%}
+            , "autoplay": { "delay": {{ autoplay_delay }}, "pauseOnMouseEnter": true, "disableOnInteraction": false }
+          {%- endif -%}
+        }
+      </script>
+
+      <div
+        class="swiper-wrapper"
+        role="region"
+        aria-roledescription="{{ 'sections.ctm_hero_banner.carousel' | t }}"
+      >
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign heading_size = block.settings.heading_size | default: 60
+            assign heading_size_laptop = block.settings.heading_size_laptop | default: 80
+            assign heading_size_tablet = block.settings.heading_size_tablet | default: 60
+            assign heading_size_mobile = block.settings.heading_size_mobile | default: 48
+            assign mobile_bg_on = block.settings.mobile_bg_behind_title
+            assign panel_min_height_mobile = block.settings.panel_min_height_mobile | default: 50
+            assign product_image_height = block.settings.product_image_height | default: 320
+            assign product_image_height_laptop = block.settings.product_image_height_laptop | default: 300
+            assign fetch_priority = 'auto'
+            assign loading_mode = 'lazy'
+            if forloop.first
+              assign fetch_priority = 'high'
+              assign loading_mode = 'eager'
+            endif
+            assign heading_text = block.settings.heading | strip_html
+            assign feature_alt = heading_text | escape | default: 'Hero image'
+            assign product_alt = heading_text | escape | append: ' product'
+            if heading_text == blank
+              assign product_alt = 'Product'
+            endif
+
+            comment
+              Desktop title line-height tracks Figma's per-size leading exactly
+              (120px/130px, 100px/120px, 68px/100px) rather than one fixed ratio.
+            endcomment
+            if heading_size >= 110
+              assign heading_line_height = heading_size | plus: 10
+            elsif heading_size >= 90
+              assign heading_line_height = heading_size | times: 1.2 | round
+            else
+              assign heading_line_height = heading_size | times: 1.47 | round
+            endif
+
+            if heading_size_laptop >= 110
+              assign heading_line_height_laptop = heading_size_laptop | plus: 10
+            elsif heading_size_laptop >= 90
+              assign heading_line_height_laptop = heading_size_laptop | times: 1.2 | round
+            else
+              assign heading_line_height_laptop = heading_size_laptop | times: 1.47 | round
+            endif
+
+            if heading_size_tablet >= 80
+              assign heading_line_height_tablet = heading_size_tablet | times: 1.15 | round
+            elsif heading_size_tablet >= 55
+              assign heading_line_height_tablet = heading_size_tablet | times: 1.33 | round
+            else
+              assign heading_line_height_tablet = heading_size_tablet | times: 1.5 | round
+            endif
+
+            if heading_size_mobile >= 80
+              assign heading_line_height_mobile = heading_size_mobile | times: 1.15 | round
+            elsif heading_size_mobile >= 55
+              assign heading_line_height_mobile = heading_size_mobile | times: 1.33 | round
+            else
+              assign heading_line_height_mobile = heading_size_mobile | times: 1.5 | round
+            endif
+          -%}
+          <style>
+            .chb-slide-{{ block.id }} {
+              --chb-title-size: {{ heading_size }}px;
+              --chb-title-line-height: {{ heading_line_height }}px;
+            }
+            @media screen and (min-width: 990px) and (max-width: 1440px) {
+              .chb-slide-{{ block.id }} {
+                --chb-title-size: {{ heading_size_laptop }}px;
+                --chb-title-line-height: {{ heading_line_height_laptop }}px;
+              }
+            }
+            @media screen and (min-width: 649px) and (max-width: 989px) {
+              .chb-slide-{{ block.id }} {
+                --chb-title-size: {{ heading_size_tablet }}px;
+                --chb-title-line-height: {{ heading_line_height_tablet }}px;
+              }
+            }
+            @media screen and (max-width: 648px) {
+              .chb-slide-{{ block.id }} {
+                --chb-title-size: {{ heading_size_mobile }}px;
+                --chb-title-line-height: {{ heading_line_height_mobile }}px;
+              }
+            }
+
+            @media screen and (max-width: 989px) {
+              .chb-swiper:has(.chb-slide-{{ block.id }}.swiper-slide-active) .chb-pagination {
+                --chb-bullet-color: {{ block.settings.text_color }};
+              }
+
+            }
+
+            .chb-feature-{{ block.id }} {
+              box-sizing: border-box;
+            }
+            .chb-product-{{ block.id }} {
+              display: none;
+              height: {{ product_image_height }}px;
+              box-sizing: border-box;
+            }
+            @media screen and (min-width: 990px) {
+              .chb-product-{{ block.id }} {
+                display: block;
+                position: relative;
+                bottom: 0;
+                left: 0;
+                width: 280px;
+                border: 4px solid #30bd91;
+              }
+            }
+            @media screen and (min-width: 990px) and (max-width: 1199px) {
+              .chb-product-{{ block.id }} {
+                height: {{ product_image_height_laptop }}px;
+              }
+            }
+            .chb-title-overlay-{{ block.id }} {
+              display: none;
+            }
+            .chb-btn-overlay-{{ block.id }} {
+              display: none;
+            }
+            @media screen and (max-width: 989px) {
+              {%- if mobile_bg_on -%}
+                .chb-feature-{{ block.id }} {
+                  border-width: 6px;
+                }
+              {%- else -%}
+                .chb-feature-{{ block.id }} {
+                  border-width: 0;
+                  position: absolute;
+                  inset: 0;
+                  height: auto;
+                }
+                .chb-panel-{{ block.id }} {
+                  min-height: {{ panel_min_height_mobile }}px;
+                }
+                .chb-feature-{{ block.id }}::after {
+                  content: '';
+                  position: absolute;
+                  inset: 0;
+                  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 44%, rgba(0, 0, 0, 0.55) 85%);
+                  pointer-events: none;
+                }
+                .chb-feature-wrap-{{ block.id }} {
+                  position: relative;
+                  min-height: 489px;
+                }
+                .chb-title-panel-{{ block.id }} {
+                  display: none;
+                }
+                .chb-title-overlay-{{ block.id }} {
+                  display: block;
+                  z-index: 1;
+                  pointer-events: none;
+                }
+                .chb-btn-panel-{{ block.id }} {
+                  display: none;
+                }
+                .chb-btn-overlay-{{ block.id }} {
+                  display: inline-flex;
+                  pointer-events: auto;
+                  position: relative;
+                  z-index: 2;
+                }
+                .chb-swiper:has(.chb-slide-{{ block.id }}.swiper-slide-active) .chb-pagination {
+                  bottom: calc({{ panel_min_height_mobile }}px / 2 - 9px) !important;
+                }
+              {%- endif -%}
+            }
+            .chb-slide-link-{{ block.id }} {
+              position: absolute;
+              inset: 0;
+              z-index: 1;
+            }
+            .chb-btn-panel-{{ block.id }} {
+              position: relative;
+              z-index: 2;
+              pointer-events: auto;
+            }
+          </style>
+
+          <div
+            class="swiper-slide chb-slide chb-slide-{{ block.id }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.link != blank -%}
+              <a
+                href="{{ block.settings.link }}"
+                class="chb-slide-link block! chb-slide-link-{{ block.id }}"
+                aria-hidden="true"
+                tabindex="-1"
+              ></a>
+            {%- endif -%}
+            <div class="chb-slide-inner flex flex-col min-[990px]:flex-row min-[1199px]:h-[800px] min-[990px]:h-[720px]">
+              <div
+                class="chb-panel chb-panel-{{ block.id }} relative order-2 flex max-990:w-auto max-990:min-h-250 max-576:min-h-288 w-full flex-col items-start gap-10 px-20 pt-10 pb-20 min-[990px]:order-none min-[990px]:w-1/2 min-[990px]:items-end min-[990px]:justify-between min-[990px]:gap-0 max-990:gap-20 min-[990px]:p-40 min-990:flex-1"
+                style="
+                  background-color: {{ block.settings.bg_color }};
+                  {%- if block.settings.bg_image != blank %} background-image: url({{ block.settings.bg_image | image_url: width: 1600 }}); background-size: cover; background-position: center;{%- endif %}
+                "
+              >
+                {%- if heading_text != blank -%}
+                  <h2
+                    class="chb-title-panel chb-title-panel-{{ block.id }} m-0 w-full font-heading max-1600:max-w-676"
+                    style="font-size: var(--chb-title-size, 60px); line-height: var(--chb-title-line-height, 1.15em); color: {{ block.settings.text_color }};"
+                  >
+                    {{- block.settings.heading -}}
+                  </h2>
+                {%- endif -%}
+                {% comment %}
+                  {%- if block.settings.button_label != blank -%}
+                    <a
+                      {% if block.settings.link != blank %}
+                        href="{{ block.settings.link }}"
+                      {% else %}
+                        role="link" aria-disabled="true"
+                      {% endif %}
+                      class="chb-btn-panel-{{ block.id }} ctm-button {{ block.settings.button_style }} h-auto!"
+                    >
+                      {{- block.settings.button_label | escape -}}
+                    </a>
+                  {%- endif -%}
+                {% endcomment %}
+
+                {% comment %}
+                  <div class="chb-copy-bottom flex w-full max-w-[366px] flex-col items-start gap-10 min-[990px]:gap-20 max-990:gap-30 max-576:gap-10">
+                    {%- if block.settings.subheading != blank -%}
+                      <p
+                        class="chb-subheading m-0 text-14 uppercase min-[990px]:text-18"
+                        style="color: {{ block.settings.text_color }};"
+                      >
+                        {{- block.settings.subheading | escape -}}
+                      </p>
+                    {%- endif -%}
+                    {%- if block.settings.button_label != blank -%}
+                      <a
+                        {% if block.settings.link != blank %}
+                          href="{{ block.settings.link }}"
+                        {% else %}
+                          role="link" aria-disabled="true"
+                        {% endif %}
+                        class="chb-button inline-flex items-center justify-center whitespace-nowrap border-[1.5px] min-[990px]:border-2 border-[#30bd91] bg-[#fffcf2] text-[#147659] px-16 py-6 text-12 uppercase tracking-[1.2px] min-[990px]:px-40 min-[990px]:py-14 min-[990px]:text-16"
+                      >
+                        {{- block.settings.button_label | escape -}}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                {% endcomment %}
+                <div class="flex items-end gap-30 max-1440:gap-16 max-425:w-[280px] w-full">
+                  {%- if block.settings.product_image != blank -%}
+                    <div class="chb-product chb-product-{{ block.id }}">
+                      {{-
+                        block.settings.product_image
+                        | image_url: width: 500
+                        | image_tag:
+                          loading: 'lazy',
+                          widths: '500',
+                          sizes: '(min-width: 990px) 280px, 0px',
+                          class: 'chb-product-img h-full w-full object-cover',
+                          alt: product_alt
+                      -}}
+                    </div>
+                  {%- endif -%}
+                  <div class="chb-copy-bottom flex w-full max-w-[366px] flex-col items-start gap-10 min-[990px]:gap-20 max-990:gap-20 max-576:gap-10">
+                    {%- if block.settings.subheading != blank -%}
+                      <p
+                        class="chb-subheading m-0 text-14 uppercase min-[990px]:text-18! font-semibold! antialiased"
+                        style="color: {{ block.settings.text_color }};"
+                      >
+                        {{- block.settings.subheading | escape -}}
+                      </p>
+                    {%- endif -%}
+                    {%- if block.settings.button_label != blank -%}
+                      <a
+                        {% if block.settings.link != blank %}
+                          href="{{ block.settings.link }}"
+                        {% else %}
+                          role="link" aria-disabled="true"
+                        {% endif %}
+                        class="chb-btn-panel-{{ block.id }} ctm-button {{ block.settings.button_style }} h-auto!"
+                      >
+                        {{- block.settings.button_label | escape -}}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+
+              <div class="chb-feature-wrap chb-feature-wrap-{{ block.id }} order-1 w-full min-[990px]:order-none min-[990px]:w-1/2 min-[990px]:h-full">
+                <a
+                  {% if block.settings.link != blank %}
+                    href="{{ block.settings.link }}"
+                  {% else %}
+                    role="link" aria-disabled="true" tabindex="-1"
+                  {% endif %}
+                  class="block h-full"
+                  aria-label="{{ feature_alt }}"
+                >
+                  <div class="chb-feature chb-feature-{{ block.id }} relative h-[330px] min-425:h-[530px] min-640:h-[630px] w-auto overflow-hidden border-solid border-[#30bd91] min-[990px]:h-full min-[990px]:border-10">
+                    {%- if block.settings.feature_image != blank -%}
+                      {{-
+                        block.settings.feature_image
+                        | image_url: width: 1600
+                        | image_tag:
+                          loading: loading_mode,
+                          fetchpriority: fetch_priority,
+                          widths: '375, 550, 750, 1100, 1500, 1780, 2000',
+                          sizes: '(min-width: 990px) 50vw, 100vw',
+                          class: 'chb-feature-img absolute inset-0 h-full w-full object-cover',
+                          alt: feature_alt
+                      -}}
+                    {%- endif -%}
+                  </div>
+                </a>
+
+                {%- if heading_text != blank -%}
+                  <div class="chb-title-overlay chb-title-overlay-{{ block.id }} absolute inset-x-0 bottom-0 p-20">
+                    <h2
+                      class="chb-title-overlay-text m-0 w-full font-heading text-[#fffcf2]"
+                      style="font-size: var(--chb-title-size, 60px); line-height: var(--chb-title-line-height, 1.15em);"
+                    >
+                      {{- block.settings.heading -}}
+                    </h2>
+                    {%- if block.settings.button_label != blank -%}
+                      <a
+                        {% if block.settings.link != blank %}
+                          href="{{ block.settings.link }}"
+                        {% else %}
+                          role="link" aria-disabled="true"
+                        {% endif %}
+                        class="chb-btn-overlay-{{ block.id }} ctm-button {{ block.settings.button_style }} h-auto! mt-10"
+                      >
+                        {{- block.settings.button_label | escape -}}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- if has_multiple_slides -%}
+        <div
+          class="swiper-pagination chb-pagination absolute z-[2] m-0 flex w-max! flex-row top-auto! bottom-20! right-20! left-auto! gap-10 min-[990px]:flex-col min-[990px]:top-20! min-[990px]:right-20! min-[990px]:bottom-auto! min-[990px]:left-auto! min-[990px]:gap-20"
+        ></div>
+      {%- endif -%}
+    </div>
+
+    {% comment %}
+      {%- if has_multiple_slides -%}
+        <button
+          type="button"
+          class="swiper-button-prev chb-nav chb-nav--prev"
+          aria-label="{{ 'sections.ctm_hero_banner.previous_slide' | t }}"
+        >
+          <span class="svg-wrapper rotate-90 block">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+        </button>
+        <button
+          type="button"
+          class="swiper-button-next chb-nav chb-nav--next"
+          aria-label="{{ 'sections.ctm_hero_banner.next_slide' | t }}"
+        >
+          <span class="svg-wrapper -rotate-90 block">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+        </button>
+      {%- endif -%}
+    {% endcomment %}
+  </custom-swiper-slider>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Banner Slider",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "auto_rotate",
+      "label": "Auto-rotate slides",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "change_slides_speed",
+      "label": "Change slides every",
+      "min": 3,
+      "max": 9,
+      "step": 2,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Section color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Desktop padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Images"
+        },
+        {
+          "type": "image_picker",
+          "id": "feature_image",
+          "label": "Feature image",
+          "info": "Right panel (desktop). Full-bleed background on mobile when 'bg color behind title' is off."
+        },
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Product image",
+          "info": "Small bordered inset, bottom-left of content panel. Desktop only — hidden on mobile."
+        },
+        {
+          "type": "range",
+          "id": "product_image_height",
+          "label": "Product image height (desktop)",
+          "min": 280,
+          "max": 460,
+          "step": 4,
+          "unit": "px",
+          "default": 320
+        },
+        {
+          "type": "range",
+          "id": "product_image_height_laptop",
+          "label": "Product image height (laptop)",
+          "min": 280,
+          "max": 460,
+          "step": 4,
+          "unit": "px",
+          "default": 300,
+          "info": "990px–1199px"
+        },
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "html",
+          "id": "heading",
+          "label": "Title",
+          "default": "Save Your Skin"
+        },
+        {
+          "type": "range",
+          "id": "heading_size",
+          "label": "Title font size (desktop)",
+          "min": 40,
+          "max": 140,
+          "step": 2,
+          "unit": "px",
+          "default": 100
+        },
+        {
+          "type": "range",
+          "id": "heading_size_laptop",
+          "label": "Title font size (laptop)",
+          "min": 32,
+          "max": 120,
+          "step": 4,
+          "unit": "px",
+          "default": 80,
+          "info": "990px–1440px"
+        },
+        {
+          "type": "range",
+          "id": "heading_size_tablet",
+          "label": "Title font size (tablet)",
+          "min": 24,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 60,
+          "info": "649px–989px"
+        },
+        {
+          "type": "range",
+          "id": "heading_size_mobile",
+          "label": "Title font size (small screens)",
+          "min": 24,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 48,
+          "info": "Below 649px"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Description"
+        },
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop Cloudwear"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            {
+              "value": "btn-cream",
+              "label": "Cream"
+            },
+            {
+              "value": "btn-mint",
+              "label": "Mint"
+            },
+            {
+              "value": "btn-burgundy",
+              "label": "Burgundy"
+            }
+          ],
+          "default": "btn-cream"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button link"
+        },
+        {
+          "type": "header",
+          "content": "Background"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Panel background color",
+          "default": "#66283f"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Panel text color",
+          "default": "#fffcf2"
+        },
+        {
+          "type": "image_picker",
+          "id": "bg_image",
+          "label": "Panel background image",
+          "info": "Overrides the panel background color when set"
+        },
+        {
+          "type": "header",
+          "content": "Mobile"
+        },
+        {
+          "type": "checkbox",
+          "id": "mobile_bg_behind_title",
+          "label": "Show background color behind title on mobile",
+          "default": true,
+          "info": "On: title moves into the colored panel above description/button, feature image shows a green border tile. Off: feature image goes full-bleed behind the title with a dark gradient overlay, no border."
+        },
+        {
+          "type": "range",
+          "id": "panel_min_height_mobile",
+          "label": "Panel min height (mobile)",
+          "min": 50,
+          "max": 150,
+          "step": 1,
+          "unit": "px",
+          "default": 50,
+          "info": "Only applies when 'Show background color behind title on mobile' is off"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner Slider"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,192 @@
+{%- assign policy_nav = linklists[section.settings.nav_menu] -%}
+
+{% style %}
+  .section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+  .section-{{ section.id }} .cpol-nav-active { color: {{ section.settings.nav_active_color }}; }
+{% endstyle %}
+
+<section class="section-{{ section.id }} color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class | escape }}">
+  <div class="container-100">
+    <div class="flex flex-col gap-55 max-576:gap-40">
+      {%- if section.settings.heading != blank -%}
+        <div class="mb-0 h2!">{{- section.settings.heading -}}</div>
+      {%- endif -%}
+
+      <div class="cpol-layout flex flex-col gap-40 min-1600:gap-100">
+        {%- comment -%} ── LEFT SIDEBAR ── {%- endcomment -%}
+        <aside class="cpol-sidebar min-w-262">
+          <nav aria-label="{{ section.settings.nav_label | escape }}">
+            {%- if policy_nav != blank and policy_nav.links.size > 0 -%}
+              <ul class="list-none m-0 p-0 flex flex-col gap-20">
+                {%- for link in policy_nav.links -%}
+                  <li>
+                    <a
+                      href="{{ link.url }}"
+                      class="flex items-center gap-17 max-576:gap-12 no-underline uppercase font-semibold text-16 max-768:text-14 leading-none{% if link.current %} cpol-nav-active{% else %} opacity-50 text-burgundy{% endif %}"
+                      {% if link.current %}
+                        aria-current="page"
+                      {% endif %}
+                    >
+                      {%- if link.current -%}
+                        <span class="flex-none shrink-0 w-56 h-23 max-576:w-52 max-576:h-19" aria-hidden="true">
+                          {{- 'icon-nav-indicator.svg' | inline_asset_content -}}
+                        </span>
+                      {%- endif -%}
+                      {{- link.title | escape -}}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              <p class="opacity-50 mb-0">{{ 'sections.custom_policy.nav_empty' | t }}</p>
+            {%- endif -%}
+          </nav>
+        </aside>
+
+        {%- comment -%} ── RIGHT CONTENT ── {%- endcomment -%}
+        <div class="cpol-content flex flex-col gap-32 max-w-868 min-1600:max-w-full 990:ml-auto min-1600:ml-0">
+          {%- if section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'content' -%}
+                <div
+                  class="cpol-block [&_ul]:list-disc [&_ul]:pl-24 [&_ul]:mt-24 [&_ul]:mb-16 [&_ol]:list-decimal [&_ol]:pl-24 [&_ol]:mb-16 [&_li]:mb-8 [&_h3:not(:first-child)]:mt-32 {{ block.settings.extra_class | escape }}"
+                  {{ block.shopify_attributes }}
+                >
+                  {{- block.settings.content -}}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            <p class="opacity-40 mb-0">{{ 'sections.custom_policy.empty_state' | t }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Policy page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Page heading"
+    },
+    {
+      "type": "link_list",
+      "id": "nav_menu",
+      "label": "Sidebar navigation menu",
+      "info": "Links appear in the left sidebar. The current page is highlighted automatically."
+    },
+    {
+      "type": "text",
+      "id": "nav_label",
+      "label": "Nav aria-label",
+      "default": "Page navigation"
+    },
+    {
+      "type": "color",
+      "id": "nav_active_color",
+      "label": "Active link color",
+      "default": "#6B2D2D"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 55
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS Class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "content",
+      "name": "Content block",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Add your policy content here.</p>"
+        },
+        {
+          "type": "text",
+          "id": "extra_class",
+          "label": "Extra CSS class",
+          "info": "Add a utility class (e.g. policy-content) to style richtext headings and paragraphs via utilities.css"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Policy page"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,295 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "rating_UJnEEk": {
+          "type": "rating",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "product_features_Q8PePW": {
+          "type": "product_features",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "card",
+            "swatch_shape": "circle"
+          }
+        },
+        "seal_subscriptions_subscription_widget_MWXXkC": {
+          "type": "shopify://apps/seal-subscriptions/blocks/subscription-widget/13b25004-a140-4ab7-b5fe-29918f759699",
+          "disabled": true,
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "product_details_accordion_w8ybNe": {
+          "type": "product_details_accordion",
+          "settings": {}
+        },
+        "video_gallery_KYbBB4": {
+          "type": "video_gallery",
+          "settings": {}
+        },
+        "complementary_zCTB8B": {
+          "type": "complementary",
+          "settings": {
+            "block_heading": "Pairs well with",
+            "make_collapsible_row": false,
+            "icon": "price_tag",
+            "product_list_limit": 10,
+            "products_per_page": 3,
+            "pagination_style": "counter",
+            "image_ratio": "square",
+            "enable_quick_add": true
+          }
+        },
+        "eyebrow": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.metafields.custom.eyebrow.value }}",
+            "text_style": "uppercase"
+          }
+        },
+        "subtitle": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.metafields.custom.subtitle.value }}",
+            "text_style": "subtitle"
+          }
+        },
+        "footnote": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.metafields.custom.footnote.value }}",
+            "text_style": "small"
+          }
+        },
+        "feature_highlights": {
+          "type": "feature_highlights",
+          "settings": {}
+        },
+        "testimonial": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "title",
+        "subtitle",
+        "rating_UJnEEk",
+        "description",
+        "feature_highlights",
+        "testimonial",
+        "product_features_Q8PePW",
+        "variant_picker",
+        "seal_subscriptions_subscription_widget_MWXXkC",
+        "quantity_selector",
+        "buy_buttons",
+        "footnote",
+        "product_details_accordion_w8ybNe",
+        "video_gallery_KYbBB4",
+        "complementary_zCTB8B"
+      ],
+      "settings": {
+        "enable_slider": true,
+        "show_mobile_arrows": true,
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "none",
+        "enable_lightbox": true,
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 55,
+        "padding_bottom_mobile": 55
+      }
+    },
+    "custom_medicine_cabinet_E87TLz": {
+      "type": "custom-medicine-cabinet",
+      "name": "Medicine Cabinet",
+      "settings": {
+        "bg_color_fallback": "#66283f",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 55,
+        "padding_bottom_mobile": 55,
+        "custom_class": ""
+      }
+    },
+    "custom_how_to_use_rLFbbC": {
+      "type": "custom-how-to-use",
+      "name": "How to Use",
+      "settings": {
+        "bg_color": "#e9f8e7",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 55,
+        "padding_bottom_mobile": 55,
+        "custom_class": ""
+      }
+    },
+    "custom_the_feel": {
+      "type": "custom-the-feel",
+      "name": "The Feel",
+      "settings": {
+        "bg_color": "#66283f",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "custom_class": ""
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "custom_product_faq_fmwQew": {
+      "type": "custom-product-faq",
+      "blocks": {
+        "faq_item_gXaiFV": {
+          "type": "faq_item",
+          "settings": {
+            "question": "IS CLOUDWEAR A MINERAL OR CHEMICAL SUNSCREEN?",
+            "answer": "<p>Cloudwear is a hybrid, which means it uses 10.15% non-nano zinc oxide, a mineral filter, alongside 7.5% octinoxate, a second UV filter. Our proprietary zinc oxide dispersion does the heavy lifting on broad-spectrum protection and wears sheer. The octinoxate adds a second layer of UV protection and lets the whole formula wear like a skincare step instead of a sunscreen.</p><p>Together you get SPF 30, PA+++, in a cushion-soft texture with a satin finish. And because it's hydrating enough to replace your moisturizer, you get a soft subtle glow that comes with skin that's actually hydrated.</p>"
+          }
+        },
+        "faq_item_Ewm64h": {
+          "type": "faq_item",
+          "settings": {
+            "question": "IS SPF 30 ENOUGH PROTECTION? ",
+            "answer": "<p>Yes. Dermatologists recommend at least SPF 30 for everyday protection. The difference between SPF 30 and SPF 50 is 97% vs 98% UVB protection, but under-application dramatically reduces effective SPF protection. </p><p><strong>What matters far more is whether you apply enough, and whether you wear it every single day. </strong>Studies show that daily sunscreen use, when applied properly, measurably decreases signs of aging compared to occasional use. The recommended amount is 2 finger lengths (at least ¼ tsp) for face and neck. Cloudwear was formulated to be worn daily at the recommended amount. </p>"
+          }
+        },
+        "faq_item_QJUWx6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "IS CLOUDWEAR SAFE FOR SENSITIVE SKIN? ",
+            "answer": "<p>Absolutely. Cloudwear was formulated to be fragrance-free and hypoallergenic. On a Human Repeat Insult Patch Test with 100 participants, the irritation index was 0.00 with no sensitization.</p>"
+          }
+        },
+        "faq_item_7Dw7zX": {
+          "type": "faq_item",
+          "settings": {
+            "question": "WILL CLOUDWEAR BREAK ME OUT?",
+            "answer": "<p>Cloudwear is safe for acne-prone skin. In a 28-day study, 32 women with acne-prone, combination to oily skin used Cloudwear every day. A dermatologist counted comedones and acne lesions on their forehead, cheeks and chin before and after. There was no increase in either. The lab's conclusion: non-comedogenic and non-acnegenic. </p>"
+          }
+        },
+        "faq_item_F9fCRR": {
+          "type": "faq_item",
+          "settings": {
+            "question": "DOES CLOUDWEAR LEAVE A WHITE CAST? ",
+            "answer": "<p>Cloudwear is a hybrid, so there's a mineral filter in it, and zinc oxide is white by nature. Ours is a proprietary dispersion, fine-milled and coated so it spreads evenly and wears sheer. In a 28-day in-home use study across Fitzpatrick skin types I through VI, 97% of participants agreed Cloudwear leaves no visible white cast. But we're never going to tell you that mineral sunscreen disappears completely. Depending on your skin tone, you may see a little. It layers really well under a skin tint, foundation, or concealer.</p><p>A fully chemical SPF is in the works. Cloudwear is the first sunscreen we've made, not the last. </p>"
+          }
+        },
+        "faq_item_P3DLhy": {
+          "type": "faq_item",
+          "settings": {
+            "question": "CAN CLOUDWEAR REPLACE MY MOISTURIZER?",
+            "answer": "<p>Yes! That’s what we formulated it for. Cloudwear is your last skincare step, acting as your moisturizer and your SPF at the same time. The hydration comes from HydraSync Complex™, our proprietary emollient blend. In a clinical study, skin hydration measured 54.7% higher fifteen minutes after applying, and was still up 25.7% eight hours later.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_gXaiFV",
+        "faq_item_Ewm64h",
+        "faq_item_QJUWx6",
+        "faq_item_7Dw7zX",
+        "faq_item_F9fCRR",
+        "faq_item_P3DLhy"
+      ],
+      "name": "Product FAQ",
+      "settings": {
+        "heading": "FAQs",
+        "faq_source": "metaobject",
+        "bg_color": "#fffcf2",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 55,
+        "padding_bottom_mobile": 55,
+        "custom_class": ""
+      }
+    },
+    "17881642767af3c248": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_kTVMCW": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": ["okendo_reviews_widget_kTVMCW"],
+      "settings": {
+        "heading": "<h2>Reviews</h2>",
+        "include_margins": true,
+        "extra_class": "ctm-okendo-reviews"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_medicine_cabinet_E87TLz",
+    "custom_how_to_use_rLFbbC",
+    "custom_the_feel",
+    "related-products",
+    "custom_product_faq_fmwQew",
+    "17881642767af3c248"
+  ]
+}

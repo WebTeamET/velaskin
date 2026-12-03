@@ -1,0 +1,142 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "blocks": {
+        "featured_image": {
+          "type": "featured_image",
+          "settings": {
+            "image_height": "adapt"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "blog_show_date": false,
+            "blog_show_author": false
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        },
+        "content": {
+          "type": "content",
+          "settings": {}
+        }
+      },
+      "block_order": ["featured_image", "title", "share", "content"],
+      "settings": {}
+    },
+    "custom_product_faq_9b4c6E": {
+      "type": "custom-product-faq",
+      "blocks": {
+        "faq_item_qDjjVx": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need to apply sunscreen every day?",
+            "answer": "<p>Yes. UV reaches your skin on ordinary days, not just sunny ones, and the exposure that shapes how your skin ages is the kind you never plan around. Daily use also consistently outperforms occasional use, even at a lower SPF.</p>"
+          }
+        },
+        "faq_item_F4inVU": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need SPF if the UV index is low?",
+            "answer": "<p>A low UV index means low burn risk. But the index is a sunburn score, weighted heavily toward UVB. It accounts much less for UVA, the rays behind fine lines, dark spots, and loss of firmness. So a low number in the winter or early morning tells you that you probably won't burn. It doesn't tell you about the UVA reaching your skin.</p>"
+          }
+        },
+        "faq_item_ChMEeb": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I still need sunscreen on a cloudy day?",
+            "answer": "<p>Yes. Clouds reduce UV but they don't block it. Roughly a third of both UVA and UVB still passes through cloud cover. In fact, some of the worst sunburns happen on cool, overcast days, when the heat is gone but the UV index is still high.</p>"
+          }
+        },
+        "faq_item_pYPqhc": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need to wear sunscreen if I’m staying inside all day? ",
+            "answer": "<p>Yes. For two reasons. Glass blocks UVB but lets UVA through, so the light coming in through the window still contributes to premature aging. And most days you're outside more than you think. The dog walk, the coffee run, the ten minutes in the driveway. It adds up without you noticing.</p>"
+          }
+        },
+        "faq_item_GgB6jd": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Won’t applying sunscreen everyday make me vitamin D deficient?",
+            "answer": "<p>While it’s true that sunlight stimulates vitamin D production by the skin, the UVB photons required to initiate vitamin D synthesis are the same UV rays that cause sunburn and skin cancer. There is no safe wavelength of sunlight that produces vitamin D without also directly causing DNA damage.</p><p>The American Academy of Dermatology (AAD) recommends a diet that includes foods naturally rich in vitamin D and/or foods/beverages fortified with vitamin D. These include oily fish, eggs, and fortified foods (dairy, cereals, orange juice). </p><p>Outdoor activities are important for physical and mental health. Sun protective strategies, including sunscreen and protective clothing, help prevent skin damage when outdoors. </p>"
+          }
+        },
+        "faq_item_CpBNpC": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Doesn't the SPF in my foundation cover me?",
+            "answer": "<p>It counts for something, but have you ever measured how much you’re applying? Most people apply sunscreen at about a quarter of the amount they are supposed to, and with makeup it's usually far less. To get the SPF you see on the label, you need to apply ¼ tsp on your face and neck. Underapplying sunscreen dramatically reduces its effective protection. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_qDjjVx",
+        "faq_item_F4inVU",
+        "faq_item_ChMEeb",
+        "faq_item_pYPqhc",
+        "faq_item_GgB6jd",
+        "faq_item_CpBNpC"
+      ],
+      "disabled": true,
+      "name": "Product FAQ",
+      "settings": {
+        "heading": "FAQS",
+        "bg_color": "#fffcf2",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "custom_class": "ctm-single-blog__faq"
+      }
+    },
+    "custom_article_faq_1": {
+      "type": "custom-article-faq",
+      "settings": {
+        "heading": "FAQs",
+        "bg_color": "#fffcf2",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "custom_class": "ctm-single-blog__faq"
+      }
+    },
+    "custom_references_NDemcg": {
+      "type": "custom-references",
+      "name": "References",
+      "settings": {
+        "data_source": "metaobject",
+        "heading": "References",
+        "show_divider": false,
+        "color_scheme": "scheme-3",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "custom_class": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_product_faq_9b4c6E",
+    "custom_article_faq_1",
+    "custom_references_NDemcg"
+  ]
+}

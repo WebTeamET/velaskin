@@ -1,0 +1,210 @@
+{%- style -%}
+  .ref-section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 989px) {
+    .ref-section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+  .ref-list-{{ section.id }} {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  ul.ref-list-{{ section.id }},
+  .ref-list-{{ section.id }} ul {
+    list-style: disc;
+    padding-left: 2rem;
+    margin: 0;
+  }
+  ul.ref-list-{{ section.id }} > li,
+  .ref-list-{{ section.id }} ul > li {
+    padding-bottom: 10px;
+  }
+{%- endstyle -%}
+
+{%- comment -%}
+  Resolve data source.
+  "auto"       → metaobject if available, else blocks
+  "metaobject" → metaobject only
+  "blocks"     → blocks only
+{%- endcomment -%}
+{%- assign ref_source = section.settings.data_source -%}
+{%- assign ref_meta_entry = null -%}
+
+{%- if ref_source == 'metaobject' or ref_source == 'auto' -%}
+  {%- if article.metafields.custom.references != blank -%}
+    {%- assign ref_meta_entry = article.metafields.custom.references.value -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign has_meta_data = false -%}
+{%- if ref_meta_entry != blank -%}
+  {%- assign has_meta_data = true -%}
+{%- endif -%}
+
+{%- assign use_blocks = false -%}
+{%- if ref_source == 'blocks' -%}
+  {%- assign use_blocks = true -%}
+{%- elsif ref_source == 'auto' and has_meta_data == false -%}
+  {%- assign use_blocks = true -%}
+{%- endif -%}
+
+{%- assign has_content = false -%}
+{%- if has_meta_data -%}
+  {%- assign has_content = true -%}
+{%- elsif use_blocks and section.blocks.size > 0 -%}
+  {%- assign has_content = true -%}
+{%- endif -%}
+
+{%- if has_content -%}
+  <div class="ref-section ref-section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class }}">
+    <div class="page-width">
+      {%- if section.settings.show_divider -%}
+        <hr class="mb-6">
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h3 class="h3 text-left mb-30 font-normal">
+          {{- section.settings.heading | escape -}}
+        </h3>
+      {%- endif -%}
+
+      {%- if use_blocks and section.blocks.size > 0 -%}
+        <ul class="ref-list-{{ section.id }}">
+          {%- for block in section.blocks -%}
+            <li class="rte" {{ block.shopify_attributes }}>
+              {{- block.settings.reference -}}
+            </li>
+          {%- endfor -%}
+        </ul>
+
+      {%- elsif has_meta_data -%}
+        {%- assign meta_heading = ref_meta_entry.blogpost_name.value -%}
+        {%- if section.settings.heading == blank and meta_heading != blank -%}
+          <h2 class="h2 text-center mb-30 font-semibold uppercase">
+            {{- meta_heading | escape -}}
+          </h2>
+        {%- endif -%}
+        <div class="ref-list-{{ section.id }} rte">
+          {{- ref_meta_entry.data | metafield_tag -}}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "References",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "data_source",
+      "label": "Data source",
+      "options": [
+        { "value": "auto", "label": "Auto (metaobject then blocks)" },
+        { "value": "metaobject", "label": "Metaobject only" },
+        { "value": "blocks", "label": "Blocks only" }
+      ],
+      "default": "auto",
+      "info": "Auto uses article metafield custom.references if set, otherwise falls back to blocks."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "References",
+      "info": "Leave blank to use the metaobject's Blogpost Name field as heading."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "label": "Show top divider",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS Class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "reference",
+      "name": "Reference",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "reference",
+          "label": "Reference text",
+          "info": "Supports bold, italic, and links."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "References"
+    }
+  ]
+}
+{% endschema %}

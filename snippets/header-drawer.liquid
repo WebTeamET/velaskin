@@ -1,0 +1,309 @@
+{% comment %}
+  Renders a header drawer menu for mobile and desktop.
+
+  Usage:
+  {% render 'header-drawer' %}
+{% endcomment %}
+
+<header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
+  <details id="Details-menu-drawer-container" class="menu-drawer-container">
+    <summary
+      class="header__icon header__icon--menu header__icon--summary link focus-inset"
+      aria-label="{{ 'sections.header.menu' | t }}"
+    >
+      <span>
+        {{- 'icon-hamburger.svg' | inline_asset_content -}}
+        {{- 'icon-close-humburger.svg' | inline_asset_content -}}
+      </span>
+    </summary>
+    <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
+      <div class="menu-drawer__inner-container">
+        <div class="menu-drawer__navigation-container">
+          <nav class="menu-drawer__navigation">
+            <ul class="menu-drawer__menu has-submenu list-menu" role="list">
+              {%- for link in section.settings.menu.links -%}
+                <li>
+                  {%- if link.links != blank -%}
+                    <details id="Details-menu-drawer-menu-item-{{ forloop.index }}">
+                      <summary
+                        id="HeaderDrawer-{{ link.handle }}"
+                        class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}"
+                      >
+                        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+                        <span class="svg-wrapper accordion-icon">
+                          <svg
+                            class="icon icon-drawer-arrow"
+                            width="21"
+                            height="21"
+                            viewBox="0 0 21 21"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M4 10.7452C4.22649 11.2763 4.75493 11.6578 5.18283 12.0271C5.42034 12.2378 5.6508 12.4558 5.88182 12.6737C6.23774 13.0093 6.59616 13.3412 6.95985 13.6683C7.21302 13.8976 7.46296 14.1303 7.71307 14.363C8.00961 14.6389 8.30679 14.914 8.60495 15.1881C8.78635 15.3549 8.96712 15.5223 9.14686 15.6909C9.53246 16.0516 9.92017 16.3935 10.35 16.7011C10.3846 16.6655 10.4192 16.6299 10.4548 16.5932C10.688 16.3555 10.9212 16.1228 11.175 15.9073C11.4745 15.6491 11.7494 15.3683 12.0267 15.0866C12.4252 14.6794 12.4252 14.6794 12.8472 14.2973C13.1894 14.0075 13.4968 13.6815 13.8113 13.3622C14.0311 13.1398 14.2496 12.9207 14.4883 12.7186C14.6756 12.5567 14.8543 12.3902 15.0281 12.2138C15.0749 12.1665 15.1216 12.1192 15.1698 12.0705C15.2629 11.9759 15.3558 11.8811 15.4485 11.786C15.7348 11.4942 16.0304 11.2234 16.3433 10.9605C16.2868 10.6868 16.195 10.5745 15.991 10.382C15.8192 10.2186 15.6906 10.0835 15.5585 9.88415C15.2981 9.92532 15.1812 10.0235 15 10.2121C14.9487 10.2646 14.8975 10.3172 14.8447 10.3713C14.7654 10.4543 14.7654 10.4543 14.6845 10.5389C14.3431 10.8926 14 11.2339 13.628 11.555C13.3923 11.7643 13.1742 11.9906 12.9543 12.2163C12.5465 12.632 12.5465 12.632 12.1159 13.0236C11.7473 13.3448 11.4084 13.6992 11.0635 14.0461C11.04 10.7309 11.0164 7.41568 10.9922 4C10.5448 4 10.0975 4 9.63654 4C9.613 7.3389 9.58945 10.6778 9.5652 14.1179C9.35329 13.9047 9.14138 13.6916 8.92306 13.472C8.79088 13.3552 8.65864 13.2383 8.52507 13.1231C8.28755 12.9123 8.05709 12.6943 7.82607 12.4764C7.47044 12.1411 7.11237 11.8094 6.74887 11.4827C6.53089 11.2852 6.31561 11.0848 6.10033 10.8843C5.9836 10.776 5.86682 10.6677 5.75003 10.5595C5.64861 10.4653 5.54767 10.3705 5.44676 10.2757C5.3902 10.2235 5.33363 10.1712 5.27536 10.1174C5.22661 10.0718 5.17787 10.0263 5.12764 9.97945C4.99888 9.88415 4.99888 9.88415 4.78484 9.88415C4.66471 9.99963 4.66471 9.99963 4.53957 10.1532C4.36726 10.3603 4.19395 10.558 4 10.7452Z" fill="#66283F"/>
+                          </svg>
+                        </span>
+                      </summary>
+                      <div
+                        id="link-{{ link.handle | escape }}"
+                        class="menu-drawer__submenu has-submenu gradient motion-reduce"
+                        tabindex="-1"
+                      >
+                        <div class="menu-drawer__inner-submenu">
+                          <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
+                            <span class="svg-wrapper">
+                              {{- 'icon-arrow.svg' | inline_asset_content -}}
+                            </span>
+                            {{ link.title | escape }}
+                          </button>
+                          <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                            {%- for childlink in link.links -%}
+                              <li>
+                                {%- if childlink.links == blank -%}
+                                  <a
+                                    id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                                    href="{{ childlink.url }}"
+                                    class="menu-drawer__menu-item link link--text list-menu__item focus-inset uppercase{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                    {% if childlink.current %}
+                                      aria-current="page"
+                                    {% endif %}
+                                  >
+                                    {{ childlink.title | escape }}
+                                  </a>
+                                {%- else -%}
+                                  <details id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}">
+                                    <summary
+                                      id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                                      class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
+                                    >
+                                      <a href="{{ childlink.url }}">{{ childlink.title | escape }}</a>
+                                      <span class="svg-wrapper">
+                                        <svg
+                                          width="20.7011"
+                                          height="20.3433"
+                                          viewBox="0 0 20.7011 20.3433"
+                                          fill="none"
+                                          class="icon icon-drawer-arrow"
+                                          xmlns="http://www.w3.org/2000/svg"
+                                        >
+                                          <path d="M10.7452 16.3433C11.2763 16.1168 11.6578 15.5884 12.0271 15.1605C12.2378 14.923 12.4558 14.6925 12.6737 14.4615C13.0093 14.1056 13.3412 13.7472 13.6683 13.3835C13.8976 13.1303 14.1303 12.8804 14.363 12.6302C14.6389 12.3337 14.914 12.0365 15.1881 11.7384C15.3549 11.557 15.5223 11.3762 15.6909 11.1965C16.0516 10.8109 16.3935 10.4231 16.7011 9.99329C16.6655 9.9587 16.6299 9.92412 16.5932 9.88849C16.3555 9.65528 16.1228 9.42215 15.9073 9.16832C15.6491 8.86886 15.3683 8.59395 15.0866 8.31659C14.6794 7.91808 14.6794 7.91808 14.2973 7.49608C14.0075 7.15396 13.6815 6.84649 13.3622 6.53204C13.1398 6.31226 12.9207 6.09371 12.7186 5.85506C12.5567 5.66775 12.3902 5.48898 12.2138 5.31521C12.1665 5.26844 12.1192 5.22168 12.0705 5.17349C11.9759 5.08039 11.8811 4.98747 11.786 4.89478C11.4942 4.60851 11.2234 4.3129 10.9605 4C10.6868 4.05652 10.5745 4.14835 10.382 4.35228C10.2186 4.52409 10.0835 4.65272 9.88415 4.78484C9.92532 5.04522 10.0235 5.16209 10.2121 5.34336C10.2646 5.39459 10.3172 5.44582 10.3713 5.4986C10.4543 5.57793 10.4543 5.57793 10.5389 5.65886C10.8926 6.00023 11.2339 6.34335 11.555 6.71536C11.7643 6.95099 11.9906 7.16907 12.2163 7.38906C12.632 7.79684 12.632 7.79684 13.0236 8.22741C13.3448 8.59601 13.6992 8.9349 14.0461 9.2798C10.7309 9.30335 7.41567 9.32689 4 9.35115C4 9.79851 4 10.2459 4 10.7068C7.33889 10.7303 10.6778 10.7539 14.1179 10.7781C13.9047 10.99 13.6916 11.2019 13.472 11.4203C13.3552 11.5524 13.2383 11.6847 13.1231 11.8183C12.9123 12.0558 12.6943 12.2862 12.4764 12.5172C12.1411 12.8729 11.8094 13.2309 11.4827 13.5944C11.2852 13.8124 11.0848 14.0277 10.8843 14.243C10.776 14.3597 10.6677 14.4765 10.5595 14.5933C10.4653 14.6947 10.3705 14.7956 10.2757 14.8966C10.2235 14.9531 10.1712 15.0097 10.1174 15.068C10.0718 15.1167 10.0263 15.1655 9.97945 15.2157C9.88415 15.3444 9.88415 15.3444 9.88415 15.5585C9.99963 15.6786 9.99963 15.6786 10.1532 15.8037C10.3603 15.9761 10.558 16.1494 10.7452 16.3433Z" fill="currentColor"/>
+                                        </svg>
+                                      </span>
+                                    </summary>
+                                    <div
+                                      id="childlink-{{ childlink.handle | escape }}"
+                                      class="menu-drawer__submenu has-submenu gradient motion-reduce"
+                                    >
+                                      <button
+                                        class="menu-drawer__close-button link link--text focus-inset"
+                                        aria-expanded="true"
+                                      >
+                                        <span class="svg-wrapper">
+                                          {{- 'icon-arrow.svg' | inline_asset_content -}}
+                                        </span>
+                                        {{ childlink.title | escape }}
+                                      </button>
+                                      <ul
+                                        class="menu-drawer__menu list-menu"
+                                        role="list"
+                                        tabindex="-1"
+                                      >
+                                        {%- for grandchildlink in childlink.links -%}
+                                          <li>
+                                            <a
+                                              id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                              href="{{ grandchildlink.url }}"
+                                              class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                              {% if grandchildlink.current %}
+                                                aria-current="page"
+                                              {% endif %}
+                                            >
+                                              {{ grandchildlink.title | escape }}
+                                            </a>
+                                          </li>
+                                        {%- endfor -%}
+                                      </ul>
+                                    </div>
+                                  </details>
+                                {%- endif -%}
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        </div>
+                      </div>
+                    </details>
+                  {%- else -%}
+                    <a
+                      id="HeaderDrawer-{{ link.handle }}"
+                      href="{{ link.url }}"
+                      class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
+                      {% if link.current %}
+                        aria-current="page"
+                      {% endif %}
+                    >
+                      {{ link.title | escape }}
+                    </a>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+          {% comment %}
+            <div class="menu-drawer__utility-links">
+              {%- if shop.customer_accounts_enabled -%}
+                <a
+                  href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+                  class="menu-drawer__account link focus-inset h5 medium-hide large-up-hide"
+                  rel="nofollow"
+                >
+                  {%- if section.settings.enable_customer_avatar -%}
+                    <account-icon>
+                      {%- if customer and customer.has_avatar? -%}
+                        {{ customer | avatar }}
+                      {%- else -%}
+                        <span class="svg-wrapper">
+                          {{- 'icon-account.svg' | inline_asset_content -}}
+                        </span>
+                      {%- endif -%}
+                    </account-icon>
+                  {%- else -%}
+                    <span class="svg-wrapper">
+                      {{- 'icon-account.svg' | inline_asset_content -}}
+                    </span>
+                  {%- endif -%}
+                  {%- liquid
+                    if customer
+                      echo 'customer.account_fallback' | t
+                    else
+                      echo 'customer.log_in' | t
+                    endif
+                  -%}
+                </a>
+              {%- endif -%}
+              {%- if localization.available_countries or localization.available_languages -%}
+                <div class="menu-drawer__localization header-localization">
+                  {%- if localization.available_countries and localization.available_countries.size > 1 -%}
+                    <localization-form>
+                      {%- form 'localization', id: 'HeaderCountryMobileForm', class: 'localization-form' -%}
+                        <div>
+                          <h2 class="visually-hidden" id="HeaderCountryMobileLabel">
+                            {{ 'localization.country_label' | t }}
+                          </h2>
+                          {%- render 'country-localization', localPosition: 'HeaderCountryMobile' -%}
+                        </div>
+                      {%- endform -%}
+                    </localization-form>
+                  {% endif %}
+
+                  {%- if localization.available_languages and localization.available_languages.size > 1 -%}
+                    <localization-form>
+                      {%- form 'localization', id: 'HeaderLanguageMobileForm', class: 'localization-form' -%}
+                        <div>
+                          <h2 class="visually-hidden" id="HeaderLanguageMobileLabel">
+                            {{ 'localization.language_label' | t }}
+                          </h2>
+                          {%- render 'language-localization', localPosition: 'HeaderLanguageMobile' -%}
+                        </div>
+                      {%- endform -%}
+                    </localization-form>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+              <ul class="list list-social list-unstyled" role="list">
+                {%- if settings.social_twitter_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_twitter_link }}" class="list-social__link link">
+                      <span class="svg-wrapper">
+                        {{- 'icon-twitter.svg' | inline_asset_content -}}
+                      </span>
+                      <span class="visually-hidden">{{ 'general.social.links.twitter' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_facebook_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_facebook_link }}" class="list-social__link link">
+                      <span class="svg-wrapper">
+                        {{- 'icon-facebook.svg' | inline_asset_content -}}
+                      </span>
+                      <span class="visually-hidden">{{ 'general.social.links.facebook' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_pinterest_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_pinterest_link }}" class="list-social__link link">
+                      <span class="svg-wrapper">
+                        {{- 'icon-pinterest.svg' | inline_asset_content -}}
+                      </span>
+                      <span class="visually-hidden">{{ 'general.social.links.pinterest' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_instagram_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_instagram_link }}" class="list-social__link link">
+                      <span class="svg-wrapper">
+                        {{- 'icon-instagram.svg' | inline_asset_content -}}
+                      </span>
+                      <span class="visually-hidden">{{ 'general.social.links.instagram' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_tiktok_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_tiktok_link }}" class="list-social__link link">
+                      <span class="svg-wrapper">
+                        {{- 'icon-tiktok.svg' | inline_asset_content -}}
+                      </span>
+                      <span class="visually-hidden">{{ 'general.social.links.tiktok' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_tumblr_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_tumblr_link }}" class="list-social__link link">
+                      <span class="svg-wrapper">
+                        {{- 'icon-tumblr.svg' | inline_asset_content -}}
+                      </span>
+                      <span class="visually-hidden">{{ 'general.social.links.tumblr' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_snapchat_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_snapchat_link }}" class="list-social__link link">
+                      <span class="svg-wrapper">
+                        {{- 'icon-snapchat.svg' | inline_asset_content -}}
+                      </span>
+                      <span class="visually-hidden">{{ 'general.social.links.snapchat' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_youtube_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_youtube_link }}" class="list-social__link link">
+                      <span class="svg-wrapper">
+                        {{- 'icon-youtube.svg' | inline_asset_content -}}
+                      </span>
+                      <span class="visually-hidden">{{ 'general.social.links.youtube' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_vimeo_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_vimeo_link }}" class="list-social__link link">
+                      <span class="svg-wrapper">
+                        {{- 'icon-vimeo.svg' | inline_asset_content -}}
+                      </span>
+                      <span class="visually-hidden">{{ 'general.social.links.vimeo' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+              </ul>
+            </div>
+          {% endcomment %}
+        </div>
+      </div>
+    </div>
+  </details>
+</header-drawer>

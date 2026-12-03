@@ -1,0 +1,324 @@
+{%- liquid
+  assign pfaq_source = section.settings.faq_source | default: 'blocks'
+  assign pfaq_first_opened = false
+  assign pfaq_has_image = false
+  if section.settings.faq_image != blank
+    assign pfaq_has_image = true
+  endif
+  assign pfaq_img_alt = section.settings.heading | default: 'FAQ' | escape
+
+  assign pfaq_entries = null
+  assign pfaq_has_content = false
+  if pfaq_source == 'metaobject'
+    assign pfaq_entries = product.metafields.custom.faq_list.value
+    if pfaq_entries != blank
+      assign pfaq_has_content = true
+    endif
+  else
+    if section.blocks.size > 0
+      assign pfaq_has_content = true
+    endif
+  endif
+-%}
+
+{% style %}
+  .section-{{ section.id }}-padding {
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .pfaq-section-{{ section.id }} .pfaq-item::details-content {
+    transition: none !important;
+  }
+{% endstyle %}
+
+{%- if pfaq_source == 'metaobject' and pfaq_has_content == false -%}
+{%- else -%}
+  <section class="pfaq-section pfaq-section-{{ section.id }} section-{{ section.id }}-padding {{ section.settings.custom_class }}">
+    <div class="pfaq-wrap pfaq-wrap-{{ section.id }} flex flex-col {% if pfaq_has_image %}min-990:flex-row min-990:items-stretch gap-40 min-990:gap-80{% else %}items-center gap-50{% endif %} w-full mx-auto container-100">
+      {%- if pfaq_has_content -%}
+        {%- capture pfaq_list_markup -%}
+        <custom-pfaq-accordion class="pfaq-list flex flex-col w-full gap-20">
+          {%- if pfaq_source == 'metaobject' -%}
+            {%- for entry in pfaq_entries -%}
+              {%- assign pfaq_q = entry.question.value -%}
+              <details
+                class="pfaq-item group border-b border-burgundy/20 open:border-forest pb-10 990:pb-20"
+                {% unless pfaq_first_opened %}open{% endunless %}
+              >
+                {%- assign pfaq_first_opened = true -%}
+                <summary class="pfaq-item__summary list-none flex items-center justify-between gap-16 cursor-pointer">
+                  <span class="pfaq-item__question font-body font-semibold text-14 990:text-20 uppercase text-burgundy group-open:text-forest antialiased!">
+                    {%- if pfaq_q != blank -%}
+                      {{- pfaq_q | escape -}}
+                    {%- else -%}
+                      <span class="opacity-40">{{ 'sections.custom_product_faq.placeholder_question' | t }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span
+                    class="pfaq-item__arrow flex-none shrink-0 transition-transform text-burgundy group-open:-rotate-180 group-open:text-forest"
+                    aria-hidden="true"
+                  >
+                    <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M-3.90391e-07 8.93112C0.299882 9.63433 0.99957 10.1394 1.56614 10.6283C1.88061 10.9074 2.18576 11.1961 2.49165 11.4846C2.96291 11.9288 3.43748 12.3684 3.91903 12.8014C4.25424 13.105 4.58518 13.4132 4.91634 13.7213C5.30897 14.0865 5.70245 14.4508 6.09724 14.8137C6.33743 15.0346 6.57677 15.2562 6.81476 15.4795C7.32532 15.9571 7.83867 16.4098 8.40783 16.8171C8.45362 16.7699 8.49941 16.7228 8.54659 16.6742C8.85537 16.3595 9.16405 16.0513 9.50014 15.766C9.89664 15.4241 10.2606 15.0523 10.6279 14.6793C11.1555 14.1401 11.1555 14.1401 11.7143 13.6342C12.1673 13.2505 12.5744 12.8189 12.9907 12.3961C13.2817 12.1017 13.5711 11.8116 13.8871 11.5439C14.1351 11.3296 14.3718 11.1092 14.6019 10.8755C14.6638 10.8129 14.7257 10.7503 14.7895 10.6859C14.9128 10.5606 15.0358 10.435 15.1586 10.3092C15.5376 9.92273 15.929 9.56419 16.3433 9.21615C16.2685 8.85375 16.1469 8.70499 15.8769 8.45012C15.6494 8.23379 15.4791 8.05487 15.3041 7.79097C14.9594 7.84549 14.8046 7.9755 14.5646 8.22521C14.4968 8.29477 14.429 8.36434 14.3591 8.43602C14.254 8.54588 14.254 8.54588 14.1469 8.65796C13.6949 9.12628 13.2406 9.57817 12.748 10.0033C12.436 10.2804 12.1473 10.5801 11.856 10.8789C11.3161 11.4294 11.3161 11.4294 10.746 11.9477C10.2579 12.3731 9.80921 12.8424 9.35253 13.3017C9.32136 8.91211 9.29018 4.52257 9.25806 4.00054e-07C8.66574 3.74459e-07 8.07341 3.48863e-07 7.46313 3.22492e-07C7.43196 4.4209 7.40078 8.84181 7.36866 13.3967C7.08809 13.1145 6.80751 12.8323 6.51843 12.5416C6.34343 12.3868 6.16833 12.2321 5.99147 12.0795C5.67699 11.8005 5.37184 11.5118 5.06596 11.2233C4.59507 10.7794 4.12097 10.3401 3.63968 9.90759C3.35105 9.64602 3.06602 9.3807 2.78096 9.1152C2.62641 8.97181 2.47179 8.82848 2.31714 8.68519C2.18287 8.56041 2.04921 8.43496 1.9156 8.30946C1.84071 8.24026 1.76581 8.17106 1.68865 8.09976C1.62411 8.0395 1.55957 7.97925 1.49307 7.91716C1.32258 7.79097 1.32258 7.79097 1.03917 7.79097C0.880121 7.94388 0.880121 7.94388 0.714429 8.14727C0.486271 8.42146 0.256806 8.68317 -3.90391e-07 8.93112Z" fill="currentColor"/>
+                    </svg>
+                  </span>
+                </summary>
+                <div class="pfaq-item__content">
+                  {%- if entry.answer != blank -%}
+                    <div class="pfaq-item__answer content content-burgundy content-p-16 w-full pt-10 990:pt-20 990:pr-40 [&_p]:antialiased!">
+                      {{ entry.answer | metafield_tag }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </details>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'faq_item' -%}
+                <details
+                  class="pfaq-item group border-b border-burgundy/20 open:border-forest pb-10 990:pb-20"
+                  {{ block.shopify_attributes -}}
+                  {% unless pfaq_first_opened %}open{% endunless %}
+                >
+                  {%- assign pfaq_first_opened = true -%}
+                  <summary class="pfaq-item__summary list-none flex items-center justify-between gap-16 cursor-pointer">
+                    <span class="pfaq-item__question font-body font-semibold text-14 990:text-20 uppercase text-burgundy group-open:text-forest antialiased!">
+                      {%- if block.settings.question != blank -%}
+                        {{- block.settings.question | escape -}}
+                      {%- else -%}
+                        <span class="opacity-40">{{ 'sections.custom_product_faq.placeholder_question' | t }}</span>
+                      {%- endif -%}
+                    </span>
+                    <span
+                      class="pfaq-item__arrow flex-none shrink-0 transition-transform text-burgundy group-open:-rotate-180 group-open:text-forest"
+                      aria-hidden="true"
+                    >
+                      <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M-3.90391e-07 8.93112C0.299882 9.63433 0.99957 10.1394 1.56614 10.6283C1.88061 10.9074 2.18576 11.1961 2.49165 11.4846C2.96291 11.9288 3.43748 12.3684 3.91903 12.8014C4.25424 13.105 4.58518 13.4132 4.91634 13.7213C5.30897 14.0865 5.70245 14.4508 6.09724 14.8137C6.33743 15.0346 6.57677 15.2562 6.81476 15.4795C7.32532 15.9571 7.83867 16.4098 8.40783 16.8171C8.45362 16.7699 8.49941 16.7228 8.54659 16.6742C8.85537 16.3595 9.16405 16.0513 9.50014 15.766C9.89664 15.4241 10.2606 15.0523 10.6279 14.6793C11.1555 14.1401 11.1555 14.1401 11.7143 13.6342C12.1673 13.2505 12.5744 12.8189 12.9907 12.3961C13.2817 12.1017 13.5711 11.8116 13.8871 11.5439C14.1351 11.3296 14.3718 11.1092 14.6019 10.8755C14.6638 10.8129 14.7257 10.7503 14.7895 10.6859C14.9128 10.5606 15.0358 10.435 15.1586 10.3092C15.5376 9.92273 15.929 9.56419 16.3433 9.21615C16.2685 8.85375 16.1469 8.70499 15.8769 8.45012C15.6494 8.23379 15.4791 8.05487 15.3041 7.79097C14.9594 7.84549 14.8046 7.9755 14.5646 8.22521C14.4968 8.29477 14.429 8.36434 14.3591 8.43602C14.254 8.54588 14.254 8.54588 14.1469 8.65796C13.6949 9.12628 13.2406 9.57817 12.748 10.0033C12.436 10.2804 12.1473 10.5801 11.856 10.8789C11.3161 11.4294 11.3161 11.4294 10.746 11.9477C10.2579 12.3731 9.80921 12.8424 9.35253 13.3017C9.32136 8.91211 9.29018 4.52257 9.25806 4.00054e-07C8.66574 3.74459e-07 8.07341 3.48863e-07 7.46313 3.22492e-07C7.43196 4.4209 7.40078 8.84181 7.36866 13.3967C7.08809 13.1145 6.80751 12.8323 6.51843 12.5416C6.34343 12.3868 6.16833 12.2321 5.99147 12.0795C5.67699 11.8005 5.37184 11.5118 5.06596 11.2233C4.59507 10.7794 4.12097 10.3401 3.63968 9.90759C3.35105 9.64602 3.06602 9.3807 2.78096 9.1152C2.62641 8.97181 2.47179 8.82848 2.31714 8.68519C2.18287 8.56041 2.04921 8.43496 1.9156 8.30946C1.84071 8.24026 1.76581 8.17106 1.68865 8.09976C1.62411 8.0395 1.55957 7.97925 1.49307 7.91716C1.32258 7.79097 1.32258 7.79097 1.03917 7.79097C0.880121 7.94388 0.880121 7.94388 0.714429 8.14727C0.486271 8.42146 0.256806 8.68317 -3.90391e-07 8.93112Z" fill="currentColor"/>
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class="pfaq-item__content">
+                    {%- if block.settings.answer != blank -%}
+                      <div class="pfaq-item__answer content content-burgundy content-p-16 w-full pt-10 990:pt-20 990:pr-40 [&_p]:antialiased!">
+                        {{ block.settings.answer }}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                </details>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </custom-pfaq-accordion>
+      {%- endcapture -%}
+
+        {%- if pfaq_has_image -%}
+          <div class="pfaq-copy order-2 min-990:order-none flex flex-col justify-center w-full min-990:flex-1 min-990:min-w-0 gap-28">
+            {%- if section.settings.heading != blank -%}
+              <h2 class="pfaq-heading text-burgundy mb-0 w-full">
+                {{ section.settings.heading | escape }}
+              </h2>
+            {%- endif -%}
+            {{- pfaq_list_markup -}}
+          </div>
+          <div class="pfaq-media relative w-full h-400 order-1 min-990:h-auto min-990:flex-1 min-990:min-w-0 min-990:order-none">
+            {{-
+              section.settings.faq_image
+              | image_url: width: 2000
+              | image_tag:
+                alt: pfaq_img_alt,
+                loading: 'lazy',
+                widths: '600,800,1000,1200,1400,1600,1800,2000',
+                sizes: '(min-width: 990px) 50vw, 100vw',
+                class: 'pfaq-media__img w-full h-full object-cover block'
+            -}}
+          </div>
+        {%- else -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="pfaq-heading text-burgundy text-center mb-0 w-full max-w-1000 mx-auto">
+              {{ section.settings.heading | escape }}
+            </h2>
+          {%- endif -%}
+          {{- pfaq_list_markup -}}
+        {%- endif -%}
+      {%- elsif request.design_mode -%}
+        {%- comment -%} Placeholder shown only in the theme editor, never to shoppers {%- endcomment -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="pfaq-heading text-burgundy text-center mb-0 w-full max-w-1000 mx-auto">
+            {{ section.settings.heading | escape }}
+          </h2>
+        {%- endif -%}
+        <div class="pfaq-list flex flex-col w-full gap-20">
+          {%- for i in (1..3) -%}
+            <details
+              class="pfaq-item group border-b border-burgundy/20 open:border-green pb-10 990:pb-20"
+              {% if i == 1 %}
+                open
+              {% endif %}
+            >
+              <summary class="pfaq-item__summary list-none flex items-center justify-between gap-16 cursor-pointer">
+                <span class="pfaq-item__question font-body font-semibold text-14 990:text-20 uppercase opacity-40">
+                  {{ 'sections.custom_product_faq.placeholder_question' | t }}
+                </span>
+                <span
+                  class="pfaq-item__arrow flex-none shrink-0 size-36 rotate-90 transition-transform opacity-40"
+                  aria-hidden="true"
+                >
+                  {{- 'icon-arrow.svg' | inline_asset_content -}}
+                </span>
+              </summary>
+              <div class="pfaq-item__content"></div>
+            </details>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{%- if pfaq_source == 'metaobject' and pfaq_has_content -%}
+  {%- comment -%} FAQPage structured data, built from the same FAQ entries shown on the page. {%- endcomment -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- assign vela_faq_first = true -%}
+        {%- for entry in pfaq_entries -%}
+          {%- assign vela_q = entry.question.value -%}
+          {%- assign vela_a = entry.answer | metafield_text | strip -%}
+          {%- if vela_q != blank and vela_a != blank -%}
+            {%- unless vela_faq_first -%},{%- endunless -%}
+            {
+              "@type": "Question",
+              "name": {{ vela_q | strip_html | json }},
+              "acceptedAnswer": { "@type": "Answer", "text": {{ vela_a | json }} }
+            }
+            {%- assign vela_faq_first = false -%}
+          {%- endif -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product FAQ",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "FAQs"
+    },
+    {
+      "type": "select",
+      "id": "faq_source",
+      "label": "FAQ source",
+      "options": [
+        { "value": "blocks", "label": "Blocks (manual)" },
+        { "value": "metaobject", "label": "Product metafield (FAQ List)" }
+      ],
+      "default": "blocks",
+      "info": "Metafield key: custom.faq_list — list of FAQ metaobjects with question + answer fields."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#FFFCF2"
+    },
+    { "type": "header", "content": "Image" },
+    {
+      "type": "image_picker",
+      "id": "faq_image",
+      "label": "Image",
+      "info": "Optional. When set, FAQ list moves to left column and image fills right column."
+    },
+    { "type": "header", "content": "Desktop Padding" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    { "type": "header", "content": "Mobile Padding" },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS Class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Question goes here"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Answer goes here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product FAQ"
+    }
+  ]
+}
+{% endschema %}

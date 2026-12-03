@@ -1,0 +1,155 @@
+{% comment %}
+  Renders the sticky add-to-cart bar for the main product section.
+  Behaviour lives in assets/sticky-add-to-cart.js.
+
+  Accepts:
+  - product: {Object} product object.
+  - section_id: {String} id of the main-product section.
+
+  Usage:
+  {% render 'sticky-add-to-cart', product: product, section_id: section.id %}
+{% endcomment %}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign image_to_show = current_variant.featured_image | default: product.featured_image
+-%}
+
+{%- comment -%}
+  Stylesheet loads non-blocking (the bar starts hidden). The :where() rule keeps the
+  bar off-screen until it arrives; zero specificity so the stylesheet always wins.
+{%- endcomment -%}
+<style>
+  :where(.sticky-add-to-cart__bar) {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    transform: translateY(100%);
+  }
+</style>
+<link
+  rel="stylesheet"
+  href="{{ 'component-sticky-add-to-cart.css' | asset_url }}"
+  media="print"
+  onload="this.media='all'"
+>
+<script src="{{ 'sticky-add-to-cart.js' | asset_url }}" defer="defer"></script>
+
+<sticky-add-to-cart
+  id="StickyAddToCart-{{ section_id }}"
+  class="sticky-add-to-cart"
+  data-section="{{ section_id }}"
+  data-product-id="{{ product.id }}"
+>
+  <div
+    class="sticky-add-to-cart__bar"
+    data-stuck="false"
+    role="region"
+    aria-label="{{ 'products.product.sticky_add_to_cart' | t }}"
+    inert
+  >
+    <div class="sticky-add-to-cart__inner page-width{% unless product.has_only_default_variant %} sticky-add-to-cart__inner--has-options{% endunless %}">
+      {%- if image_to_show -%}
+        <div class="sticky-add-to-cart__image" data-sticky-image>
+          {{
+            image_to_show
+            | image_url: width: 120
+            | image_tag: loading: 'lazy', alt: '', class: 'sticky-add-to-cart__image-img'
+          }}
+        </div>
+      {%- endif -%}
+
+      {%- assign display_name = product.metafields.custom.short_title.value | default: product.title -%}
+      <div class="sticky-add-to-cart__info">
+        <p class="sticky-add-to-cart__title" data-sticky-title data-product-name="{{ display_name | escape }}">
+          {{- display_name | escape -}}
+          {%- unless product.has_only_default_variant or current_variant == blank -%}
+            <span aria-hidden="true"> · </span>
+            {{- current_variant.title | escape -}}
+          {%- endunless -%}
+        </p>
+        {%- if current_variant.available -%}
+          <p class="sticky-add-to-cart__note" data-sticky-note>
+            {%- render 'variant-savings-note', variant: current_variant -%}
+          </p>
+        {%- else -%}
+          <p class="sticky-add-to-cart__note" data-sticky-note hidden></p>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%}
+        Radios mirror the main variant picker (matched by option value id). They aren't
+        part of the product form, so they're never submitted.
+      {%- endcomment -%}
+      {%- unless product.has_only_default_variant -%}
+        <div class="sticky-add-to-cart__options" data-sticky-options>
+          {%- for option in product.options_with_values -%}
+            <fieldset class="sticky-add-to-cart__toggle">
+              <legend class="visually-hidden">{{ option.name | escape }}</legend>
+              {%- for value in option.values -%}
+                {%- liquid
+                  assign sticky_input_name = 'StickyOption-' | append: section_id | append: '-' | append: option.position
+                  assign sticky_input_id = sticky_input_name | append: '-' | append: forloop.index0
+                -%}
+                <input
+                  type="radio"
+                  class="sticky-add-to-cart__toggle-input"
+                  id="{{ sticky_input_id }}"
+                  name="{{ sticky_input_name }}"
+                  value="{{ value | escape }}"
+                  data-option-value-id="{{ value.id }}"
+                  {% if value.selected %}
+                    checked
+                  {% endif %}
+                >
+                <label
+                  for="{{ sticky_input_id }}"
+                  class="sticky-add-to-cart__toggle-option{% unless value.available %} is-unavailable{% endunless %}"
+                >
+                  {{- value | escape -}}
+                  {%- unless value.available -%}
+                    <span class="visually-hidden">
+                      {{- 'products.product.variant_sold_out_or_unavailable' | t -}}
+                    </span>
+                  {%- endunless -%}
+                </label>
+              {%- endfor -%}
+            </fieldset>
+          {%- endfor -%}
+        </div>
+      {%- endunless -%}
+
+      <button
+        type="button"
+        class="sticky-add-to-cart__button"
+        data-sticky-button
+        {% unless current_variant.available %}
+          disabled
+        {% endunless %}
+      >
+        <span data-sticky-button-label>
+          {%- if current_variant.available -%}
+            {%- liquid
+              assign price = current_variant.price | money_without_trailing_zeros
+              assign a11y_name = display_name
+              unless product.has_only_default_variant
+                assign a11y_name = a11y_name | append: ' ' | append: current_variant.title
+              endunless
+            -%}
+            <span aria-hidden="true">{{ 'products.product.sticky_add_to_cart_button' | t: price: price }}</span>
+            <span class="visually-hidden">
+              {{- 'products.product.sticky_add_to_cart_button_label' | t: product: a11y_name, price: price -}}
+            </span>
+          {%- elsif current_variant == blank -%}
+            {{- 'products.product.unavailable' | t -}}
+          {%- else -%}
+            {{- 'products.product.sold_out' | t -}}
+          {%- endif -%}
+        </span>
+        <span class="sticky-add-to-cart__quantity" data-sticky-quantity hidden></span>
+        {%- render 'loading-spinner', class: 'sticky-add-to-cart__spinner loading__spinner hidden' -%}
+      </button>
+    </div>
+  </div>
+</sticky-add-to-cart>

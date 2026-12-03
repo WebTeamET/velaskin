@@ -1,0 +1,33 @@
+{% comment %}
+  Renders the savings / shipping note for a variant, e.g. "Save $5 + free shipping".
+  Free shipping uses the theme's `free_shipping_threshold` setting (dollars).
+
+  Accepts:
+  - variant: {Object} variant object.
+
+  Usage:
+  {% render 'variant-savings-note', variant: product.selected_or_first_available_variant %}
+{% endcomment %}
+{%- liquid
+  assign free_shipping_threshold = settings.free_shipping_threshold | times: 100
+  assign qualifies_for_free_shipping = false
+  if free_shipping_threshold > 0 and variant.price >= free_shipping_threshold
+    assign qualifies_for_free_shipping = true
+  endif
+
+  assign savings = 0
+  if variant.compare_at_price > variant.price
+    assign savings = variant.compare_at_price | minus: variant.price
+  endif
+  assign savings_amount = savings | money_without_trailing_zeros
+
+  if savings > 0 and qualifies_for_free_shipping
+    echo 'products.product.variant_note.save_and_free_shipping' | t: amount: savings_amount
+  elsif savings > 0
+    echo 'products.product.variant_note.save' | t: amount: savings_amount
+  elsif qualifies_for_free_shipping
+    echo 'products.product.variant_note.free_shipping' | t
+  else
+    echo 'products.product.variant_note.shipping_at_checkout' | t
+  endif
+-%}

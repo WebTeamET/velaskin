@@ -1,0 +1,32 @@
+{
+  "name": "velaskin",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+	"scripts": {
+    "format": "prettier --write snippets/ templates/ sections/ layout/ config/ assets/",
+    "lint": "eslint . --ext .js",
+	  "prepare": "husky",
+	  "build": "npx @tailwindcss/cli -i css/application.css -o assets/application.css.liquid -w -m"
+	},
+	"lint-staged": {
+		"*.js": "eslint --fix",
+		"*.{js,jsx,ts,tsx,css,md,liquid}": "prettier --write"
+	},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.2",
+    "tailwindcss": "^4.3.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@shopify/prettier-plugin-liquid": "^1.10.3",
+    "eslint": "^10.7.0",
+    "globals": "^17.7.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.0.8",
+    "prettier": "^3.9.5"
+  }
+}

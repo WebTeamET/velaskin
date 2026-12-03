@@ -1,0 +1,271 @@
+{% style %}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+  .section-{{ section.id }} .hb-banner {
+    height: {{ section.settings.height_mobile }}px;
+  }
+  @media screen and (min-width: 990px) {
+    .section-{{ section.id }} .hb-banner {
+      height: {{ section.settings.height }}px;
+    }
+  }
+  .section-{{ section.id }} .hb-overlay {
+    background-color: rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }});
+  }
+  #shopify-section-{{ section.id }} {
+    flex-grow: 0;
+  }
+  {% if section.settings.hide_on_mobile %}
+    @media screen and (max-width: 989px) {
+      #shopify-section-{{ section.id }} {
+        display: none;
+      }
+    }
+  {% endif %}
+{% endstyle %}
+
+{%- liquid
+  assign has_text = false
+  if section.settings.heading != blank or section.settings.subheading != blank
+    assign has_text = true
+  endif
+
+  assign text_align = section.settings.text_align | default: 'center'
+  if text_align == 'left'
+    assign ta_class = 'text-left items-start'
+  elsif text_align == 'right'
+    assign ta_class = 'text-right items-end'
+  else
+    assign ta_class = 'text-center items-center'
+  endif
+
+  assign valign = section.settings.text_valign | default: 'center'
+  if valign == 'top'
+    assign va_class = 'justify-start pt-40'
+  elsif valign == 'bottom'
+    assign va_class = 'justify-end pb-40'
+  else
+    assign va_class = 'justify-center'
+  endif
+-%}
+
+<section class="hb-section section-{{ section.id }} section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class }}">
+  <div class="hb-banner relative overflow-hidden">
+    {%- if section.settings.bg_image != blank -%}
+      {%- assign img_alt = section.settings.bg_image.alt | default: '' | escape -%}
+      {{
+        section.settings.bg_image
+        | image_url: width: 2000
+        | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          class: 'absolute inset-0 w-full h-full object-cover',
+          alt: img_alt,
+          widths: '750, 1100, 1500, 2000, 2800',
+          sizes: '100vw'
+      }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'absolute inset-0 w-full h-full object-cover' }}
+    {%- endif -%}
+
+    <div class="hb-overlay absolute inset-0 pointer-events-none z-1">&#8203;</div>
+
+    {%- if has_text -%}
+      <div class="hb-content container-55 absolute inset-0 z-2 flex flex-col gap-16 {{ ta_class }} {{ va_class }}">
+        {%- if section.settings.heading != blank -%}
+          <h1 class="mb-0" style="color: {{ section.settings.heading_color }};">
+            {{- section.settings.heading | escape -}}
+          </h1>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="mb-0" style="color: {{ section.settings.subheading_color }};">
+            {{- section.settings.subheading | escape -}}
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay darkness",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Size"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Height (desktop)",
+      "min": 150,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "Height (mobile)",
+      "min": 100,
+      "max": 500,
+      "step": 4,
+      "unit": "px",
+      "default": 180
+    },
+    {
+      "type": "header",
+      "content": "Text overlay (optional)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#fffcf2"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading color",
+      "default": "#fffcf2"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "text_valign",
+      "label": "Text vertical position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "center", "label": "Middle" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Desktop padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS class"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,195 @@
+{%- liquid
+  assign tf_entry = product.metafields.custom.the_feel.value
+-%}
+
+{%- if tf_entry != blank -%}
+  {% style %}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }};
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+    @media screen and (min-width: 990px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+
+    @media screen and (min-width: 990px) and (max-width: 1199px) {
+      .tf-section-{{ section.id }} .tf-connectors {
+        gap: 17px;
+        top: 219px;
+      }
+    }
+
+    .tf-img-desktop-{{ section.id }} { display: block; }
+    .tf-img-mobile-{{ section.id }} { display: none; }
+
+    @media screen and (max-width: 989px) {
+      .tf-img-desktop-{{ section.id }} { display: none; }
+      .tf-img-mobile-{{ section.id }} { display: block; }
+    }
+  {% endstyle %}
+
+  <section class="tf-section tf-section-{{ section.id }} section-{{ section.id }}-padding {{ section.settings.custom_class }}">
+    <div class="tf-wrap flex flex-col w-full min-990:flex-row min-990:items-stretch min-990:h-700">
+      <div class="tf-copy relative w-full pt-20 pb-20 min-990:flex min-990:flex-col min-990:flex-1 min-990:min-w-0 min-990:justify-center min-990:pt-0 min-990:pb-0">
+        {%- if tf_entry.title.value != blank -%}
+          <p class="tf-eyebrow text-cream font-body font-semibold! text-16 uppercase mb-0 px-20 min-1199:pl-100 min-1199:pr-0">
+            {{- tf_entry.title.value | escape -}}
+          </p>
+        {%- endif -%}
+
+        <div class="tf-list flex flex-col gap-10 mt-20 px-20 min-1199:pl-100 min-1199:pr-80">
+          {%- for i in (1..4) -%}
+            {%- liquid
+              assign tf_feature_key = 'feature_' | append: i
+              assign tf_feature = tf_entry[tf_feature_key].value
+            -%}
+            {%- if tf_feature != blank -%}
+              <div class="tf-item pb-10 min-990:pb-20 first:pt-10 first:border-t border-b border-cream/30">
+                <div class="tf-item-row flex items-center max-990:justify-between justify-start 1199:justify-between gap-16">
+                  <span class="tf-item__num font-heading text-green mb-0 antialiased text-32 leading-[1.4375] min-1199:text-48"
+                    >0{{ i -}}
+                  </span>
+                  <span class="tf-item__label antialiased font-body font-semibold text-cream uppercase text-right whitespace-nowrap text-14 leading-[1.2] min-990:text-20">
+                    {{- tf_feature -}}
+                  </span>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        <div
+          class="tf-mobile-connector absolute -top-75 right-20 w-42 h-104 flex items-center justify-center min-990:hidden [&>svg]:w-104 [&>svg]:h-42 [&>svg]:shrink-0 [&>svg]:-rotate-90"
+          aria-hidden="true"
+        >
+          {{- 'icon-annotation-star.svg' | inline_asset_content -}}
+        </div>
+      </div>
+
+      <div class="tf-media relative w-full max-576:h-400 max-990:h-700 order-first min-990:order-none min-990:flex-1 min-990:min-w-0 min-990:h-auto">
+        {%- if tf_entry.image.value != blank -%}
+          {%- liquid
+            assign tf_img_alt = tf_entry.title.value | default: product.title | escape
+            assign tf_mobile_img = tf_entry.mobile_image.value
+            if tf_mobile_img != blank
+              assign tf_desktop_img_class = 'tf-img-desktop-' | append: section.id | append: ' block w-full h-full object-cover min-990:object-top'
+              assign tf_mobile_img_class = 'tf-img-mobile-' | append: section.id | append: ' block w-full h-full object-cover'
+            else
+              assign tf_desktop_img_class = 'block w-full h-full object-cover min-990:object-top'
+            endif
+          -%}
+          {{-
+            tf_entry.image.value
+            | image_url: width: 1600
+            | image_tag:
+              alt: tf_img_alt,
+              loading: 'lazy',
+              widths: '400,600,800,1000,1200,1400,1600',
+              sizes: '(min-width: 990px) 50vw, 100vw',
+              class: tf_desktop_img_class
+          -}}
+          {%- if tf_mobile_img != blank -%}
+            {{-
+              tf_mobile_img
+              | image_url: width: 1200
+              | image_tag:
+                alt: tf_img_alt,
+                loading: 'lazy',
+                widths: '400,600,800,1000,1200',
+                sizes: '100vw',
+                class: tf_mobile_img_class
+            -}}
+          {%- endif -%}
+        {%- endif -%}
+
+        <div
+          class="tf-connectors hidden! min-990:flex! min-990:flex-col min-990:gap-39 min-990:absolute min-990:-left-52 min-990:top-186 min-990:w-149 [&>svg]:w-149 [&>svg]:h-60 [&>svg]:block"
+          aria-hidden="true"
+        >
+          {%- for i in (1..4) -%}
+            {%- liquid
+              assign tf_feature_key = 'feature_' | append: i
+              assign tf_feature = tf_entry[tf_feature_key].value
+            -%}
+            {%- if tf_feature != blank -%}
+              {{- 'icon-annotation-star.svg' | inline_asset_content -}}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "The Feel",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#66283F"
+    },
+    { "type": "header", "content": "Desktop Padding" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    { "type": "header", "content": "Mobile Padding" },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS Class"
+    }
+  ],
+  "presets": [
+    {
+      "name": "The Feel"
+    }
+  ]
+}
+{% endschema %}

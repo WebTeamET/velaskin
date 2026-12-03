@@ -1,0 +1,75 @@
+{%- if cart != empty and upsell_collection != blank -%}
+  {%- assign cu_cart_ids = ',' -%}
+  {%- for item in cart.items -%}
+    {%- assign cu_cart_ids = cu_cart_ids | append: item.product_id | append: ',' -%}
+  {%- endfor -%}
+
+  {%- capture cu_rows -%}
+    {%- assign cu_shown = 0 -%}
+    {%- for prod in upsell_collection.products limit: 20 -%}
+      {%- assign cu_check = ',' | append: prod.id | append: ',' -%}
+      {%- unless cu_cart_ids contains cu_check or prod.available == false -%}
+        {%- if cu_shown < 2 -%}
+          {%- assign cu_shown = cu_shown | plus: 1 -%}
+          <div class="cu-row flex items-end justify-between gap-12 max-990:flex-wrap">
+            <div class="flex items-center gap-20 flex-1 min-w-0">
+              <div class="shrink-0 overflow-hidden w-89 h-80 990:w-125 990:h-112">
+                {%- if prod.featured_image -%}
+                  {%- assign cu_img_alt = prod.featured_image.alt | default: prod.title -%}
+                  <a href="{{ prod.url }}">
+                    {{- prod.featured_image
+                      | image_url: width: 400
+                      | image_tag:
+                        alt: cu_img_alt,
+                        loading: 'lazy',
+                        class: 'w-full h-full object-cover',
+                        widths: '89,125,178,250,400',
+                        sizes: '(min-width: 990px) 125px, 89px'
+                    -}}
+                  </a>
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
+              <div class="flex max-990:flex-col max-990:w-full gap-10 max-990:pr-27">
+              <div class="min-w-0">
+                <a href="{{ prod.url }}" class="no-underline">
+                  <p class="text-burgundy m-0 mb-10 line-clamp-2 font-heading! leading-23! font-normal! text-16! 990:text-20! 990:leading-30! 1199:text-24! 1199:leading-35! antialiased">{{ prod.title | escape }}</p>
+                </a>
+                {% render 'okendo-reviews-product-rating-summary', card_product: prod %}
+              </div>
+            <button
+              class="cu-add-btn max-990:block! hidden! shrink-0 bg-cream border-[1.5px] 990:border-2 border-green text-forest uppercase whitespace-nowrap cursor-pointer rounded-none font-semibold h-31 990:h-auto max-990:w-full px-16 py-6 text-12 tracking-[1.2px] 990:px-28 990:py-10 990:text-16 990:tracking-normal hover:bg-green! hover:text-cream! hover:border-green!"
+              type="button"
+              data-variant-id="{{ prod.variants.first.id }}"
+              aria-label="{{ 'sections.cart_upsell.add_to_cart' | t: title: prod.title | escape }}"
+            >
+              {{ prod.price | money_without_trailing_zeros }} | {{ 'sections.cart_upsell.add' | t }}
+            </button>
+            </div>
+          </div>
+            <button
+              class="cu-add-btn max-990:hidden! block! shrink-0 bg-cream border-[1.5px] 990:border-2 border-green text-forest uppercase whitespace-nowrap cursor-pointer rounded-none font-semibold h-31 990:h-auto max-990:w-full px-16 py-6 text-12 tracking-[1.2px] 990:px-28 990:py-10 990:text-16 990:tracking-normal hover:bg-green! hover:text-cream! hover:border-green!"
+              type="button"
+              data-variant-id="{{ prod.variants.first.id }}"
+              aria-label="{{ 'sections.cart_upsell.add_to_cart' | t: title: prod.title | escape }}"
+            >
+              {{ prod.price | money_without_trailing_zeros }} | {{ 'sections.cart_upsell.add' | t }}
+            </button>
+          </div>
+        {%- endif -%}
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- unless cu_rows == blank -%}
+    <div class="cu-block bg-mint p-10 990:p-20">
+      <p class="text-forest uppercase m-0 mb-20 990:mb-40 text-14! 990:text-20! font-semibold! antialiased">
+        {{ 'sections.cart_upsell.heading' | t }}
+      </p>
+      <div class="flex flex-col gap-20 990:gap-40">
+        {{ cu_rows }}
+      </div>
+    </div>
+  {%- endunless -%}
+{%- endif -%}
